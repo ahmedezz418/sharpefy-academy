@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Sharpefy Academy Design System Tokens (CSS Custom Properties)
+   Mirrors resources/js/theme/tokens.js for both Vue dashboards and Blade public site.
+   Dark-first identity: Deep Midnight Violet (#05001F) with Electric Violet (#6C63FF),
+   Coral Pink (#FF6584), and Neon Cyan (#00F5D4).
+   ========================================================================== */
+
+@import './theme-first-paint.css';
+
+:root {
+    /* Sharpefy Core Palette */
+    --sp-midnight-950: #05001F;
+    --sp-midnight-900: #080329;
+    --sp-midnight-850: #0C0633;
+    --sp-midnight-825: #10093D;
+    --sp-midnight-800: #140D47;
+    --sp-midnight-775: #191252;
+    --sp-midnight-750: #1F1761;
+    --sp-midnight-700: #2A2078;
+    --sp-violet: #6C63FF;
+    --sp-violet-bright: #8B84FF;
+    --sp-purple: #A855F7;
+    --sp-pink: #FF6584;
+    --sp-cyan: #00F5D4;
+
+    /* Compatibility Surface Scale (950 -> 300) mapped to Sharpefy Midnight */
+    --petrol-850: #0C0633;
+    --petrol-825: #10093D;
+    --petrol-800: #140D47;
+    --petrol-775: #191252;
+    --petrol-750: #1F1761;
+    --petrol-700: #2A2078;
+    --petrol-600: #3B2E99;
+    --petrol-500: #5246C2;
+    --petrol-400: #6C63FF;
+    --petrol-300: #9A93FF;
+
+    /* Compatibility Accent Scale (100 -> 700) mapped to Sharpefy Electric Violet */
+    --amber-100: #F2F1FF;
+    --amber-200: #D8D5FF;
+    --amber-300: #B3AEFF;
+    --amber-400: #8B84FF;
+    --amber-500: #6C63FF;
+    --amber-600: #554AE8;
+    --amber-700: #4035C4;
+
+    /* Brand Ink & Cool Alabaster (Light Mode) */
+    --brand-navy: #0E0A2E;
+    --brand-navy-deep: #05001F;
+    --sand-100: #FFFFFF;
+    --sand-300: #ECEBF7;
+    --sand-400: #DCD9F0;
+
+    /* Signature Sharpefy Gradients */
+    --grad-gold: linear-gradient(135deg, #6C63FF 0%, #A855F7 52%, #FF6584 100%);
+    --grad-gold-hover: linear-gradient(135deg, #7B73FF 0%, #B86BFF 52%, #FF7A95 100%);
+    --grad-gold-subtle: linear-gradient(135deg, rgba(108, 99, 255, 0.16) 0%, rgba(255, 101, 132, 0.10) 100%);
+    --grad-gold-text: linear-gradient(135deg, #8B84FF 0%, #FF6584 52%, #00F5D4 100%);
+    --grad-petrol: linear-gradient(160deg, #05001F 0%, #0C0633 55%, #170F4F 100%);
+    --grad-petrol-card: linear-gradient(180deg, rgba(20, 13, 71, 0.78) 0%, rgba(10, 5, 42, 0.92) 100%);
+    --grad-hero-band: radial-gradient(110% 110% at 86% 0%, rgba(108, 99, 255, 0.28) 0%, transparent 56%),
+                      radial-gradient(90% 90% at 10% 100%, rgba(255, 101, 132, 0.20) 0%, transparent 60%),
+                      linear-gradient(145deg, #05001F 0%, #0C0633 60%, #170F4F 100%);
+
+    /* Soft Glows */
+    --glow-amber-soft: rgba(108, 99, 255, 0.26);
+    --glow-amber-strong: rgba(255, 101, 132, 0.34);
+    --glow-petrol-soft: rgba(0, 245, 212, 0.18);
+
+    /* Glass & Borders */
+    --glass-white-6: rgba(255, 255, 255, 0.05);
+    --glass-white-9: rgba(255, 255, 255, 0.08);
+    --glass-white-12: rgba(255, 255, 255, 0.12);
+    --glass-petrol: rgba(5, 0, 31, 0.72);
+    --glass-petrol-elevated: rgba(10, 5, 42, 0.84);
+    --border-gold-subtle: rgba(139, 132, 255, 0.18);
+    --border-gold-med: rgba(139, 132, 255, 0.36);
+    --border-gold-strong: rgba(255, 101, 132, 0.56);
+    --border-glass: rgba(255, 255, 255, 0.10);
+
+    /* Shadows (Midnight-Tinted + Glass Inner Highlight) */
+    --shadow-card: 0 16px 40px -12px rgba(2, 0, 16, 0.78),
+                   inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+    --shadow-card-hover: 0 22px 48px -12px rgba(2, 0, 16, 0.88),
+                         0 0 30px -6px rgba(108, 99, 255, 0.32),
+                         inset 0 1px 0 0 rgba(179, 174, 255, 0.24);
+    --shadow-gold-btn: 0 10px 28px -4px rgba(108, 99, 255, 0.44),
+                       inset 0 1px 0 0 rgba(255, 255, 255, 0.30);
+    --shadow-gold-btn-hover: 0 14px 34px -4px rgba(255, 101, 132, 0.48),
+                             inset 0 1px 0 0 rgba(255, 255, 255, 0.42);
+
+    /* Shape & Radius */
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 20px;
+    --r-xl: 24px;
+    --r-pill: 9999px;
+
+    /* Motion Tokens (120 / 200 / 320 ms) */
+    --dur-fast: 120ms;
+    --dur-normal: 200ms;
+    --dur-slow: 320ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Typography Stacks */
+    --font-ar-display: 'Cairo Variable', 'Readex Pro Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-ar-body: 'IBM Plex Sans Arabic', 'Cairo Variable', system-ui, sans-serif;
+    --font-latin-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-latin-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-quran: 'Plus Jakarta Sans Variable', 'Cairo Variable', sans-serif;
+
+    /* Subtle Geometric Tech Grid Pattern */
+    --pattern-kufic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%236C63FF' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 32h64M32 0v64'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%2300F5D4' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Semantic Surface Variables (Default Dark-First) */
+    --af-bg: var(--petrol-950);
+    --af-bg-elevated: var(--petrol-850);
+    --af-surface: var(--petrol-825);
+    --af-surface-1: var(--petrol-825);
+    --af-surface-2: var(--petrol-750);
+    --af-surface-elevated: var(--petrol-800);
+    --af-surface-high: var(--petrol-750);
+    --af-text: #F4F3FF;
+    --af-text-primary: #F4F3FF;
+    --af-text-secondary: #D4D2F0;
+    --af-text-muted: #B0ADD8;
+    --af-text-subtle: #8B87BC;
+    --af-amber-200: var(--amber-200);
+    --af-amber-300: var(--amber-300);
+    --af-amber-400: var(--amber-400);
+    --af-gradient-gold: var(--grad-gold);
+    --af-primary: var(--sp-violet-bright);
+    --af-primary-strong: var(--sp-violet);
+    --af-on-primary: #FFFFFF;
+    --af-border: var(--border-gold-subtle);
+    --af-border-subtle: var(--af-border);
+    --af-control-bg: rgba(12, 6, 51, 0.65);
+    --af-border-strong: var(--border-gold-med);
+    --af-success: #00E5B4;
+    --af-warning: #FFB547;
+    --af-error: #FF6584;
+    --af-info: #6CC7FF;
+}
+
+/* Light Mode Override (Crisp Alabaster & Midnight Ink with Electric Violet Accents) */
+[data-theme='light'],
+.v-theme--light {
+    --af-bg: var(--sand-200);
+    --af-bg-elevated: var(--sand-100);
+    --af-surface: #FFFFFF;
+    --af-surface-1: var(--sand-100);
+    --af-surface-2: var(--sand-300);
+    --af-surface-elevated: #F1F0FA;
+    --af-text-primary: #0E0A2E;
+    --af-text-secondary: #3C366B;
+    --af-glass-bg: rgba(255, 255, 255, 0.90);
+    --af-accent-ink: #554AE8;
+    --af-amber-200: var(--af-accent-ink);
+    --af-amber-300: var(--af-accent-ink);
+    --af-amber-400: var(--af-accent-ink);
+    --af-surface-high: var(--sand-300);
+    --af-text: #0E0A2E;
+    --af-text-muted: #4A456E;
+    --af-text-subtle: #69648F;
+    --af-primary: #554AE8;
+    --af-primary-strong: #6C63FF;
+    --af-on-primary: #FFFFFF;
+    --af-control-bg: #FFFFFF;
+    --af-light-control-bg: #FFFFFF;
+    --grad-petrol: linear-gradient(160deg, #FFFFFF 0%, #F6F6FC 55%, #ECEBF7 100%);
+    --grad-petrol-card: linear-gradient(180deg, #FFFFFF 0%, #F9F8FF 100%);
+    --grad-hero-band: radial-gradient(110% 110% at 88% 0%, rgba(108, 99, 255, 0.12) 0%, transparent 56%), linear-gradient(145deg, #FFFFFF 0%, #F6F6FC 100%);
+    --grad-gold-text: linear-gradient(135deg, #554AE8 0%, #9333EA 52%, #E11D48 100%);
+    --glass-petrol: rgba(255, 255, 255, 0.92);
+    --glass-petrol-elevated: rgba(255, 255, 255, 0.96);
+    --glass-white-6: rgba(85, 74, 232, 0.04);
+    --glass-white-9: rgba(85, 74, 232, 0.07);
+    --glass-white-12: rgba(85, 74, 232, 0.10);
+    --border-glass: rgba(14, 10, 46, 0.10);
+    --af-border: rgba(14, 10, 46, 0.11);
+    --af-border-strong: rgba(108, 99, 255, 0.36);
+    --af-success: #0D9488;
+    --af-warning: #B45309;
+    --af-error: #E11D48;
+    --af-info: #4F46E5;
+    --shadow-card: 0 10px 28px -8px rgba(14, 10, 46, 0.08),
+                   inset 0 1px 0 0 rgba(255, 255, 255, 0.90);
+    --shadow-card-hover: 0 16px 36px -8px rgba(85, 74, 232, 0.15),
+                         0 0 22px -6px rgba(108, 99, 255, 0.18);
+}
+
+/* Language-aware Typography Binding */
+html[lang='ar'] {
+    --font-display: var(--font-ar-display);
+    --font-body: var(--font-ar-body);
+}
+
+html:not([lang='ar']) {
+    --font-display: var(--font-latin-display);
+    --font-body: var(--font-latin-body);
+}
+
+/* Eastern-Arabic Numerals Option */
+html[data-digits='eastern'] {
+    font-variant-numeric: tabular-nums;
+}

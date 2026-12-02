@@ -1,0 +1,11 @@
+# Tasks 001
+- [x] Fortify auth with portal-aware sign-in, rate limits, password reset
+- [x] Roles, status workflow, registration limited to student/guardian
+- [x] Guardian and child accounts (username sign-in)
+- [x] Impersonation with banner and audit
+- [x] Admin users screen (search, filter, approve/reject/suspend/reactivate, add teacher)
+- [x] App shell, theme from home tokens, i18n with parity check
+- [x] 22 tests; browser measurements at 360 and desktop
+- [ ] 2FA enrolment and enforcement for admins -> spec 007
+- [ ] Emails on approve/reject -> spec 005
+- [ ] Real phone / iOS check -> spec 007

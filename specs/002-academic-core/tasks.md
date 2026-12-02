@@ -1,0 +1,12 @@
+# Tasks 002
+- [x] Departments, programs (state, content, staff_notes), plans, cohorts, class_sessions, enrolments, waitlist requests
+- [x] Program state machine; state not mass-assignable
+- [x] Handbook importer (52 programs, drafts, idempotent)
+- [x] SessionScheduler (wall-clock in the circle's zone, stored UTC)
+- [x] EnrollmentService (row lock, unique key, waitlist, promotion)
+- [x] Admin programs and circle screens; learner catalogue; student/guardian/teacher dashboards
+- [x] 21 tests; browser checks at 390 in ar/en/fr
+- [ ] MySQL two-connection concurrency test -> spec 007
+- [ ] Level/age translations to en/fr -> owner + spec 007
+- [ ] Student lesson reading -> spec 004
+- [ ] Person picker with server-side search on the circle page (capped list of 300 today) -> spec 004

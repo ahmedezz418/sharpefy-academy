@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+body{font-size:10.5pt;color:#0E0A2E;line-height:1.4}h1{font-size:22pt;color:#0E0A2E;border-bottom:1px solid #6C63FF;padding-bottom:3mm}h2{font-size:14pt;color:#554AE8;margin-top:4mm;margin-bottom:2mm}p{margin:2mm 0;white-space:pre-wrap;overflow-wrap:break-word}table{border-collapse:collapse;width:100%;margin:2mm 0}th,td{border-bottom:1px solid #e4e2f5;padding:2mm;text-align:right;vertical-align:top}th{background:#f3f2fc}.meta{color:#4A456E;font-size:9pt}.box{background:#f3f2fc;padding:3mm;page-break-inside:avoid}.ltr{direction:ltr;text-align:left}</style></head><body>
+<p class="meta">Sharpefy Learning Academy · أكاديمية شاربفاي</p>@if($preview)<p class="meta">معاينة للقالب - ليست تقريرًا صادرًا لطالب</p>@endif<h1>{{ __('academics.monthly_report', [], 'ar') }}</h1>
+<p><strong>{{ $report->snapshot['student'] }}</strong><br>{{ $report->snapshot['program'] }} / {{ $report->snapshot['cohort'] }}</p>
+<p class="meta">{{ __('academics.month', [], 'ar') }}: <span dir="ltr">{{ $report->month->format('Y-m') }}</span> / {{ __('academics.approved', [], 'ar') }}: <span dir="ltr">{{ $report->approved_at?->format('Y-m-d') }}</span></p>
+<h2>{{ __('academics.attendance', [], 'ar') }}</h2><p>{{ __('academics.scheduled', [], 'ar') }}: {{ $report->snapshot['scheduled'] }} / {{ __('academics.present', [], 'ar') }}: {{ ($report->snapshot['attendance']['present'] ?? 0) + ($report->snapshot['attendance']['late'] ?? 0) }} / {{ __('academics.absent', [], 'ar') }}: {{ $report->snapshot['attendance']['absent'] ?? 0 }}</p>
+<h2>{{ __('academics.achievement', [], 'ar') }}</h2><p>{{ $report->achievement }}</p>
+<h2>{{ __('academics.skills', [], 'ar') }}</h2><table><thead><tr><th>{{ __('academics.skill', [], 'ar') }}</th><th>{{ __('academics.level', [], 'ar') }}</th><th>{{ __('academics.evidence', [], 'ar') }}</th></tr></thead><tbody>
+@forelse($report->snapshot['skills'] as $o)<tr><td>{{ $o['skill'] }}<br><span class="meta">{{ $o['date'] }}</span></td><td>{{ __('academics.level_'.$o['level'], [], 'ar') }}</td><td>{{ $o['evidence'] }}</td></tr>@empty<tr><td colspan="3">{{ __('academics.empty', [], 'ar') }}</td></tr>@endforelse
+</tbody></table>
+<h2>{{ __('academics.exams', [], 'ar') }}</h2><table><thead><tr><th>{{ __('academics.title_label', [], 'ar') }}</th><th>{{ __('academics.result', [], 'ar') }}</th></tr></thead><tbody>
+@forelse($report->snapshot['exams'] as $a)<tr><td>{{ $a['title'] }}</td><td><span dir="ltr">{{ $a['score'] }} / {{ $a['max_score'] }} ({{ $a['percentage'] }}%)</span></td></tr>@empty<tr><td colspan="2">{{ __('academics.empty', [], 'ar') }}</td></tr>@endforelse
+</tbody></table>
+<h2>{{ __('academics.topics', [], 'ar') }}</h2>@forelse($report->snapshot['topics'] as $topic)<p>{{ $topic['topic'] }}</p>@empty<p>{{ __('academics.empty', [], 'ar') }}</p>@endforelse
+<div class="box"><h2>{{ __('academics.priority', [], 'ar') }}</h2><p>{{ $report->priority }}</p><h2>{{ __('academics.next_task', [], 'ar') }}</h2><p>{{ $report->next_task }}</p><p>{{ __('academics.review_on', [], 'ar') }}: <span dir="ltr">{{ $report->review_on->format('Y-m-d') }}</span></p></div>
+<p class="meta">{{ __('academics.report_note', [], 'ar') }}</p></body></html>

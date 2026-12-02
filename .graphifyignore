@@ -1,0 +1,14 @@
+# Third-party and generated code is not part of our architecture: keep it out of the graph.
+vendor/
+node_modules/
+public/build/
+public/hot
+storage/
+bootstrap/cache/
+.specify/
+.claude/skills/
+graphify-out/
+lang/ar/validation.php
+lang/fr/validation.php
+lang/en/validation.php
+resources/js/locales/

@@ -1,0 +1,14 @@
+# Tasks 003
+- [x] PaymentGateway interface + registry; Stripe, Mollie, BankTransfer, Fake drivers
+- [x] PaymentStatus machine; PaymentService (start, handleEvent, confirm, close, refund, settleFree)
+- [x] Webhook endpoint (CSRF-exempt, throttled), delivery record in the same transaction as the work
+- [x] InvoiceService (monthly invoice, gap-free numbers, coupons); subscriptions; `afiidah:bill-subscriptions` scheduled on the 20th
+- [x] Coupons and supported seats; plan CRUD; circle plan assignment
+- [x] Learner billing, printable invoice, admin payments (confirm/reject/refund), admin coupons
+- [x] 36 tests; browser end-to-end with the fake gateway
+- [ ] Real Stripe test-mode checkout + webhook + refund run -> spec 007
+- [ ] Real Mollie test-mode run (needs public HTTPS webhook URL) -> spec 007
+- [ ] VAT treatment -> owner decision, then spec 007
+- [ ] Emails and receipts -> spec 005
+- [ ] Supported-seat request flow + person picker for codes -> spec 005
+- [ ] Auto-renewal behind the flag -> after client opt-in

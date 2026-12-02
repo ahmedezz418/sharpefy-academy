@@ -1,0 +1,17 @@
+<script setup>
+import {ref,computed} from 'vue';import {useI18n} from 'vue-i18n';import {workspaceRequest} from '../../adapters/workspaceAdapter';import AppButton from '../Design/AppButton.vue';
+const props=defineProps({scope:String,available:{type:Number,default:0},selected:{type:Array,default:()=>[]},categories:{type:Array,default:()=>[]},plans:{type:Array,default:()=>[]}});const emit=defineEmits(['done','select-page','clear']);const {t}=useI18n();const action=ref(props.scope==='users'?'approve':'category'),value=ref(null),busy=ref(false),error=ref(''),review=ref(null),message=ref('');
+const actions=computed(()=>props.scope==='users'?[{value:'approve',title:t('ops.approve_selected')}]:[{value:'category',title:t('ops.assign_category')},{value:'membership',title:t('ops.assign_membership')}]);
+const choices=computed(()=>[{value:null,title:t('ops.remove_assignment')},...(action.value==='category'?props.categories.map(c=>({value:c.id,title:c.name})):props.plans.map(p=>({value:p.tier,title:p.name})))]);
+async function preview(){busy.value=true;error.value='';message.value='';try{review.value=await workspaceRequest('/workspace/bulk/preview',{method:'POST',body:{scope:props.scope,ids:props.selected,action:action.value,value:value.value}});}catch(e){error.value=e.message||t('ops.load_error');}finally{busy.value=false;}}
+async function apply(){busy.value=true;error.value='';try{const result=await workspaceRequest('/workspace/bulk/apply',{method:'POST',body:{review_id:review.value.review_id}});message.value=t('ops.bulk_done',{count:result.changed});review.value=null;emit('done');}catch(e){error.value=e.message||t('ops.load_error');review.value=null;}finally{busy.value=false;}}
+</script>
+<template>
+<section class="flow-bulk" data-bulk-actions>
+<div class="flow-bulk-heading"><strong>{{t('ops.bulk')}}</strong><span aria-live="polite">{{t('ops.selected',{count:selected.length})}}</span><button type="button" :disabled="!available" @click="emit('select-page')">{{t('ops.select_page')}}</button><button v-if="selected.length" type="button" @click="emit('clear')">{{t('ops.clear_selection')}}</button></div>
+<p v-if="scope==='users'" class="flow-caption">{{t('ops.approval_pending_only')}}</p>
+<div v-if="selected.length" class="flow-bulk-controls"><v-select v-model="action" :items="actions" :label="t('common.actions')" hide-details variant="outlined" density="comfortable" @update:model-value="value=null"/><v-select v-if="scope==='courses'" v-model="value" :items="choices" :label="t(action==='category'?'workspace.category':'workspace.bundle')" hide-details variant="outlined" density="comfortable"/><AppButton :loading="busy" @click="preview">{{t('ops.preview')}}</AppButton></div>
+<p v-if="error" class="flow-error" role="alert">{{error}}</p><p v-if="message" class="flow-success" role="status">{{message}}</p>
+<v-dialog :model-value="!!review" max-width="600" scrollable @update:model-value="review=null"><v-card class="pa-6"><h2 class="text-h6">{{t('ops.preview')}}</h2><p class="flow-muted my-3">{{t('ops.review_note')}}</p><strong>{{review?.value_label}}</strong><ul class="flow-review-list"><li v-for="item in review?.items" :key="item.id">{{item.name}}</li></ul><div class="ops-actions mt-4"><AppButton :loading="busy" @click="apply">{{t('ops.confirm_bulk')}}</AppButton><AppButton variant="secondary" :disabled="busy" @click="review=null">{{t('common.cancel')}}</AppButton></div></v-card></v-dialog>
+</section>
+</template>

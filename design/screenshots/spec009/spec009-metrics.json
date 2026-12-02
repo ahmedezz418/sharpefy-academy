@@ -1,0 +1,488 @@
+[
+  {
+    "slug": "wp6-home-categories",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp6-home-categories-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-home-categories",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp6-home-categories-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-home-categories",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp6-home-categories-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp6-programs-filters-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp6-programs-filters-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp6-programs-filters-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp7-instructor-finder-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp7-instructor-finder-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp7-instructor-finder-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp8-public-course-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp8-public-course-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 768,
+    "clientWidth": 768
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp8-public-course-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp6-home-categories",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp6-home-categories-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-home-categories",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp6-home-categories-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-home-categories",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp6-home-categories-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp6-programs-filters-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp6-programs-filters-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-programs-filters",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp6-programs-filters-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp7-instructor-finder-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp7-instructor-finder-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-instructor-finder",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp7-instructor-finder-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp8-public-course-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1280,
+    "clientWidth": 1280
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp8-public-course-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 768,
+    "clientWidth": 768
+  },
+  {
+    "slug": "wp8-public-course",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp8-public-course-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp7-teacher-city-prompt-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp7-teacher-city-prompt-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp7-teacher-city-prompt-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp7-teacher-profile-modal-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp7-teacher-profile-modal-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp7-teacher-profile-modal-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp7-teacher-city-prompt-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp7-teacher-city-prompt-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-teacher-city-prompt",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp7-teacher-city-prompt-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp7-teacher-profile-modal-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp7-teacher-profile-modal-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-teacher-profile-modal",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp7-teacher-profile-modal-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp6-admin-categories-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp6-admin-categories-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp6-admin-categories-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp5-course-studio-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp5-course-studio-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp5-course-studio-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "ar",
+    "width": 1280,
+    "filename": "wp7-admin-moderation-ar-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "ar",
+    "width": 768,
+    "filename": "wp7-admin-moderation-ar-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "ar",
+    "width": 360,
+    "filename": "wp7-admin-moderation-ar-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp6-admin-categories-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp6-admin-categories-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp6-admin-categories",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp6-admin-categories-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp5-course-studio-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp5-course-studio-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp5-course-studio",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp5-course-studio-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "en",
+    "width": 1280,
+    "filename": "wp7-admin-moderation-en-1280.png",
+    "overflowX": false,
+    "scrollWidth": 1265,
+    "clientWidth": 1265
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "en",
+    "width": 768,
+    "filename": "wp7-admin-moderation-en-768.png",
+    "overflowX": false,
+    "scrollWidth": 753,
+    "clientWidth": 753
+  },
+  {
+    "slug": "wp7-admin-moderation",
+    "locale": "en",
+    "width": 360,
+    "filename": "wp7-admin-moderation-en-360.png",
+    "overflowX": false,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  }
+]

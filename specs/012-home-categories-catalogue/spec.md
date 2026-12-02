@@ -1,0 +1,50 @@
+# 012 Home like the live site, categories and courses everywhere, catalogue seeded
+
+**Status**: C implemented/imported locally (3 Nov 2026); A integration and Claude/driver acceptance pending; three protected state decisions remain with the owner. Inputs from the owner: `design/reference/old-home.blade.php` (the live home page to reproduce), `data/catalogue/AFIIDAH_Programme_Catalogue_AR_2026-10-31.pdf` (+ extracted `catalogue.txt`, `toc.json`; 75 pages, **no images**).
+Codex = `[C]` backend and seeding, Antigravity = `[A]` front end. Ownership as in 008-011 (A: `resources/**`, `public/`, `design/`; C: `app/ database/ routes/ config/ lang/ tests/ data/ scripts/*.py`).
+
+## What the owner wants
+The **same home page** as the live site (same design, identity and colours), **plus**: sections that show **categories** and **courses**; a **slider of categories**; a **slider of featured courses**; **latest courses**; a **category with its courses under it**; a **page of all categories** to browse; a **page of all courses** to browse; every home section shows categories and courses. And the **catalogue seeded**: the programs and their units/lessons.
+
+## What the catalogue is (read `catalogue.txt`)
+A 58-card guide: the **department map** (page 3: Arabic AR00-10; Qur'an QR 14 + QS 5; Qur'anic stories ST01-07; Hadith HD01-08; Fiqh FQ01-07; plus **proposed** SN01, SR01, SR02, AQ01, AQ02, MQ01), and for every program: code, title, a short description paragraph, entry/audience, reference time, teaching method,
+**four units each with a title and a one-sentence summary**, assessments and decision rules, next step. The 52 core programs already exist in the database (imported from the handbook, with lesson content). The catalogue **adds**: the short description, audience, time, method, unit summaries, the 6 proposed programs, and the department -> category structure.
+
+## Rules
+Client Arabic is imported **verbatim** (every imported string must be a substring of `catalogue.txt`; a test proves it). No invented prices, teachers, seats, ratings or images. Teacher-only/assessment-decision text stays in `staff_notes`, never public.
+Programs are not opened: seeded programs become **`approved` + `waitlist_only`** (shown publicly as "coming soon / notify me", masterplan §13.5) until the owner opens registration with a circle, teacher and price.
+**No photos exist**: courses get a **generated cover** (category colour + icon + Kufic pattern + code), rendered by the front end, replaced later by an uploaded image.
+
+## Codex tasks `[C]`
+1. **`docs/BACKEND-012.md` first** (within your first steps): the exact public data shapes below, so Antigravity can build in parallel.
+2. **Catalogue parser + importer** `afiidah:import-catalogue [--dry-run]` (idempotent, matched by code; `scripts/catalogue/parse_catalogue.py` reading `data/catalogue/catalogue.txt`+`toc.json`, output `data/catalogue/programs.json` + `parse-report.md`): summaries, audience, reference time, teaching method, **unit titles + one-sentence summaries** (store on `content.units[i].summary`), assessment/decision text to `staff_notes`, next-step links to prerequisites; never overwrite admin-owned state or hand-edited fields; the 6 proposed programs created like the rest with a `proposed=true` marker; verbatim test.
+3. **Categories from the department map**: top-level categories (Arabic and its sciences; Qur'an and its sciences with sub-categories Recitation and Tajweed, Memorization and review, Qira'at, Qur'an sciences and reflection; Qur'anic stories; Hadith and its sciences; Fiqh and its principles; Biographies; Islamic knowledge, creed and objectives), ar/en/fr names, slugs, icon keys, colours, order, `show_on_home`; every program assigned to its category; move existing `department` categories accordingly without breaking `department_id`.
+4. Seed state: all 58 `approved` + `waitlist_only`; counts reported (dry-run first); idempotent re-run reports 0 changes.
+5. **Public data** (documented in BACKEND-012.md): home sections of kinds `categories` (slider), `featured_courses` (slider), **new kind `latest_courses`**, `category_sections` (category + its courses, ordered), instructors, CTA; **`/{locale}/categories`** index data (tree with counts and a few courses each); **`/{locale}/categories/{slug}`** (sub-categories, courses with filters); `/{locale}/programs` (all courses: filters category/level/age/language/availability incl. "coming soon", search, sort newest/title, pagination); course page data (units with summaries, audience, time, method, instructor if any, "notify me"). "Latest" = by created/approved date. Cached; tests (no private data, coming-soon items listed, nothing from `staff_notes`).
+6. Update `DemoSeeder` only if needed so the local demo does not collide with the real catalogue.
+
+## Antigravity tasks `[A]`
+1. **Study `design/reference/old-home.blade.php` and the live home** and rebuild the public home in Blade/Tailwind with **the same design, identity, colours, hero, motion and structure**; keep it fast (no Vue on public pages, Lighthouse mobile 90+). Header and footer match it.
+2. Add to that home, in the same visual language: **categories slider**, **featured courses slider**, **latest courses slider**, **category sections** (each category with its courses), instructors strip, CTA. Sliders: CSS scroll-snap with accessible buttons, RTL-correct, touch, keyboard, reduced motion; tiny JS only. Every card shows a **generated cover**.
+3. **Categories index page** `/{locale}/categories` and **category page** (sub-category chips + course grid), **all courses page** (filters, search, sort, "coming soon" badge, pagination), **course page** restyle (units with the catalogue summaries, audience/time/method, notify-me CTA). Same identity.
+4. **Generated cover component** (Blade + CSS/SVG): category colour + icon + Kufic pattern + program code, light/dark, accessible text, no image files.
+5. en/fr: program titles exist in all three; catalogue prose is Arabic only, so show the existing "copy pending" pattern, never machine-translate.
+6. Screenshots 360/768/1280 ar+en in `design/screenshots/012/`, log in `docs/DESIGN-LOG.md`, budgets measured.
+
+## Done means
+- `afiidah:import-catalogue` dry-run + real run + idempotent re-run (C), 58 programs in the top-level categories with sub-categories, state approved/waitlist, verbatim test green.
+- Home reproduces the live design; sliders for categories, featured and latest; category sections; categories page; all-courses page; course page, all showing the seeded catalogue (A), opened against the real backend at 360/768/1280 in ar and en with no raw keys, no console errors, no horizontal scroll, screenshots saved.
+- `bash scripts/check.sh` ALL GOOD; Claude's verification sweep passes.
+
+## Decisions
+- 3 Nov 2026 (C): Catalogue body slices are authoritative Arabic, including PDF line breaks. TOC heading checks ignore diacritics only for matching (QR08 differs); stored text is never normalized. Existing core en/fr titles come from the permitted handbook; all catalogue prose and the six proposed titles lack reviewed en/fr, so use copy pending.
+- 3 Nov 2026 (C): Public hierarchy has eight roots (including السنة النبوية, explicitly present on source page 3) and four Qur’an children. Eight existing department/category bridges retain IDs; three departments are added for proposed Sunna/biographies/knowledge programs. Category styling is config metadata; no photo/price/teacher/cohort/rating is invented.
+- 3 Nov 2026 (C): Import provenance is hidden per-field SHA-256 in programs/categories.catalogue_baseline. Fill missing/matching legacy/source-owned fields only; preserve edited translations, unit structure, lessons, prerequisites and administrator state. New and provably untouched handbook drafts use draft -> in_review -> approved, with waitlist_only=true. Actual local AR00/AR01/QR08 states predate this run and are preserved, leaving 55/58 at the requested seed state.
+- 3 Nov 2026 (C): Latest means created_at descending then id; no approved-at column exists. Categories and category_sections both carry ordered category/course groups; parent samples include active descendants, <=12 courses per group. Tree samples are <=4, counts exact. Existing home composition is not replaced by seed/editorial defaults.
+- 3 Nov 2026 (C): Existing 52 mandatory prerequisite lists remain unchanged. Proposed AQ02 requires AQ01, SR02 requires SR01, MQ01 requires FQ01 + QS02; alternatives/recommendations remain private source references and public next_programs links, never new mandatory AND gates. Only listed prerequisite/next-course titles are public.
+- 3 Nov 2026 (C): JSON cards/course/tree have explicit allowlists; course units expose title/summary only. Public data caches key locale/validated filters/path/site revision; paginator links use canonical APP_URL and omit unvalidated query data. JSON bypasses HTML body caching. Notify interest goes through ProgramPolicy and EnrollmentService, is adult/family-scoped and idempotent, and creates neither seat nor invoice.
+
+## Not verified
+- C did not edit A-owned resources/public/design, build, commit, deploy, open a browser or call a real provider. A still owns live-home reproduction, all templates/sliders/generated covers/filter wiring, locale JSON merge and screenshots. `/categories` JSON is implemented; its new HTML template is not present at C handoff.
+- Integrated `bash scripts/check.sh`, production bundles/fonts/Lighthouse, browser/keyboard/RTL/reduced-motion/accessibility/screenshots at 360/768/1280 ar/en (plus fr parity), MySQL 8/hosting query plans and Claude acceptance remain unverified. Portable quick is ALL GOOD; full SQLite results are recorded in STATE.md. Local application import/read queries ran on MariaDB 10.4.32, not MySQL 8.
+- BLOCKED: owner — protected AR00/AR01/QR08 state decisions, missing reviewed en/fr catalogue copy/proposed titles, academic approval/readiness, actual teacher/circle/price/VAT/legal/provider/launch decisions. No registration was opened by this import.

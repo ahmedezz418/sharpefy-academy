@@ -1,0 +1,25 @@
+/* Theme-specific surfaces for the public illustration and generated covers. */
+:root[data-theme='light'] .cr {
+    --cr-bg: var(--af-bg);
+    --cr-bg2: var(--af-surface);
+    --cr-gold: var(--af-accent-ink);
+    --cr-gold-soft: #895012;
+    background: linear-gradient(180deg, var(--af-bg), var(--af-surface), var(--af-bg));
+    color: var(--af-text);
+}
+:root[data-theme='light'] .cr__title { color: var(--af-text); }
+:root[data-theme='light'] .cr__step-name {
+    background-image: linear-gradient(100deg, var(--af-text) 10%, #895012 55%, var(--amber-700));
+}
+:root[data-theme='light'] :is(.cr__step-text, .cr__hint) { color: var(--af-text-muted); }
+:root[data-theme='light'] .cr__rail i { background: var(--af-border); }
+:root[data-theme='light'] .cr__node circle { stroke: var(--af-border); }
+:root[data-theme='light'] .cr__node text { fill: var(--af-text-muted); }
+:root[data-theme='light'] .cr__node.is-on text { fill: var(--cr-gold-soft); }
+:root[data-theme='light'] .cr__glow { opacity: .3; }
+:root[data-theme='light'] .af-generated-cover {
+    background: radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--cat-c), transparent 88%), transparent 72%), var(--grad-petrol);
+    color: var(--public-accent);
+}
+:root[data-theme='light'] .af-category-card__number { opacity: 1; }
+:root[data-theme='light'] .text-link { color: var(--public-accent); }

@@ -1,0 +1,869 @@
+{
+  "auditLog": [
+    {
+      "slug": "public-home",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "public-home-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-home",
+      "locale": "ar",
+      "width": 768,
+      "filename": "public-home-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-home",
+      "locale": "ar",
+      "width": 360,
+      "filename": "public-home-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "instructor-finder-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "ar",
+      "width": 768,
+      "filename": "instructor-finder-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "ar",
+      "width": 360,
+      "filename": "instructor-finder-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "public-program-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "ar",
+      "width": 768,
+      "filename": "public-program-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "ar",
+      "width": 360,
+      "filename": "public-program-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-home",
+      "locale": "en",
+      "width": 1280,
+      "filename": "public-home-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-home",
+      "locale": "en",
+      "width": 768,
+      "filename": "public-home-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-home",
+      "locale": "en",
+      "width": 360,
+      "filename": "public-home-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "en",
+      "width": 1280,
+      "filename": "instructor-finder-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "en",
+      "width": 768,
+      "filename": "instructor-finder-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "instructor-finder",
+      "locale": "en",
+      "width": 360,
+      "filename": "instructor-finder-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "en",
+      "width": 1280,
+      "filename": "public-program-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "en",
+      "width": 768,
+      "filename": "public-program-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "public-program",
+      "locale": "en",
+      "width": 360,
+      "filename": "public-program-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "learning-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "ar",
+      "width": 768,
+      "filename": "learning-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "ar",
+      "width": 360,
+      "filename": "learning-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "programs-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "ar",
+      "width": 768,
+      "filename": "programs-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "ar",
+      "width": 360,
+      "filename": "programs-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "en",
+      "width": 1280,
+      "filename": "learning-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "en",
+      "width": 768,
+      "filename": "learning-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "learning",
+      "locale": "en",
+      "width": 360,
+      "filename": "learning-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "en",
+      "width": 1280,
+      "filename": "programs-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "en",
+      "width": 768,
+      "filename": "programs-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "programs",
+      "locale": "en",
+      "width": 360,
+      "filename": "programs-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-categories-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-categories-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-categories-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-home-sections-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-home-sections-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-home-sections-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-reports-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-reports-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-reports-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-settings-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-settings-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-settings-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-roles-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-roles-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-roles-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-notification-templates-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-notification-templates-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-notification-templates-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-pages-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-pages-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-pages-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-audit-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-audit-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-audit-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-reviews-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-reviews-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-reviews-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-instructor-profiles-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-instructor-profiles-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-instructor-profiles-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "ar",
+      "width": 1280,
+      "filename": "admin-users-import-ar-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "ar",
+      "width": 768,
+      "filename": "admin-users-import-ar-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "ar",
+      "width": 360,
+      "filename": "admin-users-import-ar-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-categories-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-categories-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-categories",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-categories-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-home-sections-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-home-sections-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-home-sections",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-home-sections-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-reports-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-reports-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reports",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-reports-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-settings-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-settings-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-settings",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-settings-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-roles-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-roles-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-roles",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-roles-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-notification-templates-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-notification-templates-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-notification-templates",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-notification-templates-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-pages-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-pages-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-pages",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-pages-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-audit-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-audit-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-audit",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-audit-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-reviews-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-reviews-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-reviews",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-reviews-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-instructor-profiles-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-instructor-profiles-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-instructor-profiles",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-instructor-profiles-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "en",
+      "width": 1280,
+      "filename": "admin-users-import-en-1280.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "en",
+      "width": 768,
+      "filename": "admin-users-import-en-768.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    },
+    {
+      "slug": "admin-users-import",
+      "locale": "en",
+      "width": 360,
+      "filename": "admin-users-import-en-360.png",
+      "overflowX": false,
+      "rawKeyCount": 0,
+      "rawKeys": []
+    }
+  ],
+  "consoleErrors": []
+}

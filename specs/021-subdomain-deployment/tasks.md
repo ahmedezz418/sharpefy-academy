@@ -1,0 +1,13 @@
+# 021 tasks
+- [x] Record endpoint/authorization and inspect network configuration.
+- [x] Build an isolated production-only release and verify local application boot/pages.
+- [x] Back up main local source data and prepare a separate private data export.
+- [x] Exclude secrets/runtime files from a checksummed upload artifact.
+- [x] Save required HTTP destination rules in the environment draft.
+- [x] Deliver a phpMyAdmin-compatible SQL file, private demo login handoff and matching runtime template; verify SQL restore and account encryption on local MySQL 8.
+- [ ] Activate HTTP rules and configure TCP access through environment settings.
+- [ ] Verify SSH host key/authentication and inspect actual hosting layout/capabilities.
+- [ ] Back up any existing subdomain files; create independent private app/storage/database configuration.
+- [ ] Migrate intended source data, preserving encryption context and distinguishing demo financial records.
+- [ ] Configure subdomain public root, HTTPS, scheduler, queue and permissions.
+- [ ] Run live browser, role login, private-file, database, cron and application smoke checks.

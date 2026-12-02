@@ -1,0 +1,6 @@
+<script setup>
+import {Head,usePage} from '@inertiajs/vue3';import {useI18n} from 'vue-i18n';import AppShell from '../../Layouts/AppShell.vue';import PageLinks from '../../Components/PageLinks.vue';
+defineProps({forms:Object});const {t}=useI18n();const page=usePage();
+</script>
+<template><Head :title="t('nav.forms')"/><AppShell :title="t('nav.forms')"><div class="d-flex flex-wrap ga-4 justify-space-between mb-5"><h1 class="text-h5">{{t('nav.forms')}}</h1><v-btn href="/admin/forms/create" color="primary">{{t('forms.create')}}</v-btn></div><v-alert type="info" class="mb-5">{{t('forms.draft_notice')}}</v-alert><v-card v-for="f in forms.data" :key="f.id" class="pa-5 mb-4"><h2 class="text-h6 mb-2">{{f.titles[page.props.locale]||f.titles.ar}}</h2><p>{{t('forms.'+f.status)}} · {{f.slug}}</p><div class="d-flex flex-wrap ga-3 mt-3"><v-btn :href="'/admin/forms/'+f.id+'/edit'">{{t('forms.edit')}}</v-btn><v-btn :href="'/admin/forms/'+f.id+'/submissions'" variant="outlined">{{t('forms.inbox')}}</v-btn><v-btn :href="'/admin/forms/'+f.id+'/preview'" variant="text">{{t('forms.preview')}}</v-btn></div></v-card><PageLinks :page="forms"/></AppShell></template>
+<style scoped>h1,h2{line-height:1.5!important}</style>

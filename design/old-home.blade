@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية أفئدة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #E9E4DC;
+        }
+        
+        .islamic-pattern {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23BAC6B8" fill-opacity="0.1" d="M50 0L100 50L50 100L0 50Z"/></svg>');
+            background-size: 100px;
+        }
+        /* زرار النجاح (أخضر) */
+.btn-success {
+  background: linear-gradient(135deg, #1fb47c, #17a673);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(31, 180, 124, 0.25);
+}
+.btn-success:hover {
+  background: linear-gradient(135deg, #17a673, #138f63);
+  box-shadow: 0 6px 14px rgba(31, 180, 124, 0.35);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.btn-success:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 8px rgba(31, 180, 124, 0.2);
+}
+
+/* زرار أساسي (أزرق) */
+.btn-primary {
+  background: linear-gradient(135deg, #3a57e8, #334bcc);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(58, 87, 232, 0.25);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #334bcc, #2a3eb3);
+  box-shadow: 0 6px 14px rgba(58, 87, 232, 0.35);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 8px rgba(58, 87, 232, 0.2);
+}
+
+/* زرار ثانوي (رمادي أنيق) */
+.btn-secondary {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(108, 117, 125, 0.25);
+}
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #5a6268, #4e555b);
+  box-shadow: 0 6px 14px rgba(108, 117, 125, 0.35);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.btn-secondary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 8px rgba(108, 117, 125, 0.2);
+}
+        .islamic-border {
+            position: relative;
+        }
+        
+        .islamic-border::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, #8BA794, #5D6E75);
+            border-radius: 3px;
+        }
+        
+        .testimonial-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%238BA794" stroke-width="0.5" d="M20,20 L80,20 L80,80 L20,80 Z M30,30 L70,30 L70,70 L30,70 Z"/></svg>');
+            background-size: 100px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .counter {
+            transition: all 1s ease-out;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #8BA794 !important;
+            color: white !important;
+          }
+        
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-card p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        /* Flip cards */
+        .flip-card { perspective: 1000px; height: 280px; }
+        @media (min-width: 1024px) { .flip-card { height: 300px; } }
+        .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s; }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0.5rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+        .flip-front { z-index: 2; }
+        .flip-back { transform: rotateY(180deg); }
+        .ar-hero {
+          direction: rtl;            /* للغة العربية */
+          text-align: center;        /* تمركز النص */
+          margin-inline: auto;       /* تمركز الحاوي */
+          max-width: 60ch;           /* عرض قراءة مريح */
+          line-height: 1.8;          /* تباعد أسطر متناسق */
+          padding: 1rem;             /* تنفيس داخلي بسيط */
+          font-size: clamp(1rem, 0.9rem + 0.8vw, 1.25rem); /* حجم مرن */
+        }
+        .ar-hero h2 {
+          margin: 0 0 .5rem;
+          font-weight: 700;
+        }
+        .ar-hero p {
+          margin: .5rem 0;
+        }
+        .edu-hero {
+          min-height: 100vh;            
+          display: grid;
+          place-items: center;          
+          padding: 24px;
+          background: #ffffff;        
+        }
+
+        .edu-container {
+          max-width: 720px;             
+          margin: 0 auto;               
+          text-align: center;          
+          direction: rtl;              
+          line-height: 1.9;            
+          color: #111827;               
+          font-family: "Noto Naskh Arabic", "Amiri", system-ui, sans-serif;
+        }
+
+        .edu-container h2 {
+          margin: 0 0 12px;
+          font-size: 28px;
+          font-weight: 700;
+        }
+
+        .edu-container p {
+          margin: 8px 0;
+          font-size: 18px;
+        }
+    </style>
+</head>
+<body class="text-right">
+    <!-- Top Bar -->
+    <div class="bg-gray-100 border-b border-gray-200">
+        <div class="container mx-auto px-4 py-2">
+            <div class="flex flex-wrap justify-start items-center gap-4 text-sm text-[#5D6E75]">
+                <a href="/pages/Contact-us" class="hover:text-[#2F3456] transition-colors">تواصل معنا</a>
+                <span class="text-gray-300 hidden sm:inline">|</span>
+                <a href="/pages/Refund-Cancellation-Policy" class="hover:text-[#2F3456] transition-colors">سياسة الاسترجاع والإلغاء</a>
+                <span class="text-gray-300 hidden sm:inline">|</span>
+                <a href="/pages/Terms" class="hover:text-[#2F3456] transition-colors">الشروط والأحكام</a>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <!-- Header -->
+    <header class="bg-[#E9E4DC] shadow-md relative z-40">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <!-- Logo (Right) -->
+            <a href="/" class="flex items-center gap-3 group">
+                <img 
+                    src="https://afiidah.com/store/1/logo%20png.png" 
+                    alt="شعار أكاديمية أفئدة" 
+                    class="w-16 h-16 object-contain group-hover:opacity-90 transition-opacity"
+                >
+                <h1 class="text-2xl font-bold text-[#2F3456]">أكاديمية أفئدة</h1>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-6 space-x-reverse items-center">
+                <a href="/" class="text-[#2F3456] hover:text-[#5D6E75] font-medium transition-colors">الرئيسية</a>
+                <a href="https://afiidah.com/about" class="text-[#5D6E75] hover:text-[#8BA794] font-medium transition-colors">من نحن</a>
+                <a href="https://afiidah.com/classes" class="text-[#5D6E75] hover:text-[#8BA794] font-medium transition-colors">الدورات</a>
+                <a href="https://afiidah.com/instructor-finder" class="text-[#5D6E75] hover:text-[#8BA794] font-medium transition-colors">اكتشف المدربين</a>
+            </nav>
+
+            <!-- Desktop Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-3 space-x-reverse">
+                @guest
+                    <a href="{{ url('/login') }}" class="bg-[#2F3456] text-white px-4 py-2 rounded-lg hover:bg-[#5D6E75] transition shadow-sm">سجل كمدرب</a>
+                    <a href="{{ url('/register') }}" class="bg-[#8BA794] text-white px-4 py-2 rounded-lg hover:bg-[#6B8674] transition shadow-sm">سجل كمتدرب</a>
+                @endguest
+
+                @auth
+                    <a href="{{ url('/panel') }}" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition shadow-sm">لوحة التحكم</a>
+                @endauth
+            </div>
+
+            <!-- Mobile Menu Button (Left in RTL) -->
+            <button id="mobile-menu-btn" class="md:hidden text-[#2F3456] hover:text-[#5D6E75] focus:outline-none p-2 rounded-md transition-colors" aria-label="تبديل القائمة" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 shadow-lg absolute w-full left-0 top-full z-50 transform origin-top transition-all duration-300 ease-in-out">
+            <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+                <!-- Mobile Language Switcher -->
+                <div class="flex md:hidden justify-center gap-2 mb-2">
+                    <a href="/?lang=en" class="flex items-center px-4 py-2 hover:bg-gray-100 text-gray-600 rounded-full text-sm font-medium transition-all duration-300 hover:text-[#2F3456]">
+                        <span>EN</span>
+                    </a>
+                    <a href="/?lang=ar" class="flex items-center px-4 py-2 bg-gradient-to-r from-[#2F3456] to-[#8BA794] text-white rounded-full text-sm font-bold shadow-sm transition-all duration-300 transform scale-105">
+                        <span>AR</span>
+                    </a>
+                    <a href="/?lang=fr" class="flex items-center px-4 py-2 hover:bg-gray-100 text-gray-600 rounded-full text-sm font-medium transition-all duration-300 hover:text-[#2F3456]">
+                        <span>FR</span>
+                    </a>
+                </div>
+                <a href="/" class="text-[#2F3456] hover:text-[#5D6E75] font-medium text-lg border-b border-gray-100 pb-2">الرئيسية</a>
+                <a href="https://afiidah.com/about" class="text-[#5D6E75] hover:text-[#8BA794] font-medium text-lg border-b border-gray-100 pb-2">من نحن</a>
+                <a href="https://afiidah.com/classes" class="text-[#5D6E75] hover:text-[#8BA794] font-medium text-lg border-b border-gray-100 pb-2">الدورات</a>
+                <a href="https://afiidah.com/instructor-finder" class="text-[#5D6E75] hover:text-[#8BA794] font-medium text-lg border-b border-gray-100 pb-2">اكتشف المدربين</a>
+                
+                <div class="flex flex-col space-y-3 pt-2">
+                    @guest
+                        <a href="{{ url('/login') }}" class="bg-[#2F3456] text-white px-4 py-3 rounded-lg hover:bg-[#5D6E75] transition text-center shadow-sm">سجل كمدرب</a>
+                        <a href="{{ url('/register') }}" class="bg-[#8BA794] text-white px-4 py-3 rounded-lg hover:bg-[#6B8674] transition text-center shadow-sm">سجل كمتدرب</a>
+                    @endguest
+                    @auth
+                        <a href="{{ url('/panel') }}" class="bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition text-center shadow-sm">لوحة التحكم</a>
+                    @endauth
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Language Switcher (Fixed Top-Left for RTL) -->
+    <!-- Language Switcher (Desktop Fixed RTL) -->
+    <div class="hidden md:flex fixed top-4 left-4 bg-white/90 backdrop-blur-sm p-1.5 rounded-full shadow-lg gap-1 z-50 border border-gray-100/50">
+        <a href="/?lang=en" class="flex items-center px-4 py-2 hover:bg-gray-100 text-gray-600 rounded-full text-sm font-medium transition-all duration-300 hover:text-[#2F3456]">
+            <span>EN</span>
+        </a>
+        <a href="/?lang=ar" class="flex items-center px-4 py-2 bg-gradient-to-r from-[#2F3456] to-[#8BA794] text-white rounded-full text-sm font-bold shadow-sm transition-all duration-300 transform scale-105">
+            <span>AR</span>
+        </a>
+        <a href="/?lang=fr" class="flex items-center px-4 py-2 hover:bg-gray-100 text-gray-600 rounded-full text-sm font-medium transition-all duration-300 hover:text-[#2F3456]">
+            <span>FR</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            if(btn && menu){
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menu.classList.toggle('hidden');
+                    const expanded = menu.classList.contains('hidden') ? 'false' : 'true';
+                    btn.setAttribute('aria-expanded', expanded);
+                });
+    
+                // Close on link click
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        menu.classList.add('hidden');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+    
+                // Close on click outside
+                document.addEventListener('click', (e) => {
+                     if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                        menu.classList.add('hidden');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    </script>
+
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-[#8BA794] via-[#BAC6B8] to-[#2F3456] py-20">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+        
+        <!-- Content Section -->
+        <div class="md:w-1/2 mb-10 md:mb-0">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 islamic-border">
+                "أفئدة… مدرسة للقلوب والعقول، حيث يتنفس القرآن علماً ويزهر حياةً"
+            </h2>
+            <p class="text-white text-lg mb-8 leading-relaxed font-medium">
+                في عالم السرعة والتشويش، تأتي أفئدة لتعيد أصالة العلم والطمأنينة إلى القلب. نحن لسنا مجرد منصة تعليمية، بل رحلة روحية وفكرية تعيد وصلك بالوحي الذي بنى حضارةً، وفتح العقول، وأثار القلوب.
+                هنا لا نعلمك التلاوة فحسب، بل نفتح لك أبواب التدبر، ونبني جسوراً بين النص والمعنى، بين السيرة والواقع، بين الفقه والحياة، بين الاعتقاد واليقين.
+                مع أفئدة، يصبح العلم تجربة حية، حيث يلتقي الحفظ بالفهم، والمعرفة بالتطبيق، لتخرج جيلاً يعرف كيف يقرأ القرآن… وكيف يحيا به.
+            </p>
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="https://afiidah.com/login" class="inline-block bg-[#8BA794] hover:bg-[#5D6E75] text-white px-8 py-3 rounded-md font-medium text-lg transition duration-300">سجّل الآن</a>
+                <a href="https://afiidah.com/classes" class="inline-block bg-transparent hover:bg-white/10 text-white border-2 border-white px-8 py-3 rounded-md font-medium text-lg transition duration-300">استكشف الدورات</a>
+            </div>
+        </div>
+        
+        <!-- Image Section -->
+        <div class="md:w-1/2 flex justify-center">
+            <div class="relative w-64 h-64 md:w-80 md:h-80 bg-white rounded-full shadow-xl flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-8 border-orange-200 opacity-30"></div>
+                <div class="absolute inset-8 rounded-full border-8 border-blue-200 opacity-30"></div>
+                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-xl">
+                    <img src="https://i.pinimg.com/1200x/73/f8/99/73f8990c9613a05b32c2b4f02dc06c80.jpg" alt="صورة رمضانية" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+    <section class="py-16 bg-[#E9E4DC]">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">تصفح التصنيفات التعليمية</h2>
+          <p class="text-[#5D6E75] max-w-2xl mx-auto text-sm">جميع الفروع التي يقدمها أكاديمية  أفئدة بين يديك – اختر المجال الذي يناسبك</p>
+        </div>
+    
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          @foreach ($categories as $category)
+            <a href="{{ url('/categories/' . $category->slug) }}"
+               class="bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] rounded-xl p-6 text-center hover:shadow-lg transition duration-300">
+              <div class="text-4xl mb-2 text-[#5D6E75]">
+                <i class="fas fa-folder-open"></i>
+              </div>
+              <h4 class="font-bold text-lg text-[#2F3456] mb-1">{{ $category->title }}</h4>
+              <p class="text-sm text-[#5D6E75]">{{ Str::limit(strip_tags($category->description), 60) }}</p>
+            </a>
+          @endforeach
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- About Section -->
+    <section class="py-16 bg-[#E9E4DC]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">من نحن</h2>
+                <p class="text-[#5D6E75] max-w-3xl mx-auto"> أفئدة… ليست مجرد منصة تعليمية، بل قلب نابض بالعلم، وفضاء يلتقي فيه القرآن بالمنهجية، والسنة بالحياة، والفقه بالواقع، والعقيدة باليقين.
+
+نحن نؤمن أن العلم الشرعي ليس مادة جامدة، بل نور يُهدي القلوب، وقوة تصنع أمة، ورسالة تُحيا في الواقع. لذلك صممنا برامجنا لتكون رحلة متدرجة، تبدأ من التلاوة والحفظ، وتمتد إلى التدبر والفهم، ثم تنضج في الفقه والأصول، وتتوج باليقين العقدي والسلوك العملي.
+
+في أفئدة، يقودك نخبة من العلماء والمدرسين الذين جمعوا بين أصالة التلقي عن كبار أهل العلم، وخبرة التعليم الأكاديمي المعاصر. نحن نضع بين يديك أدوات شرعية رصينة، ووسائل تعليمية عصرية، لتتعلّم بوعي، وتفهم بعمق، وتعمل بثبات.
+
+رسالتنا أن نُخرّج جيلًا راسخ العلم، ثابت الإيمان، متوازن الفكر، قادرًا على حمل رسالة القرآن والسنة إلى العالم، بمنهجية أصيلة ولغة تصل إلى القلوبِ والعقول</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start">
+                <div class="w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- الرسالة -->
+                        <div class="bg-[#BAC6B8] p-8 rounded-lg shadow-md relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#BAC6B8] rounded-full opacity-20"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-[#2F3456] mb-4">الرسالة</h3>
+                                <p class="text-[#5D6E75] mb-4 text-sm">
+                                  رسالتنا في أفئدة أن نعيد وصل الإنسان بالوحي؛ أن نعلّمه كيف يتلو القرآن بلسانه، ويفهمه بعقله، ويعيشه بقلبه، ويُجسده في سلوكه.
+                                </p>
+                                <p class="text-[#5D6E75] mb-4 text-sm">
+                                  لسنا مجرد أكاديمية لتقديم الدروس، بل مدرسة حياة: حيث يبدأ الطالب من أبجديات التلاوة، ثم يترقى في مدارج الحفظ والتدبر، لينتقل إلى رحاب التفسير والفقه والعقيدة، ويكتمل وعيه بمعرفة السيرة والتاريخ واللغة.
+                                </p>
+                                <p class="text-[#5D6E75] mb-4 text-sm">
+                                  نؤمن أن خدمة القرآن لا تنحصر في حلقات الحفظ أو دروس التفسير، بل تشمل بناء منظومة متكاملة تُخرّج مسلمًا متوازنًا: يقرأ النصوص بعين الباحث، ويفهمها بقلب المؤمن، ويطبقها بعقل المصلح.
+                                </p>
+                                <p class="text-[#5D6E75] mb-4 text-sm">
+                                  رسالتنا أن نكسر الفجوة بين النصوص والواقع، بين العلم والعمل، بين الحفظ والفهم، فنمنح الطالب علمًا أصيلًا، وأدواتٍ عصرية، تجعل من تعلّمه رحلة مؤثرة تمتد من داخله إلى محيطه، ومن محيطه إلى العالم.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- الأهداف -->
+                        <div class="bg-[#BAC6B8] p-8 rounded-lg shadow-md relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#BAC6B8] rounded-full opacity-20"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-[#2F3456] mb-4">الأهداف</h3>
+                                <p class="text-[#5D6E75] mb-4 text-sm">
+                                تسعى أكاديمية أفئدة إلى أن تجعل العلم الشرعي نورًا يضيء القلب والعقل معًا، وأن تحول التعلم من مجرد حفظ وتلقين إلى رحلة متكاملة تُثمر فهمًا ووعيًا وسلوكًا. ولأجل ذلك وضعت لنفسها أهدافًا واضحة تُترجم رؤيتها ورسالتها إلى واقع ملموس:
+                                </p>
+                                <div class="space-y-3">
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">1.</span><p class="text-[#5D6E75] text-sm">تعليم اللغة العربية بأسلوب حيّ ومنهجي...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">2.</span><p class="text-[#5D6E75] text-sm">تقديم برامج متكاملة في علوم القرآن...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">3.</span><p class="text-[#5D6E75] text-sm">غرس الفهم الصحيح للنصوص الشرعية...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">4.</span><p class="text-[#5D6E75] text-sm">تصميم برامج خاصة بالأطفال...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">5.</span><p class="text-[#5D6E75] text-sm">مراعاة المسلمين في المهجر...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">6.</span><p class="text-[#5D6E75] text-sm">توفير بيئة تعليمية آمنة ومنضبطة...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">7.</span><p class="text-[#5D6E75] text-sm">التيسير على غير الناطقين بالعربية...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">8.</span><p class="text-[#5D6E75] text-sm">تنمية الفكر النقدي والقدرة على الاستنباط...</p></div>
+                                  <div class="flex items-start"><span class="text-[#8BA794] font-bold ml-2 text-sm">9.</span><p class="text-[#5D6E75] text-sm">غرس روح الرسالة في نفوس المتعلمين...</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الصف الثاني: العناصر الثلاثة بعرض كامل -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                <!-- فريقنا -->
+                <div class="bg-white p-6 rounded-lg shadow-md w-full">
+                    <div class="flex items-start">
+                        <div class="bg-[#BAC6B8] p-3 rounded-full mr-8 text-[#2F3456]">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="mr-4">
+                            <h4 class="font-bold text-lg text-[#2F3456]">فريقنا</h4>
+                            <p class="text-[#5D6E75]"> يقف خلف أكاديمية أفئدة فريق يجمع بين العلماء والمدرسين والمتخصصين... الفريق في أفئدة يجمع بين: أصالة السند، قوة المنهج، ورحابة الروح</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تميزنا (الوسط) -->
+                <div class="bg-white p-6 rounded-lg shadow-md w-full">
+                    <div class="flex items-start">
+                        <div class="bg-[#BAC6B8] p-3 rounded-full mr-8 text-white">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="mr-4">
+                            <h4 class="font-bold text-lg text-[#2F3456]">تميزنا</h4>
+                            <p class="text-[#5D6E75]">
+                              شمولية... تربية... مرونة... أصالة... تميز...<br><br>
+                              أفئدة… ليست مجرد أكاديمية، إنها مدرسة قلوب وعقول
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منهجيتنا -->
+                <div class="bg-white p-6 rounded-lg shadow-md w-full">
+                    <div class="flex items-start">
+                        <div class="bg-[#8BA794] p-3 rounded-full mr-8 text-white">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="mr-4">
+                            <h4 class="font-bold text-lg text-[#2F3456]">منهجيتنا</h4>
+                            <p class="text-[#5D6E75]">
+                              نتبع في أفئدة منهجًا يقوم على ثلاث ركائز:<br>
+                              1. الأصالة...<br>
+                              2. التدرج...<br>
+                              3. المعاصرة...<br><br>
+                              منهجيتنا ليست حشوًا للمعلومات، بل رحلة متكاملة...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+   
+    <!-- Educational Programs Section -->
+    <section class="py-20 bg-[#E9E4DC] relative overflow-hidden">
+      <!-- Background Pattern -->
+      <div class="absolute inset-0 opacity-5">
+        <div class="absolute top-10 right-10 w-32 h-32 bg-[#8BA794] rounded-full"></div>
+        <div class="absolute bottom-20 left-10 w-24 h-24 bg-[#2F3456] rounded-full"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-[#BAC6B8] rounded-full"></div>
+      </div>
+      
+      <div class="container mx-auto px-4 relative z-10">
+        <!-- Section Title -->
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-[#2F3456] mb-6 islamic-border inline-block">البرامج التعليمية</h2>
+          <div class="max-w-5xl mx-auto space-y-4 text-center">
+            <p class="text-[#5D6E75] text-lg leading-relaxed">
+              في أكاديمية أفئدة، لا نُقدّم العلم كموادٍ مبعثرة، بل كرحلة متكاملة تعيد للقرآن والسنة مكانتهما في القلب والعقل.
+            </p>
+            <p class="text-[#5D6E75] text-lg leading-relaxed">
+              برامجنا التعليمية صُممت لتكون جسورًا بين النصوص والحياة، وبين الحفظ والفهم، وبين التلقي والتطبيق.
+            </p>
+            <p class="text-[#5D6E75] text-lg leading-relaxed">
+              لهذا قسمنا محتوياتنا إلى ثمانية تصنيفات رئيسية تشكل أعمدة البناء العلمي:
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Programs Display -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <!-- القرآن وعلومه -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#2F3456] to-[#8BA794] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#2F3456] to-[#8BA794] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-quran"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">القرآن وعلومه</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">من التلاوة والتجويد إلى القراءات والإعجاز</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- الحديث وعلومه -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">الحديث وعلومه</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">من مصطلح الحديث إلى فقه النصوص والروايات</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- القصص القرآني -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-scroll"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">القصص القرآني</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">حيث تتحول القصص إلى دروس وسنن تُعاش</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- السنة النبوية -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#8BA794] to-[#5D6E75] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#8BA794] to-[#5D6E75] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-user-ninja"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">السنة النبوية</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">شمائل، دلائل، وهدي عملي</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- التراجم والسير -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#2F3456] to-[#BAC6B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#2F3456] to-[#BAC6B8] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">التراجم والسير</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">من السيرة النبوية إلى سير الصحابة والعلماء</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- الفقه وعلومه -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">الفقه وعلومه</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">من أحكام العبادات والمعاملات إلى القواعد والمقاصد</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- اللغة العربية -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#5D6E75] to-[#2F3456] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#5D6E75] to-[#2F3456] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-language"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">اللغة العربية</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">النحو، الصرف، البلاغة، والإعجاز البياني</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- العقيدة وعلومه -->
+          <div class="program-card group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#8BA794] to-[#2F3456] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-8 text-center">
+              <div class="w-20 h-20 bg-gradient-to-br from-[#8BA794] to-[#2F3456] rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-mosque"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#2F3456] mb-4 group-hover:text-white transition-colors duration-300">العقيدة وعلومها</h3>
+              <p class="text-[#5D6E75] mb-6 group-hover:text-white/90 transition-colors duration-300">التوحيد، الإيمان، الفرق، وردّ الشبهات</p>
+              <div class="flex justify-center space-x-2 space-x-reverse">
+                <span class="px-3 py-1 bg-[#8BA794] text-white text-xs rounded-full">مبتدئ</span>
+                <span class="px-3 py-1 bg-[#BAC6B8] text-[#2F3456] text-xs rounded-full">متوسط</span>
+                <span class="px-3 py-1 bg-[#5D6E75] text-white text-xs rounded-full">متقدم</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Levels and Features -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <!-- Levels Section -->
+          <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-[#2F3456] mb-6 text-center">المستويات التعليمية</h3>
+            <p class="text-[#5D6E75] mb-8 text-center">كل تصنيف يتدرج عبر مستويات ثلاثة (مبتدئ – متوسط – متقدم)، ليجد كل طالب مكانه الطبيعي، سواء كان في بداياته الأولى، أو في رحلته نحو التمكين.</p>
+            <div class="space-y-4">
+              <div class="flex items-center p-4 bg-gradient-to-r from-[#8BA794] to-[#BAC6B8] rounded-lg">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#2F3456] font-bold text-lg ml-4">1</div>
+                <div>
+                  <h4 class="font-bold text-white">المستوى المبتدئ</h4>
+                  <p class="text-white/90 text-sm">أساسيات العلوم وبناء القواعد</p>
+                </div>
+              </div>
+              <div class="flex items-center p-4 bg-gradient-to-r from-[#5D6E75] to-[#8BA794] rounded-lg">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#2F3456] font-bold text-lg ml-4">2</div>
+                <div>
+                  <h4 class="font-bold text-white">المستوى المتوسط</h4>
+                  <p class="text-white/90 text-sm">التعمق والربط بين العلوم</p>
+                </div>
+              </div>
+              <div class="flex items-center p-4 bg-gradient-to-r from-[#2F3456] to-[#5D6E75] rounded-lg">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#2F3456] font-bold text-lg ml-4">3</div>
+                <div>
+                  <h4 class="font-bold text-white">المستوى المتقدم</h4>
+                  <p class="text-white/90 text-sm">التمكين والإجادة والبحث</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Section -->
+          <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-[#2F3456] mb-6 text-center">محتوى تفاعلي</h3>
+            <p class="text-[#5D6E75] mb-8 text-center">برامجنا ليست مجرد دروس نظرية، بل محتويات تفاعلية تشمل:</p>
+            <div class="space-y-4">
+              <div class="flex items-center p-4 bg-[#E9E4DC] rounded-lg hover:bg-[#BAC6B8] transition-colors duration-300">
+                <div class="w-12 h-12 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-xl ml-4">
+                  <i class="fas fa-video"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-[#2F3456]">حلقات مباشرة</h4>
+                  <p class="text-[#5D6E75] text-sm">مع المدرسين والخبراء</p>
+                </div>
+              </div>
+              <div class="flex items-center p-4 bg-[#E9E4DC] rounded-lg hover:bg-[#BAC6B8] transition-colors duration-300">
+                <div class="w-12 h-12 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-xl ml-4">
+                  <i class="fas fa-play-circle"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-[#2F3456]">مواد مسجلة</h4>
+                  <p class="text-[#5D6E75] text-sm">منظمة ومتاحة على مدار الساعة</p>
+                </div>
+              </div>
+              <div class="flex items-center p-4 bg-[#E9E4DC] rounded-lg hover:bg-[#BAC6B8] transition-colors duration-300">
+                <div class="w-12 h-12 bg-[#2F3456] rounded-full flex items-center justify-center text-white text-xl ml-4">
+                  <i class="fas fa-hands"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-[#2F3456]">أنشطة تطبيقية</h4>
+                  <p class="text-[#5D6E75] text-sm">وأسئلة تدبرية</p>
+                </div>
+              </div>
+              <div class="flex items-center p-4 bg-[#E9E4DC] rounded-lg hover:bg-[#BAC6B8] transition-colors duration-300">
+                <div class="w-12 h-12 bg-[#BAC6B8] rounded-full flex items-center justify-center text-[#2F3456] text-xl ml-4">
+                  <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-[#2F3456]">متابعة فردية</h4>
+                  <p class="text-[#5D6E75] text-sm">وتقارير إنجاز</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Message -->
+        <div class="bg-gradient-to-r from-[#2F3456] via-[#8BA794] to-[#BAC6B8] rounded-2xl p-12 text-center text-white">
+          <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-[#2F3456] text-4xl mx-auto mb-8">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3 class="text-3xl font-bold mb-6">هدفنا الشامل</h3>
+          <p class="text-xl leading-relaxed max-w-4xl mx-auto mb-8">
+            أن يعيش الطالب العلم بكل أبعاده: تلاوةً وفهمًا، لغةً وتعبيرًا، عقيدةً ويقينًا، فقهًا وسلوكًا.
+          </p>
+          <p class="text-lg leading-relaxed max-w-3xl mx-auto">
+            فأفئدة ليست مجرد أكاديمية… إنها بوابة نحو بناء إنسان قرآني متوازن، متسلّح بالعلم ومتصالح مع واقعه.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Target Groups Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">الفئات المستهدفة</h2>
+                <p class="text-[#5D6E75] max-w-4xl mx-auto text-lg leading-relaxed mb-8">
+                    أفئدة ليست للأكاديميين وحدهم، ولا للمتخصصين فقط، بل هي لكل قلبٍ يطلب الهداية، ولكل عقلٍ يبحث عن العلم، ولكل أسرةٍ تسعى لتربية متوازنة. برامجنا صُممت لتخاطب شرائح متنوعة من المجتمع:
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1. الأطفال والناشئة (6–14 سنة) -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#2F3456] to-[#8BA794] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-child"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">الأطفال والناشئة (4-14 سنة)</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>برامج مبسطة في التلاوة والحفظ.</li>
+                                <li>قصص قرآنية وتربوية تزرع القيم.</li>
+                                <li>أنشطة تفاعلية تعلّم اللغة وتغرس حب الدين.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. الشباب والطلاب (15–25 سنة) -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-user-graduate"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">الشباب والطلاب (15–25 سنة)</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>مسارات متدرجة في القرآن، الحديث، الفقه، والعقيدة.</li>
+                                <li>تعزيز الهوية الإسلامية وتحصين الفكر من الشبهات.</li>
+                                <li>أدوات لغوية ومنهجية لتقوية التحصيل الأكاديمي.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. الكبار والباحثون (25+ سنة) -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-book-reader"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">الكبار والباحثون (25 سنة فأكثر)</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>دورات معمقة في العلوم الشرعية واللغة.</li>
+                                <li>برامج للمقاصد والفقه المقارن.</li>
+                                <li>مسارات للراغبين في التوسع أو التأهيل للتدريس.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. النساء -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#8BA794] to-[#5D6E75] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-person-dress"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">النساء</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>برامج مخصصة في التلاوة والحفظ والفقه الأسري.</li>
+                                <li>محتوى يعزز دور المرأة في التربية وحمل الرسالة.</li>
+                                <li>بيئة تعليمية آمنة ومنفصلة تراعي الخصوصية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. المسلمون في المهجر -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#2F3456] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-globe"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">المسلمون في المهجر</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>برامج تراعي فروق التوقيت والخصوصيات الثقافية.</li>
+                                <li>تعليم اللغة العربية من الصفر.</li>
+                                <li>أساسيات الدين بلغة مبسطة وواضحة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. غير الناطقين بالعربية -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] text-white rounded-lg p-6 shadow-md">
+                            <div class="text-3xl mb-4 text-center"><i class="fas fa-language"></i></div>
+                            <h3 class="text-xl font-bold mb-2 text-center">غير الناطقين باللغةّ العربية</h3>
+                    </div>
+                        <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+                            <ul class="text-sm leading-loose list-disc pr-5">
+                                <li>مسارات خاصة لتعليم العربية قراءة وكتابة وتحدثًا.</li>
+                                <li>برامج تعريفية بالإسلام بأسلوب سهل وميسر.</li>
+                                <li>دورات تجمع بين تعلم اللغة وفهم النصوص الدينية الأساسية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Section: ماذا سيتعلم الطالب في أكاديمية أفئدة؟ -->
+<section class="py-20 bg-[#E9E4DC]">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">ماذا سيتعلم الطالب في أكاديمية أفئدة؟</h2>
+      <p class="text-[#5D6E75] max-w-3xl mx-auto text-lg leading-relaxed">حين يلتحق الطالب بأفئدة، فإنه لا يدخل صفًا تقليديًا، بل يبدأ رحلة متدرجة، تجمع بين العلم والعمل، بين النصوص والواقع، وبين العقل والروح. نحن لا نقدّم دروسًا متفرقة، بل نبني منظومة متكاملة، تجعل الطالب يعيش مع القرآن والسنة علمًا وحياةً.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- 1. القرآن وعلومه -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#2F3456] to-[#8BA794] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-quran"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">القرآن وعلومه</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يتلو القرآن تلاوة صحيحة، ويحفظه حفظًا متقنًا، ويفهم معانيه، ويتعرف على أصول التفسير والإعجاز والقراءات.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. الحديث وعلومه -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-book-open"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">الحديث وعلومه</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يميز الصحيح من الضعيف، ويتعلم مصطلح الحديث، ويغوص في صحيح البخاري ومسلم، ويستنبط الأحكام من الأحاديث.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. القصص القرآني -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-scroll"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">القصص القرآني</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يستلهم من قصص الأنبياء والأمم السابقة دروسًا في الصبر والإصلاح والقيادة، ويربط بين السنن الإلهية والواقع المعاصر.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. السنة النبوية -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#8BA794] to-[#5D6E75] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-user-ninja"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">السنة النبوية</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يتعرف على الشمائل والدلائل النبوية، ويقتدي بالسنن العملية في العبادة والمعاملة والسلوك اليومي.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. التراجم والسير -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#2F3456] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-users"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">التراجم والسير</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يعيش مع سيرة النبي ﷺ، ويتعلم من مواقف الصحابة والأئمة، ويكتشف القدوات التي صنعت حضارتنا.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. الفقه وعلومه -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-balance-scale"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">الفقه وعلومه</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يعبد الله على بصيرة، فيتفقه في الصلاة والصيام والزكاة، ويفهم المعاملات، ويستوعب القواعد والمقاصد الشرعية.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. اللغة العربية -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#5D6E75] to-[#2F3456] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-language"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">اللغة العربية</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يتقن لغة القرآن، من النحو والصرف إلى البلاغة والإعجاز البياني، ليملك أدوات الفهم والتعبير.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. العقيدة وعلومها -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front bg-gradient-to-br from-[#8BA794] to-[#2F3456] text-white rounded-lg p-6 shadow-md">
+            <div class="text-3xl mb-4 text-center"><i class="fas fa-mosque"></i></div>
+            <h3 class="text-xl font-bold mb-2 text-center">العقيدة وعلومها</h3>
+          </div>
+          <div class="flip-face flip-back bg-white text-[#2F3456] rounded-lg p-6 shadow-md">
+            <p class="text-sm leading-loose">كيف يبني يقينه على أساس التوحيد وأركان الإيمان، ويتعلم الرد على الشبهات، ويكوّن عقيدة راسخة متوازنة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="my-10">
+        <div class="h-px bg-gradient-to-l from-[#2F3456] via-[#8BA794] to-[#BAC6B8] opacity-50"></div>
+      </div>
+
+      <div class="text-center">
+        <h3 class="text-2xl font-bold text-[#2F3456] mb-4">النتيجة</h3>
+        <p class="text-[#5D6E75] text-lg leading-relaxed max-w-4xl mx-auto">"الطالب الذي يتخرج من أفئدة، لا يكتفي بأن يكون حافظًا أو قارئًا، بل يصبح إنسانًا قرآنيًا: قارئًا بوعي، فاهمًا بعمق، عاملًا بما تعلم، ثابت العقيدة، سليم اللغة، متوازن الفكر، وقادرًا على حمل رسالة القرآن والسنة إلى نفسه وأسرته ومجتمعه والعالم."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Scientific Team Section -->
+    <section class="py-16 bg-[#E9E4DC]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">فريقنا العلمي</h2>
+              
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Specialization 1 -->
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#2F3456] to-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2F3456] mb-3">التأصيل</h3>
+                    <p class="text-[#5D6E75] text-sm">ربط الطالب مباشرة بالمصادر الشرعية الموثوقة.</p>
+                </div>
+
+                <!-- Specialization 2 -->
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2F3456] mb-3">التدرج</h3>
+                    <p class="text-[#5D6E75] text-sm">بناء المسار من المبتدئ حتى المتقدم بخطوات واضحة.</p>
+                </div>
+
+                <!-- Specialization 3 -->
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2F3456] mb-3">المعاصرة</h3>
+                    <p class="text-[#5D6E75] text-sm">استخدام أدوات تفاعلية وتقنيات تعليمية حديثة.</p>
+                </div>
+
+                <!-- Specialization 4 -->
+                <div class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#8BA794] to-[#5D6E75] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                        <i class="fas fa-user-ninja"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2F3456] mb-3">التربية</h3>
+                    <p class="text-[#5D6E75] text-sm">الجمع بين المعرفة والتزكية، بين العلم والعمل.</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-[#2F3456] to-[#8BA794] rounded-lg p-8 text-white">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-[#2F3456] text-2xl mx-auto mb-6">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">فريق أفئدة… خبراؤنا</h3>
+                    <div class="text-lg leading-relaxed max-w-4xl mx-auto space-y-4 text-right">
+                        <p>وراء كل برنامج في أكاديمية أفئدة يقف فريق علمي وتربوي استثنائي؛ يجمع بين أصالة التلقي وعمق التكوين، وبين خبرة التدريس وحداثة الوسائل.</p>
+                        <p>تتلمذ علماؤنا وأساتذتنا على كبار العلماء، وتخرّجوا في الجامعات الشرعية والأكاديمية المرموقة، فامتلكوا سندًا راسخًا وقوة تكوين متينة، ودمجوا أدوات البحث العلمي بأحدث مهارات التعليم والتقنيات التفاعلية.</p>
+                        <p>فريقنا ليس مجرّد ناقلٍ للمعلومات، بل مربّون ومرشدون يعيشون العلم قبل أن يدرّسوه، ويقدّمونه بروح صادقة وحرصٍ أبوي. خبرتهم العملية والتربوية تمكّنهم من تبسيط المعارف العميقة وتحويل النصوص الكبرى إلى دروس حيّة تقرّب الطالب من القرآن والسنة بأسلوب منهجي متدرّج، يراعي مستوى المتعلم وعمره واحتياجاته.</p>
+                      
+                        <p>في أفئدة، لا يتوقف دور الفريق عند إلقاء الدروس؛ بل يمتدّ إلى متابعة فردية دقيقة، وتوجيه علمي وروحي يُرافق الطالب خطوةً بخطوة، فيشعر أن معلمه حاضرٌ بقلبه لا مجرد صورة على شاشة.</p>
+                        <p class="mt-6">إن قوة أفئدة ليست في مناهجها فحسب، بل في قلوب علمائها ومعلميها الذين توحّدوا على رسالة واحدة: تخريج جيلٍ راسخ العلم، متوازن الفكر، ثابت الإيمان، وقادر على حمل رسالة القرآن والسنة بوعي وإتقان</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Methods and Assessment Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">طرق التعليم والتقييم</h2>
+                <p class="text-[#5D6E75] max-w-4xl mx-auto text-lg leading-relaxed mb-8">
+                    في أفئدة، لا نؤمن بالتلقين الجاف ولا بالدروس المنفصلة عن الحياة، بل نتبنى منهجًا تعليميًا متكاملًا يجمع بين التلقي والفهم والتطبيق، لنمنح الطالب تجربة حيّة وشاملة.
+                </p>
+            </div>
+            
+            <!-- طرق التعليم -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-[#2F3456] mb-8 text-center">طرق التعليم</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- التعليم المباشر -->
+                    <div class="bg-gradient-to-br from-[#2F3456] to-[#8BA794] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">التعليم المباشر</h4>
+                        <p class="text-sm text-center opacity-90">محاضرات تفاعلية عبر قاعات افتراضية حيّة مع العلماء والمدرسين</p>
+                    </div>
+
+                    <!-- التعليم الذاتي -->
+                    <div class="bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">التعليم الذاتي</h4>
+                        <p class="text-sm text-center opacity-90">مواد مسجلة ومنظمة، تمكّن الطالب من مراجعة الدروس في أي وقت</p>
+                    </div>
+
+                    <!-- الورش التطبيقية -->
+                    <div class="bg-gradient-to-br from-[#5D6E75] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">الورش التطبيقية</h4>
+                        <p class="text-sm text-center opacity-90">تمارين عملية، حلقات نقاش، وأسئلة تدبرية لترسيخ الفهم</p>
+                    </div>
+
+                    <!-- صف مركزي لعُنصريْن أسفل الثلاثة (شكل هرم) -->
+                    <div class="lg:col-span-3 flex flex-col md:flex-row justify-center gap-8">
+                        <!-- التعليم التفاعلي -->
+                        <div class="bg-gradient-to-br from-[#8BA794] to-[#5D6E75] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                            <div class="text-3xl mb-4 text-center">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-3 text-center">التعليم التفاعلي</h4>
+                            <p class="text-sm text-center opacity-90">منتديات، مجموعات نقاش، وأنشطة جماعية تبني روح الفريق</p>
+                        </div>
+
+                        <!-- المتابعة الفردية -->
+                        <div class="bg-gradient-to-br from-[#2F3456] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                            <div class="text-3xl mb-4 text-center">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-3 text-center">المتابعة الفردية</h4>
+                            <p class="text-sm text-center opacity-90">خطط مخصصة لكل طالب، مع إشراف مباشر على تقدمه العلمي والتربوي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-12">
+                <div class="h-px bg-gradient-to-l from-[#2F3456] via-[#8BA794] to-[#BAC6B8] opacity-50"></div>
+            </div>
+
+            <!-- طرق التقييم -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-[#2F3456] mb-8 text-center">طرق التقييم</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- الاختبارات الإلكترونية -->
+                    <div class="bg-gradient-to-br from-[#BAC6B8] to-[#8BA794] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">الاختبارات الإلكترونية</h4>
+                        <p class="text-sm text-center opacity-90">أسئلة موضوعية ومقالية تقيس الفهم النظري</p>
+                    </div>
+
+                    <!-- التقييم الشفهي -->
+                    <div class="bg-gradient-to-br from-[#8BA794] to-[#2F3456] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">التقييم الشفهي</h4>
+                        <p class="text-sm text-center opacity-90">متابعة التلاوة والحفظ واللغة عبر جلسات فردية</p>
+                    </div>
+
+                    <!-- المشاريع العلمية -->
+                    <div class="bg-gradient-to-br from-[#5D6E75] to-[#8BA794] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">المشاريع العلمية</h4>
+                        <p class="text-sm text-center opacity-90">بحوث قصيرة أو عروض تقديمية في موضوعات مختارة</p>
+                    </div>
+
+                    <!-- الأنشطة التطبيقية -->
+                    <div class="bg-gradient-to-br from-[#2F3456] to-[#5D6E75] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">الأنشطة التطبيقية</h4>
+                        <p class="text-sm text-center opacity-90">كتابة تأملات، إجابة عن أسئلة تدبرية، أو مشاركة في نقاشات</p>
+                    </div>
+
+                    <!-- التقييم المستمر -->
+                    <div class="bg-gradient-to-br from-[#8BA794] to-[#BAC6B8] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">التقييم المستمر</h4>
+                        <p class="text-sm text-center opacity-90">متابعة أسبوعية وشهرية، مع ملاحظات تفصيلية لكل طالب</p>
+                    </div>
+
+                    <!-- الشهادات المعتمدة -->
+                    <div class="bg-gradient-to-br from-[#BAC6B8] to-[#2F3456] text-white rounded-lg p-6 shadow-md hover:shadow-lg transition duration-300">
+                        <div class="text-3xl mb-4 text-center">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-center">الشهادات المعتمدة</h4>
+                        <p class="text-sm text-center opacity-90">تُمنح بعد اجتياز المراحل بنجاح، لتوثيق الجهد والتحصيل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-12">
+                <div class="h-px bg-gradient-to-l from-[#2F3456] via-[#8BA794] to-[#BAC6B8] opacity-50"></div>
+            </div>
+
+            <!-- ما يميز نظامنا -->
+            <div class="bg-gradient-to-r from-[#8BA794] to-[#2F3456] rounded-lg p-8 text-white">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-[#2F3456] text-2xl mx-auto mb-6">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">ما يميز نظامنا</h3>
+                    <p class="text-lg leading-relaxed max-w-4xl mx-auto">
+                        طرق التعليم والتقييم في أفئدة ليست مجرد وسيلة لقياس المعلومات، بل جسرٌ لتثبيت العلم، وتربية السلوك، وبناء شخصية متوازنة. نحن نقيم الطالب على مستوى المعرفة، وعلى مستوى المهارة، وعلى مستوى الأثر في حياته اليومية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</section>
+
+
+
+@if (!empty($latestWebinars) && count($latestWebinars))
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-2xl font-bold text-[#4A4A4A] mb-6 islamic-border">أحدث الدورات التعليمية</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @foreach ($latestWebinars as $course)
+        <a href="{{ url('/course/' . $course->slug) }}"
+           class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 block">
+           <div class="h-40 overflow-hidden">
+            <img src="{{ $course->getImage() }}" alt="{{ $course->title }}"
+                 class="w-full h-full object-cover transition duration-300 hover:scale-105">
+          </div>
+          
+          <div class="p-4">
+            <h3 class="text-lg font-bold text-[#4A4A4A] mb-2">{{ $course->title }}</h3>
+            <p class="text-sm text-gray-600">{{ Str::limit(strip_tags($course->description), 80) }}</p>
+          </div>
+        </a>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
+   <!-- Why Choose Us Section -->
+   <section class="py-20 bg-[#BAC6B8]"> <!-- Changed background to Ash gray -->
+    <div class="container mx-auto px-4">
+      <!-- Title -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-[#2F3456] mb-4 inline-block islamic-border">
+          لماذا تختار أكاديمية أفئدة؟
+        </h2>
+        <p class="text-[#5D6E75] max-w-2xl mx-auto text-lg">
+          تعليم شرعي ميسر، بأسعار مناسبة، وجودة عالية، لكل الفئات والأعمار
+        </p>
+      </div>
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature Cards with palette colors -->
+        <div class="feature-card bg-[#E9E4DC] text-[#2F3456] border border-[#BAC6B8]">
+          <i class="fas fa-hand-holding-usd text-[#2F3456]"></i>
+          <h3>رسوم رمزية</h3>
+          <p class="text-[#5D6E75]">أسعار رمزية مدروسة لتكون بمتناول الجميع دون التضحية بالجودة</p>
+        </div>
+        <div class="feature-card bg-[#8BA794] text-white border border-[#BAC6B8]">
+          <i class="fas fa-gift text-[#2F3456]"></i>
+          <h3>خيارات مجانية</h3>
+          <p class="text-[#2F3456]">دروس ومحاضرات وورش عمل مجانية متاحة بشكل دوري</p>
+        </div>
+        <div class="feature-card bg-[#5D6E75] text-white border border-[#BAC6B8]">
+          <i class="fas fa-sliders-h text-[#E9E4DC]"></i>
+          <h3>خطط اشتراك مرنة</h3>
+          <p class="text-[#E9E4DC]">أنظمة اشتراك متنوعة (شهري، سنوي، حسب الدورة) لتناسب الجميع</p>
+        </div>
+        <div class="feature-card bg-[#2F3456] text-white border border-[#BAC6B8]">
+          <i class="fas fa-percentage text-[#E9E4DC]"></i>
+          <h3>منح وخصومات</h3>
+          <p class="text-[#BAC6B8]">توفر خصومات للفئات الخاصة ومنح دراسية للحالات المستحقة</p>
+        </div>
+        <div class="feature-card bg-[#E9E4DC] text-[#2F3456] border border-[#BAC6B8]">
+          <i class="fas fa-award text-[#2F3456]"></i>
+          <h3>شهادات معتمدة</h3>
+          <p class="text-[#5D6E75]">تحصل على شهادة معتمدة في نهاية كل دورة دراسية</p>
+        </div>
+        <div class="feature-card bg-[#8BA794] text-white border border-[#BAC6B8]">
+          <i class="fas fa-user-tie text-[#2F3456]"></i>
+          <h3>علماء متخصصون</h3>
+          <p class="text-[#2F3456]">نخبة من العلماء والمتخصصين في كل مجال شرعي</p>
+        </div>
+        <div class="feature-card bg-[#5D6E75] text-white border border-[#BAC6B8]">
+          <i class="fas fa-chalkboard-teacher text-[#E9E4DC]"></i>
+          <h3>متابعة دورية</h3>
+          <p class="text-[#E9E4DC]">متابعة فردية واختبارات تقييمية على طول البرنامج</p>
+        </div>
+        <div class="feature-card bg-[#2F3456] text-white border border-[#BAC6B8]">
+          <i class="fas fa-headset text-[#E9E4DC]"></i>
+          <h3>دعم فني مستمر</h3>
+          <p class="text-[#BAC6B8]">دعم فني ومساعدة تقنية في كل خطوة من رحلتك التعليمية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Why Choose Us Section -->
+
+  <!-- مزايا -->
+  <section class="py-16 bg-[#E9E4DC]">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">مزايا</h2>
+        <p class="text-[#5D6E75] max-w-3xl mx-auto text-lg leading-relaxed">في أفئدة، لا يقتصر الأمر على حضور الدروس أو الحصول على شهادة، بل هناك قيمة مضافة يعيشها كل طالب معنا، تميّز تجربته وتجعلها مختلفة:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-user-check"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">متابعة شخصية</h3>
+          <p class="text-[#5D6E75] text-sm">كل طالب له مسار خاص، يتابعه المشرفون خطوة بخطوة.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">مرونة زمنية</h3>
+          <p class="text-[#5D6E75] text-sm">إمكانية حضور المحاضرات المباشرة أو مشاهدة التسجيلات في الوقت المناسب.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#2F3456] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-people-group"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">مجتمع تفاعلي</h3>
+          <p class="text-[#5D6E75] text-sm">بيئة تعليمية حيّة، تجمع بين الطلاب في حلقات نقاش وأنشطة مشتركة.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#BAC6B8] rounded-full flex items-center justify-center text-[#2F3456] text-2xl mx-auto mb-4">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">مكتبة رقمية</h3>
+          <p class="text-[#5D6E75] text-sm">مصادر علمية وكتب ومراجع متاحة للطلاب على مدار الساعة.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">برامج للأطفال والمهجر</h3>
+          <p class="text-[#5D6E75] text-sm">محتوى خاص يلبي حاجات العائلات المسلمة حول العالم.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-hands"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">ورش تطبيقية</h3>
+          <p class="text-[#5D6E75] text-sm">أنشطة عملية تجعل الطالب يربط بين ما يتعلمه وحياته اليومية.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#2F3456] rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">استشارات علمية وتربوية</h3>
+          <p class="text-[#5D6E75] text-sm">إمكانية التواصل مع المدرسين لطرح الأسئلة وتلقي التوجيه.</p>
+        </div>
+
+        <div class="feature-card bg-white">
+          <div class="w-14 h-14 bg-[#BAC6B8] rounded-full flex items-center justify-center text-[#2F3456] text-2xl mx-auto mb-4">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <h3 class="text-[#2F3456] font-bold mb-2">شهادات معتمدة</h3>
+          <p class="text-[#5D6E75] text-sm">توثّق جهد الطالب وتفتح له آفاقًا جديدة في مساره العلمي والعملي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+<!-- Testimonials -->
+<section class="py-16 bg-[#E9E4DC]">
+  <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+          <h2 class="text-3xl font-extrabold text-[#2F3456] mb-4 relative inline-block islamic-border">
+              آراء طلابنا
+              <span class="block w-20 h-1 bg-[#8BA794] rounded mt-2 mx-auto"></span>
+          </h2>
+          <p class="text-[#5D6E75] max-w-3xl mx-auto text-lg">انطباعات طلابنا عن تجربتهم التعليمية مع أكاديمية أفئدة</p>
+      </div>
+      <div class="relative">
+        <button id="testimonial-prev" class="absolute right-0 top-1/2 -translate-y-1/2 bg-[#8BA794] text-white rounded-full w-10 h-10 flex items-center justify-center z-10 shadow hover:bg-[#5D6E75] transition duration-300" style="left:10px;right:auto;">&#8592;</button>
+        <button id="testimonial-next" class="absolute left-0 top-1/2 -translate-y-1/2 bg-[#8BA794] text-white rounded-full w-10 h-10 flex items-center justify-center z-10 shadow hover:bg-[#5D6E75] transition duration-300" style="right:10px;left:auto;">&#8594;</button>
+        <div id="testimonial-slider" class="overflow-hidden">
+          <div class="flex transition-transform duration-500" style="width: 100%;" id="testimonial-track">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"تجربة رائعة مع أكاديمية أفئدة، المنهج العلمي المتبع ساعدني كثيرًا في فهم العقيدة بشكل صحيح، والمعلمون على مستوى عالٍ من الكفاءة."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#8BA794] inline-block pb-1">أحمد محمد</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالب في دورة العقيدة الإسلامية</p>
+                  </div>
+              </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"الدورات ممتازة والشرح واضح وسلس، خاصة دورة التفسير التي غيرت طريقة تعاملي مع القرآن الكريم، أشكر القائمين على أكاديمية أفئدة."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#5D6E75] inline-block pb-1">سارة عبدالله</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالبة في دورة تفسير القرآن</p>
+                  </div>
+              </div>
+            </div>
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"أكاديمية أفئدة من أفضل المنصات التعليمية التي وثقت بها، المحتوى علمي ومنظم، والاختبارات تساعد على ترسيخ المعلومات، أنصح الجميع بالالتحاق بها."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#BAC6B8] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#BAC6B8] inline-block pb-1">خالد سعيد</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالب في دورة الفقه الميسر</p>
+                  </div>
+              </div>
+            </div>
+            <!-- Testimonial 4 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"أسلوب التدريس احترافي، والمدربون متعاونون جداً، ساعدوني على تحسين تلاوتي وتركيزي بشكل ملحوظ."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#8BA794] inline-block pb-1">ليلى حسن</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالبة في دورة التجويد</p>
+                  </div>
+              </div>
+            </div>
+            <!-- Testimonial 5 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"المنهج متنوع ويغطي جميع الجوانب، والمواد التعليمية سهلة الوصول والفهم، مما جعل تجربتي مميزة جداً."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#5D6E75] inline-block pb-1">محمود علي</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالب في دورة الفقه المتقدم</p>
+                  </div>
+              </div>
+            </div>
+            <!-- Testimonial 6 -->
+            <div class="testimonial-card bg-white p-8 rounded-lg relative shadow-lg hover:shadow-2xl transition-shadow duration-300 w-full shrink-0">
+              <div class="absolute top-4 left-4 text-[#8BA794] text-6xl opacity-15">
+                  <i class="fas fa-quote-right"></i>
+              </div>
+              <p class="text-[#5D6E75] mb-8 leading-relaxed">"شكراً لأكاديمية أفئدة على توفير بيئة تعليمية مريحة وداعمة، ساعدتني كثيراً في تطوير مهاراتي القرآنية."</p>
+              <div class="flex items-center">
+                  <div class="w-14 h-14 bg-[#BAC6B8] rounded-full flex items-center justify-center text-white text-2xl mr-5">
+                      <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                      <h4 class="font-semibold text-[#2F3456] text-lg border-b-2 border-[#BAC6B8] inline-block pb-1">نورة سالم</h4>
+                      <p class="text-[#BAC6B8] text-sm mt-1">طالبة في دورة التجويد والقراءات</p>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+  <!-- Statistics -->
+  <section class="py-16 bg-gradient-to-r from-[#8BA794] to-[#BAC6B8] text-white" data-stats>
+    <div class="container mx-auto px-4">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="10000">0</div>
+                  <p class="text-[#2F3456]">طالب مسجل</p>
+              </div>
+              
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="50">0</div>
+                  <p class="text-[#2F3456]">دورة تعليمية</p>
+              </div>
+              
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="20">0</div>
+                  <p class="text-[#2F3456]">معلم ومعلمة</p>
+              </div>
+              
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="5">0</div>
+                  <p class="text-[#2F3456]">سنوات خبرة</p>
+              </div>
+          </div>
+      </div>
+  </section>
+<!-- Pricing Plans Section -->
+
+  <!-- FAQ -->
+  <section class="py-16 bg-[#E9E4DC]">
+      <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+              <h2 class="text-3xl font-bold text-[#2F3456] mb-4 islamic-border inline-block">الأسئلة الشائعة</h2>
+              <p class="text-[#5D6E75] max-w-3xl mx-auto">إجابات على أكثر الاستفسارات شيوعًا من طلابنا</p>
+          </div>
+          
+                        <div class="max-w-3xl mx-auto space-y-4">
+              <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                  <button class="faq-toggle w-full flex justify-between items-center p-6 text-right">
+                      <h3 class="font-bold text-lg text-[#2F3456]">كيف يمكنني التسجيل في الأكاديمية؟</h3>
+                      <i class="fas fa-chevron-down text-[#8BA794] transition-transform duration-300"></i>
+                  </button>
+                  <div class="accordion-content px-6">
+                      <div class="pb-6 text-[#5D6E75]">
+                          يمكنك التسجيل عن طريق الضغط على زر "سجل الآن" في أعلى الصفحة، ثم تعبئة النموذج بالمعلومات المطلوبة. بعد ذلك ستتلقى رسالة تأكيد على بريدك الإلكتروني مع خطوات إتمام التسجيل ودفع الرسوم إن وجدت.
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                  <button class="faq-toggle w-full flex justify-between items-center p-6 text-right">
+                      <h3 class="font-bold text-lg text-[#2F3456]">هل هناك شروط مسبقة للالتحاق بالدورات؟</h3>
+                      <i class="fas fa-chevron-down text-[#8BA794] transition-transform duration-300"></i>
+                  </button>
+                  <div class="accordion-content px-6">
+                      <div class="pb-6 text-[#5D6E75]">
+                          معظم دوراتنا لا تتطلب شروطًا مسبقة، خاصة الدورات التمهيدية. بعض الدورات المتقدمة قد تتطلب معرفة أساسية بالموضوع، وستجد هذه المعلومات مفصلة في صفحة كل دورة.
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                  <button class="faq-toggle w-full flex justify-between items-center p-6 text-right">
+                      <h3 class="font-bold text-lg text-[#2F3456]">كيف تتم عملية التعلم في الأكاديمية؟</h3>
+                      <i class="fas fa-chevron-down text-[#8BA794] transition-transform duration-300"></i>
+                  </button>
+                  <div class="accordion-content px-6">
+                      <div class="pb-6 text-[#5D6E75]">
+                          بعد التسجيل في أي دورة، ستحصل على صلاحية الدخول إلى الفصل الافتراضي الخاص بالدورة، حيث ستجد الدروس المصورة والمواد التعليمية والاختبارات. يمكنك الدراسة في الوقت الذي يناسبك مع الالتزام بمواعيد الاختبارات والتكليفات.
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                  <button class="faq-toggle w-full flex justify-between items-center p-6 text-right">
+                      <h3 class="font-bold text-lg text-[#2F3456]">هل تقدم الأكاديمية شهادات معتمدة؟</h3>
+                      <i class="fas fa-chevron-down text-[#8BA794] transition-transform duration-300"></i>
+                  </button>
+                  <div class="accordion-content px-6">
+                      <div class="pb-6 text-[#5D6E75]">
+                          نعم، تقدم الأكاديمية شهادات إتمام معتمدة للطلاب الذين يكملون متطلبات الدورة بنجاح، بما في ذلك حضور الدروس وإجراء الاختبارات والتكليفات المطلوبة.
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                  <button class="faq-toggle w-full flex justify-between items-center p-6 text-right">
+                      <h3 class="font-bold text-lg text-[#2F3456]">ما هي وسائل الدفع المتاحة؟</h3>
+                      <i class="fas fa-chevron-down text-[#8BA794] transition-transform duration-300"></i>
+                  </button>
+                  <div class="accordion-content px-6">
+                      <div class="pb-6 text-[#5D6E75]">
+                          نوفر عدة وسائل دفع آمنة تشمل: التحويل البنكي، الدفع بالبطاقات الائتمانية، وخدمات الدفع الإلكتروني مثل PayPal وApple Pay. يمكنك اختيار الوسيلة الأنسب لك أثناء عملية التسجيل.
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+<section class="py-16 bg-[#E9E4DC] islamic-pattern">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-[#2F3456] mb-2 islamic-border inline-block">خطط الاشتراك – أكاديمية أفئدة (مع خصم 15% على الدفع السنوي)</h2>
+      <p class="text-[#5D6E75] max-w-3xl mx-auto">اختر الخطة التي تناسب احتياجاتك التعليمية واستفد من مميزاتنا الحصرية</p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="flex justify-center mb-8">
+      <div class="inline-flex rounded-md shadow-sm" role="group">
+        <button type="button" onclick="showTab('monthly')" 
+                class="tab-button px-6 py-3 text-sm font-medium rounded-r-lg border border-[#BAC6B8] hover:bg-[#BAC6B8] focus:z-10 focus:ring-2 focus:ring-[#8BA794] focus:text-[#2F3456] active bg-[#8BA794] text-[#2F3456]">
+          الدفع الشهري
+        </button>
+        <button type="button" onclick="showTab('yearly')" 
+                class="tab-button px-6 py-3 text-sm font-medium rounded-l-lg border border-gray-200 hover:bg-gray-100 focus:z-10 focus:ring-2 focus:ring-[#8C7AA9] focus:text-[#8C7AA9]">
+          الدفع السنوي
+        </button>
+      </div>
+    </div>
+
+    <!-- Monthly Plans Tab -->
+    <div id="monthly" class="tab-content active">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Plan Card: تمهيدية -->
+        <div class="plan-card plan-basic rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <h3 class="text-lg font-bold text-[#2F3456]">الخطة التمهيدية</h3>
+            <div class="text-4xl font-extrabold text-[#2F3456] mt-3">
+              <span>9 €</span>
+              <span class="text-base text-[#5D6E75]">/شهر</span>
+            </div>
+            <a href="#" class="mt-6 inline-block bg-[#2F3456] hover:bg-[#5D6E75] text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك الآن</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: معتمدة -->
+        <div class="plan-card plan-standard rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <h3 class="text-lg font-bold text-white">الخطة المعتمدة</h3>
+            <div class="text-4xl font-extrabold text-white mt-3">
+              <span>19 €</span>
+              <span class="text-base text-white/80">/شهر</span>
+            </div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك الآن</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: متقدمة -->
+        <div class="plan-card plan-premium rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <h3 class="text-lg font-bold text-white">الخطة المتقدمة</h3>
+            <div class="text-4xl font-extrabold text-white mt-3">
+              <span>29 €</span>
+              <span class="text-base text-white/80">/شهر</span>
+            </div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك الآن</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: تنفيذية -->
+        <div class="plan-card plan-executive rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <h3 class="text-lg font-bold text-white">الخطة التنفيذية</h3>
+            <div class="text-4xl font-extrabold text-white mt-3">
+              <span>49 €</span>
+              <span class="text-base text-white/80">/شهر</span>
+            </div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك الآن</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yearly Plans Tab -->
+    <div id="yearly" class="tab-content">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Plan Card: تمهيدية -->
+        <div class="plan-card plan-basic rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <div class="mb-2"><span class="badge">خصم 15%</span></div>
+            <h3 class="text-lg font-bold text-[#2F3456]">الخطة التمهيدية</h3>
+            <div class="text-2xl font-extrabold text-[#2F3456] mt-3">91,80 € <span class="text-sm text-[#5D6E75]">/سنة</span></div>
+            <div class="text-sm text-[#5D6E75] mt-1">ما يعادل: <span class="font-semibold text-[#2F3456]">7,65 €</span> / شهر</div>
+            <a href="#" class="mt-6 inline-block bg-[#2F3456] hover:bg-[#5D6E75] text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك سنويًا</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: معتمدة -->
+        <div class="plan-card plan-standard rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <div class="mb-2"><span class="badge">خصم 15%</span></div>
+            <h3 class="text-lg font-bold text-white">الخطة المعتمدة</h3>
+            <div class="text-2xl font-extrabold text-white mt-3">193,80 € <span class="text-sm text-white/80">/سنة</span></div>
+            <div class="text-sm text-white/80 mt-1">ما يعادل: <span class="font-semibold text-white">16,15 €</span> / شهر</div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك سنويًا</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: متقدمة -->
+        <div class="plan-card plan-premium rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <div class="mb-2"><span class="badge">خصم 15%</span></div>
+            <h3 class="text-lg font-bold text-white">الخطة المتقدمة</h3>
+            <div class="text-2xl font-extrabold text-white mt-3">295,80 € <span class="text-sm text-white/80">/سنة</span></div>
+            <div class="text-sm text-white/80 mt-1">ما يعادل: <span class="font-semibold text-white">24,65 €</span> / شهر</div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك سنويًا</a>
+          </div>
+        </div>
+
+        <!-- Plan Card: تنفيذية -->
+        <div class="plan-card plan-executive rounded-xl shadow-lg overflow-hidden pricing-reveal">
+          <div class="p-6 text-center">
+            <div class="mb-2"><span class="badge">خصم 15%</span></div>
+            <h3 class="text-lg font-bold text-white">الخطة التنفيذية</h3>
+            <div class="text-2xl font-extrabold text-white mt-3">499,80 € <span class="text-sm text-white/80">/سنة</span></div>
+            <div class="text-sm text-white/80 mt-1">ما يعادل: <span class="font-semibold text-white">41,65 €</span> / شهر</div>
+            <a href="#" class="mt-6 inline-block bg-white/20 hover:bg-white/30 text-white px-5 py-2 rounded-md font-medium transition backdrop-blur-sm">اشترك سنويًا</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Features -->
+    <div class="mt-12 bg-white rounded-xl shadow-md p-8 border border-[#BAC6B8]">
+      <h3 class="text-2xl font-bold text-[#2F3456] mb-6 text-center islamic-border inline-block">مزايا إضافية لجميع المشتركين</h3>
+      <p class="text-[#5D6E75] text-lg leading-relaxed mb-8 text-center max-w-4xl mx-auto">
+        في أكاديمية أفئدة، نؤمن أن العلم رسالة ينبغي أن تصل إلى كل قلب، لذلك صممنا خططًا مرنة ومزايا إضافية تجعل التعليم متاحًا للجميع، بلا قيود ولا حواجز:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 text-center">
+        <div class="p-4 hover:bg-[#BAC6B8] rounded-lg transition duration-300">
+          <div class="w-12 h-12 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-xl mx-auto mb-3">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h4 class="text-[#2F3456] font-bold mb-2">شهر تجريبي مجاني</h4>
+          <p class="text-[#5D6E75] font-medium text-sm">لأول مرة، لتجربة المنصة بكل تفاصيلها</p>
+        </div>
+        <div class="p-4 hover:bg-[#BAC6B8] rounded-lg transition duration-300">
+          <div class="w-12 h-12 bg-[#BAC6B8] rounded-full flex items-center justify-center text-[#2F3456] text-xl mx-auto mb-3">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4 class="text-[#2F3456] font-bold mb-2">خصم للعائلة</h4>
+          <p class="text-[#5D6E75] font-medium text-sm">لأننا نؤمن أن العلم أجمل حين يُشارك</p>
+        </div>
+        <div class="p-4 hover:bg-[#BAC6B8] rounded-lg transition duration-300">
+          <div class="w-12 h-12 bg-[#8BA794] rounded-full flex items-center justify-center text-white text-xl mx-auto mb-3">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h4 class="text-[#2F3456] font-bold mb-2">خطط سنوية</h4>
+          <p class="text-[#5D6E75] font-medium text-sm">شهرين مجانًا، لمزيد من الاستفادة بأقل تكلفة</p>
+        </div>
+        <div class="p-4 hover:bg-[#BAC6B8] rounded-lg transition duration-300">
+          <div class="w-12 h-12 bg-[#BAC6B8] rounded-full flex items-center justify-center text-[#2F3456] text-xl mx-auto mb-3">
+            <i class="fas fa-pause-circle"></i>
+          </div>
+          <h4 class="text-[#2F3456] font-bold mb-2">تجميد الاشتراك</h4>
+          <p class="text-[#5D6E75] font-medium text-sm">لمدة شهرين منفصلين في حال السفر أو الانشغال</p>
+        </div>
+        <div class="p-4 hover:bg-[#BAC6B8] rounded-lg transition duration-300">
+          <div class="w-12 h-12 bg-[#5D6E75] rounded-full flex items-center justify-center text-white text-xl mx-auto mb-3">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h4 class="text-[#2F3456] font-bold mb-2">منح مجانية للطلاب</h4>
+          <p class="text-[#5D6E75] font-medium text-sm">غير القادرين على دفع رسوم التسجيل، دعمًا لرسالتنا أن العلم حق للجميع</p>
+        </div>
+      </div>
+      
+      <!-- الخلاصة -->
+      <div class="mt-12 pt-8 border-t border-[#BAC6B8]">
+        <div class="text-center">
+         
+          <p class="text-[#5D6E75] text-lg leading-relaxed max-w-4xl mx-auto">
+            "مع أفئدة، لا تدفع فقط مقابل دورة تعليمية، بل تنضم إلى تجربة متكاملة: تعليم أصيل، دعم تربوي، مزايا مرنة، ومنح مفتوحة لكل من يطرق باب العلم."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tabs Section: خطط الكبار والصغار -->
+<style>
+  .tab-button {
+    background-color: #eee;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s ease;
+    border-radius: 5px;
+    margin: 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  .tab-button.active {
+    background-color: #8BA794 !important;
+    color: white !important;
+    box-shadow: 0 8px 20px rgba(139,167,148,.25);
+    position: relative;
+  }
+  .tab-button:hover {
+    transform: translateY(-2px);
+  }
+  .tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: linear-gradient(90deg, #8BA794, #2F3456);
+    border-radius: 3px;
+  }
+  .tab-content {
+    display: none;
+    margin-top: 20px;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  .plan-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .plan-card:hover::before {
+    left: 100%;
+  }
+  
+  .plan-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  
+  .plan-card:active {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  /* Floating animation for plan cards */
+  .plan-card {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .plan-card:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  
+  .plan-card:nth-child(3) {
+    animation-delay: 1s;
+  }
+  
+  .plan-card:nth-child(4) {
+    animation-delay: 1.5s;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  /* Pulse effect for badges */
+  .badge {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  /* Glow effect on hover */
+  .plan-card:hover {
+    box-shadow: 0 20px 40px rgba(139,167,148,0.3), 0 0 20px rgba(139,167,148,0.2);
+  }
+  
+  /* Button hover animation */
+  .plan-card a {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+  
+  .plan-card a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .plan-card a:hover::before {
+    left: 100%;
+  }
+  
+  .plan-card a:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  
+  /* Price animation on hover */
+  .plan-card:hover .text-4xl,
+  .plan-card:hover .text-2xl {
+    animation: priceGlow 0.6s ease-in-out;
+  }
+  
+  @keyframes priceGlow {
+    0%, 100% {
+      text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    }
+    50% {
+      text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6);
+    }
+  }
+  
+  /* Card content hover effects */
+  .plan-card:hover h3 {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+  }
+  
+  /* Magnetic effect for cards */
+  .plan-card {
+    cursor: pointer;
+  }
+  
+  /* Enhanced floating with different heights */
+  .plan-card:nth-child(1) { animation: float1 6s ease-in-out infinite; }
+  .plan-card:nth-child(2) { animation: float2 6s ease-in-out infinite; }
+  .plan-card:nth-child(3) { animation: float3 6s ease-in-out infinite; }
+  .plan-card:nth-child(4) { animation: float4 6s ease-in-out infinite; }
+  
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(0.5deg); }
+  }
+  
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-0.5deg); }
+  }
+  
+  @keyframes float3 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(0.3deg); }
+  }
+  
+  @keyframes float4 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-0.3deg); }
+  }
+  
+  /* Interactive hover states */
+  .plan-card:hover {
+    animation-play-state: paused;
+  }
+  
+  /* Smooth transitions for all elements */
+  .plan-card * {
+    transition: all 0.3s ease;
+  }
+  
+  /* Special effect for yearly plans */
+  #yearly .plan-card {
+    position: relative;
+  }
+  
+  #yearly .plan-card::after {
+    content: '✨';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 24px;
+    animation: sparkle 2s ease-in-out infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  #yearly .plan-card:hover::after {
+    opacity: 1;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(180deg); }
+  }
+  
+  /* Enhanced badge animations */
+  .badge {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.8s ease;
+  }
+  
+  .badge:hover::before {
+    left: 100%;
+  }
+  .plan-basic {
+    background: linear-gradient(135deg, #E9E4DC 0%, #BAC6B8 100%);
+  }
+  .plan-standard {
+    background: linear-gradient(135deg, #BAC6B8 0%, #8BA794 100%);
+  }
+  .plan-premium {
+    background: linear-gradient(135deg, #8BA794 0%, #5D6E75 100%);
+  }
+  .plan-executive {
+    background: linear-gradient(135deg, #5D6E75 0%, #2F3456 100%);
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #8BA794, #2F3456);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  /* Reveal animation for pricing tables */
+  .pricing-reveal {
+    opacity: 0;
+    transform: translateY(30px) rotateX(10deg);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    perspective: 1000px;
+  }
+  .pricing-reveal.visible {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+  
+  /* Staggered animation for plan cards */
+  .pricing-reveal:nth-child(1) { transition-delay: 0.1s; }
+  .pricing-reveal:nth-child(2) { transition-delay: 0.2s; }
+  .pricing-reveal:nth-child(3) { transition-delay: 0.3s; }
+  .pricing-reveal:nth-child(4) { transition-delay: 0.4s; }
+  @media (max-width: 768px) {
+    table {
+      font-size: 13px;
+    }
+    .tab-button {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-br from-[#8BA794] via-[#BAC6B8] to-[#2F3456]">
+      <div class="container mx-auto px-4 text-center">
+          <h2 class="text-3xl font-bold text-[#2F3456] mb-6">رحلتك تبدأ من هنا.</h2>
+          <p class="text-white text-lg mb-8 max-w-2xl mx-auto">"كل يوم تؤجله هو خطوة فاتتك نحو العلم واليقين. لا تنتظر…
+ابدأ رحلتك مع أفئدة اليوم، واجعل قلبك وعقلك جزءًا من مدرسة القرآن."</p>
+          <a href="https://afiidah.com/login" class="inline-block bg-[#8BA794] hover:bg-[#5D6E75] text-white px-8 py-3 rounded-md font-medium text-lg transition duration-300 mb-4">سجّل الآن</a>
+          <a href="https://afiidah.com/classes" class="inline-block bg-[#2F3456] hover:bg-[#5D6E75] text-white px-8 py-3 rounded-md font-medium text-lg transition duration-300 mb-4 mr-4">استكشف الدورات</a>
+          <p class="text-white">أو <a href="https://bassaq.sharpefy.com/login" class="text-white hover:text-[#BAC6B8] font-medium">تواصل معنا</a> لمعرفة المزيد</p>
+      </div>
+  </section>
+
+  <footer class="bg-[#2F3456] text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+                <div>
+                  <div class="flex items-center mb-6">
+                    <img src="https://i.ibb.co/DfSG0hXZ/logo-white.png" 
+                         alt="Logo" 
+                         class="w-12 h-12 mr-3 object-contain" />
+                    <h3 class="text-2xl font-bold">أكاديمية أفئدة</h3>
+                </div>
+                
+                    <p class="text-white mb-4">منصة تعليمية دينية لتعليم القرآن الكريم وعلومه، موجهة للأطفال، النساء، والرجال، بأسلوب احترافي وعصري، شامل لجميع المستويات، يدمج بين الحلقات الجماعية المصغّرة والجلسات الفردية.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="w-10 h-10 bg-[#5D6E75] rounded-full flex items-center justify-center hover:bg-[#8BA794] transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#5D6E75] rounded-full flex items-center justify-center hover:bg-[#8BA794] transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#5D6E75] rounded-full flex items-center justify-center hover:bg-[#8BA794] transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#5D6E75] rounded-full flex items-center justify-center hover:bg-[#8BA794] transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6 islamic-border inline-block">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">الصفحة الرئيسية</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">من نحن</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">الدورات التعليمية</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6 islamic-border inline-block">روابط مهمة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="/pages/Contact-us" class="text-[#BAC6B8] hover:text-white transition duration-300">تواصل معنا</a></li>
+                        <li><a href="/pages/Refund-Cancellation-Policy" class="text-[#BAC6B8] hover:text-white transition duration-300">سياسة الاسترجاع والإلغاء</a></li>
+                        <li><a href="/pages/Terms" class="text-[#BAC6B8] hover:text-white transition duration-300">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6 islamic-border inline-block">الدورات</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">حفظ ومراجعة القرآن الكريم</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">تجويد وتلاوة القرآن الكريم</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">تحسين وتصحيح التلاوة</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">تفسير وتدبر القرآن الكريم</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">السيرة النبوية</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">القصص القرآني والتربوي</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">اللغة العربية</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">التأهيل والإجازة بالسند</a></li>
+                        <li><a href="#" class="text-[#BAC6B8] hover:text-white transition duration-300">المقرأة العامة</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6 islamic-border inline-block">تواصل معنا</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-[#8BA794] mt-1 mr-2"></i>
+                            <span class="text-[#BAC6B8]">contact@afiidah.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-[#8BA794] mt-1 mr-2"></i>
+                            <span class="text-[#BAC6B8]">+44 7488 8454488</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-[#8BA794] mt-1 mr-2"></i>
+                            <span class="text-[#BAC6B8]">الأحد - الخميس: 08:00 صباحًا - 20:00 مساءً</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-[#5D6E75] text-center text-[#BAC6B8]">
+                <p>© 2025 أكاديمية أفئدة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+      // Counter Animation
+      const counters = document.querySelectorAll('.counter');
+      const speed = 1000;
+      
+      function animateCounters() {
+          counters.forEach(counter => {
+              const target = +counter.getAttribute('data-target');
+              const count = +counter.innerText;
+              const increment = target / speed;
+              
+              if (count < target) {
+                  counter.innerText = Math.ceil(count + increment);
+                  setTimeout(animateCounters, 1);
+              } else {
+                  counter.innerText = target;
+              }
+          });
+      }
+      
+      // FAQ Accordion
+      const faqToggles = document.querySelectorAll('.faq-toggle');
+      
+      faqToggles.forEach(toggle => {
+          toggle.addEventListener('click', () => {
+              const content = toggle.nextElementSibling;
+              const icon = toggle.querySelector('i');
+              
+              if (content.style.maxHeight) {
+                  content.style.maxHeight = null;
+                  icon.style.transform = 'rotate(0deg)';
+              } else {
+                  content.style.maxHeight = content.scrollHeight + 'px';
+                  icon.style.transform = 'rotate(180deg)';
+              }
+          });
+      });
+      
+      function showTab(tabId) {
+          const tabs = document.querySelectorAll('.tab-button');
+          const contents = document.querySelectorAll('.tab-content');
+          tabs.forEach(btn => btn.classList.remove('active'));
+          contents.forEach(content => content.classList.remove('active'));
+          document.querySelector(`#${tabId}`).classList.add('active');
+          // Safely add active state to the clicked button
+          if (window.event && window.event.target) {
+            window.event.target.classList.add('active');
+          }
+          // Trigger reveal animation on switch
+          const boxes = document.querySelectorAll('.pricing-reveal');
+          boxes.forEach((box, idx) => {
+            box.classList.remove('visible');
+            setTimeout(() => box.classList.add('visible'), 30 + idx * 60);
+          });
+      }
+      
+      // Start counter animation when scrolled to
+      window.addEventListener('scroll', () => {
+          const statsSection = document.querySelector('section[data-stats]');
+          if (!statsSection) return;
+          const sectionPosition = statsSection.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          if (sectionPosition < screenPosition) {
+              animateCounters();
+              window.removeEventListener('scroll', this);
+          }
+      });
+
+      // Reveal pricing tables on first viewport entry
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.pricing-reveal').forEach(el => observer.observe(el));
+      
+      // Enhanced subscription plan card interactions
+      document.querySelectorAll('.plan-card').forEach(card => {
+        // Add click effect
+        card.addEventListener('click', function() {
+          this.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 150);
+        });
+        
+        // Add mouse move effect for 3D tilt
+        card.addEventListener('mousemove', function(e) {
+          const rect = this.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+          
+          this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+        
+        // Reset transform on mouse leave
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = '';
+        });
+      });
+      
+      // Animate prices on scroll
+      const priceElements = document.querySelectorAll('.plan-card .text-4xl, .plan-card .text-2xl');
+      const priceObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = 'priceGlow 1s ease-in-out';
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      priceElements.forEach(el => priceObserver.observe(el));
+  </script>
+  <script>
+(function() {
+  const track = document.getElementById('testimonial-track');
+  const cards = track.children;
+  const prev = document.getElementById('testimonial-prev');
+  const next = document.getElementById('testimonial-next');
+  let current = 0;
+  let intervalId;
+  const slider = document.getElementById('testimonial-slider');
+  function updateSlider() {
+    // For RTL, move in the opposite direction
+    track.style.transform = `

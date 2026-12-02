@@ -1,0 +1,14 @@
+# Tasks 005
+- [x] Notification layer first: channel registry, queued mail + in-app inbox, delivery-time preferences, versioned consent records, bounded database queue on schedule:run cron
+- [x] ar/en/fr mail templates; verbatim masterplan placement receipt (§14.1) and join-window wording (§13.7); approval/rejection, seat held, verified payment received, invoice due, feedback ready hooks; deduplicated session reminders
+- [x] WhatsApp (Meta Cloud API) and Telegram (Bot API) classes, config-off, tested with HTTP fakes and disabled-channel checks
+- [x] Form builder: tables/policies, all 11 field types, translated labels/help/options, prior-field conditions, button reorder, preview, Blade renderer, revision snapshots, private attachments, inbox search/status/notes and safe CSV
+- [x] Placement and contact seeded as idempotent drafts; placement review gives a recommendation or assessment time/zone; response belongs to the submitting account
+- [x] Certificates: four kinds, staff-attested issuance, unique code, family-only printable page, revocation, public minimal verify route
+- [x] Confidential supported-seat form + audited approval; expiring single-use code bound to the requester or their child; searchable person picker replaces coupon numeric IDs
+- [x] TranslationDrafter interface, registry/config-off DeepL driver and queued needs_review workflow; human approval checks source/revision/empty target before applying
+- [x] Feature tests, lint/locales quick ALL GOOD, Vue SFC syntax, documentation updated (final counts in docs/STATE.md)
+- [ ] NOT VERIFIED: production build and post-005 bundle sizes; full scripts/check.sh belongs to the outside driver. No build or commit attempted, per run override; changes intentionally uncommitted.
+- [ ] NOT VERIFIED: browser at 360/768/1280 in ar/en, print/mail clients, real cron/queue and MySQL concurrency. Exact browser steps: docs/STATE.md.
+- [ ] NOT VERIFIED: graphify query/update attempted; current Python has no graphify module. Driver must refresh the graph.
+- [ ] BLOCKED: owner — SMTP sender/account and authorization for one real SMTP test; WhatsApp approved template/account and Telegram verified chat binding; final privacy/consent wording, retention period, response time, certificate/ijazah wording and authority. Seeded forms remain drafts until approved; no prices/rates/credentials invented.

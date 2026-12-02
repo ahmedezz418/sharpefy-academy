@@ -1,0 +1,11 @@
+# Course-content memberships
+
+`/{ar|en|fr}/pricing` offers the authorized monthly EUR bundles. `/memberships` shows a student's active membership, expiry, available courses, pending invoice and history. `/admin/memberships` assigns the minimum tier of each course (blank excludes it); staff need courses.manage. Higher tiers inherit lower-tier access. `/learning` displays unlocked published lessons. Live circles, meetings and seats remain governed by the existing enrollment system.
+
+Payment is prepaid for one month from confirmation. There is no automatic card renewal. Existing payment drivers handle checkout/webhooks/refunds; returning from a gateway never grants access. Full refund and expiry revoke bundle access. A learner cannot buy an overlapping bundle; an untouched unpaid invoice can be discarded to change their choice. Course prices are never accepted from the browser.
+
+Local trial: migrate, then `php artisan afiidah:demo-accounts` only in APP_ENV=local. This creates three generated-password users and three explicitly marked demo courses, without setting live-circle prices. Reruns preserve existing accounts/credentials. Private credentials are at `storage/app/private/demo-accounts.json`; never commit or publish them. Admin/teacher use mandatory 2FA; recovery codes are single-use. Local fake checkout requires PAYMENTS_FAKE=true; keep real providers disabled. The default .env.example leaves fake payments off.
+
+Current prepared environment has a separate built-assets preview on local port 8096 using the same application database and fake gateway only. Normal development remains on 8091. No public preview hosting is available. The demo student has a paid test Plus membership; demo admin/teacher logins were verified. User-requested handoff is outside Git at /workspace/artifacts/demo-login-details.md, with unused recovery codes.
+
+Tests: `php artisan test --filter=BundleMembershipTest`; full workflow: `bash scripts/check.sh`. Runtime and setup use the existing cloud activation at /workspace/.cloud-setup/activate.sh in this environment. Do not copy local .env, demo credentials, database or generated artifacts to production. Production activation still needs deployment authorization and configured payment providers.

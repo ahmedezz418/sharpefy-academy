@@ -1,0 +1,58 @@
+@php use App\Support\PublicSite; @endphp
+<footer class="public-footer" aria-label="{{ __('public.footer_label') }}">
+    <div class="public-footer__ornament" aria-hidden="true"><span>✦</span></div>
+    <div class="public-footer__inner">
+        <div class="public-footer__intro">
+            <div>
+                <p class="public-footer__eyebrow">{{ __('public.tagline') }}</p>
+                <p class="public-footer__headline">{{ $siteName }}</p>
+            </div>
+            <a class="public-footer__cta" href="{{ PublicSite::url('programs') }}">
+                {{ __('public.browse') }}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div class="public-footer__grid">
+            <div class="public-footer__brand">
+                <a href="{{ PublicSite::url() }}" class="public-footer__logo">
+                    <img src="/brand/logo.svg" alt="" width="48" height="48" loading="lazy">
+                    <span>{{ $siteName }}</span>
+                </a>
+                <p>{{ $bodyText('home_about_body') }}</p>
+                <div class="flex flex-wrap gap-3 text-sm opacity-90" style="margin-top: .75rem;">
+                    <a href="mailto:contact@sharpefy.com">contact@sharpefy.com</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="tel:+447578872555" dir="ltr">+44 7578 872555</a>
+                </div>
+            </div>
+            <nav class="public-footer__nav" aria-labelledby="footer-explore">
+                <h2 id="footer-explore">{{ __('public.navigation') }}</h2>
+                @foreach(['programs', 'categories', 'teachers', 'methodology', 'pricing'] as $key)
+                    <a href="{{ PublicSite::url($key) }}">{{ __('public.'.$key) }}</a>
+                @endforeach
+            </nav>
+            <nav class="public-footer__nav" aria-labelledby="footer-academy">
+                <h2 id="footer-academy">{{ __('public.brand') }}</h2>
+                @foreach(['about', 'contact', 'faq', 'verify'] as $key)
+                    <a href="{{ PublicSite::url($key) }}">{{ __('public.'.$key) }}</a>
+                @endforeach
+            </nav>
+            <nav class="public-footer__nav" aria-labelledby="footer-policies">
+                <h2 id="footer-policies">{{ __('public.footer_policies') }}</h2>
+                @foreach(['terms', 'privacy', 'refunds', 'attendance'] as $key)
+                    <a href="{{ PublicSite::url('policies/'.$key) }}">{{ __('public.policy_'.$key) }}</a>
+                @endforeach
+            </nav>
+        </div>
+        <div class="public-footer__bottom">
+            <p>© {{ date('Y') }} Sharpefy Learning Academy. {{ __('public.footer_rights') }}</p>
+            <div class="public-footer__utilities">
+                <button id="install-app" hidden>{{ __('public.install') }}</button>
+                <a href="#content" class="public-footer__top">
+                    {{ __('public.footer_back_top') }}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

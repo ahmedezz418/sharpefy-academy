@@ -1,0 +1,16 @@
+/* Shared critical palette; inlined before assets and imported by the token sheet. */
+:root {
+    --petrol-950: #05001F;
+    --petrol-900: #080329;
+    --sand-200: #F6F6FC;
+    --af-bg: var(--petrol-950);
+    --af-text: #F4F3FF;
+}
+:root[data-theme='light'] {
+    --af-bg: var(--sand-200);
+    --af-text: #0E0A2E;
+}
+html, body { background-color: var(--af-bg); color: var(--af-text); }
+html.no-transition, html.no-transition *, html.no-transition *::before, html.no-transition *::after {
+    transition: none !important;
+}
