@@ -295,8 +295,10 @@ body .public-footer a:hover { color: var(--public-accent); }
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-weight: 800;
     font-size: 0.82rem;
     color: #FFFFFF;
