@@ -30,7 +30,7 @@ class ZoomProvider implements MeetingProvider
 
     public function save(ClassSession $session): array
     {
-        $body = ['topic' => 'Afiidah '.$session->cohort_id.' / '.$session->number, 'type' => 2,
+        $body = ['topic' => 'Sharpefy Academy '.$session->cohort_id.' / '.$session->number, 'type' => 2,
             'start_time' => $session->starts_at->utc()->format('Y-m-d\TH:i:s\Z'),
             'duration' => (int) $session->starts_at->diffInMinutes($session->ends_at), 'timezone' => 'UTC',
             'settings' => ['join_before_host' => false, 'waiting_room' => true]];

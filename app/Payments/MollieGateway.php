@@ -48,7 +48,7 @@ class MollieGateway implements PaymentGateway
         try {
             $mollie = $this->client()->payments->create([
                 'amount' => ['currency' => $payment->currency, 'value' => self::value($payment->amount_cents)],
-                'description' => 'Afiidah '.$invoice->number,
+                'description' => 'Sharpefy Academy '.$invoice->number,
                 'redirectUrl' => $urls['success'],
                 'cancelUrl' => $urls['cancel'],
                 'webhookUrl' => $urls['webhook'],

@@ -17,33 +17,44 @@ class FormSeeder extends Seeder
         $f = fn (...$args) => $this->field(...$args);
         $options = fn ($rows) => array_map(fn ($r) => ['value' => $r[0], 'labels' => array_combine(['ar', 'en', 'fr'], array_slice($r, 1))], $rows);
         $definitions = [
-            ['slug' => 'placement', 'kind' => 'placement', 'titles' => ['ar' => 'نموذج التوجيه', 'en' => 'Placement form', 'fr' => 'Formulaire d’orientation'], 'fields' => [
-                $f('audience', 'select', ['لمن البرنامج؟', 'Who is the program for?', 'À qui est destiné le programme ?'], true, ['options' => $options([['adult', 'بالغ', 'Adult', 'Adulte'], ['child', 'طفل', 'Child', 'Enfant']])]),
-                $f('age_group', 'text', ['الفئة العمرية', 'Age group', 'Tranche d’âge']),
-                $f('goal', 'select', ['الهدف', 'Goal', 'Objectif'], true, ['options' => $options([['quran', 'القرآن الكريم', 'Qur’an', 'Coran'], ['arabic', 'اللغة العربية', 'Arabic', 'Arabe'], ['hadith', 'الحديث', 'Hadith', 'Hadith'], ['fiqh', 'الفقه', 'Fiqh', 'Fiqh'], ['other', 'أخرى', 'Other', 'Autre']])]),
-                $f('other_goal', 'text', ['مساحة اختيارية', 'Optional detail', 'Précision facultative'], false, ['condition' => ['field' => 'goal', 'equals' => 'other']]),
-                $f('level', 'text', ['مستوى تقريبي', 'Approximate level', 'Niveau approximatif']),
-                $f('availability', 'long_text', ['أيام وأوقات متاحة', 'Available days and times', 'Jours et horaires disponibles']),
+            ['slug' => 'placement', 'kind' => 'placement', 'titles' => ['ar' => 'توجيه المسار المهني', 'en' => 'Career Track Guidance', 'fr' => 'Orientation de parcours'], 'fields' => [
+                $f('audience', 'select', ['الفئة', 'Learner profile', 'Profil'], true, ['options' => $options([['professional', 'متعلم / محترف', 'Professional / Adult', 'Professionnel / Adulte'], ['student', 'طالب جامعي / ناشئ', 'University / Youth', 'Étudiant / Jeune']])]),
+                $f('age_group', 'text', ['الخبرة الحالية', 'Current role or background', 'Expérience actuelle']),
+                $f('goal', 'select', ['المسار المطلوب', 'Target Track', 'Filière souhaitée'], true, ['options' => $options([
+                    ['software', 'هندسة البرمجيات والويب', 'Software & Web Engineering', 'Ingénierie Logicielle & Web'],
+                    ['ai', 'الذكاء الاصطناعي وعلوم البيانات', 'AI & Data Science', 'IA & Data Science'],
+                    ['design', 'تصميم المنتجات وتجربة المستخدم', 'Product Design & UX', 'Design Produit & UX'],
+                    ['business', 'الأعمال والقيادة الاستراتيجية', 'Business & Leadership', 'Business & Leadership'],
+                    ['marketing', 'التسويق الرقمي والنمو', 'Digital Marketing & Growth', 'Marketing Digital & Croissance'],
+                    ['other', 'أخرى', 'Other', 'Autre'],
+                ])]),
+                $f('other_goal', 'text', ['تفاصيل إضافية', 'Optional detail', 'Précision facultative'], false, ['condition' => ['field' => 'goal', 'equals' => 'other']]),
+                $f('level', 'text', ['المستوى الحالي', 'Current skill level', 'Niveau actuel']),
+                $f('availability', 'long_text', ['الأيام والأوقات المتاحة', 'Preferred cohort schedule', 'Jours et horaires disponibles']),
                 $f('timezone', 'text', ['المنطقة الزمنية', 'Time zone', 'Fuseau horaire']),
-                $f('name', 'text', ['اسم', 'Name', 'Nom']), $f('reply', 'email', ['وسيلة رد', 'Reply email', 'Courriel de réponse']),
-                $f('learning_need', 'long_text', ['احتياج تعليمي يرغب في مشاركته', 'Learning need you wish to share', 'Besoin pédagogique à partager'], false),
+                $f('name', 'text', ['الاسم الكامل', 'Full name', 'Nom complet']),
+                $f('reply', 'email', ['البريد الإلكتروني', 'Email address', 'Adresse e-mail']),
+                $f('learning_need', 'long_text', ['أهدافك المهنية أو أسئلتك', 'Career goals or questions', 'Objectifs professionnels ou questions'], false),
             ]],
-            ['slug' => 'contact', 'kind' => 'contact', 'titles' => ['ar' => 'تواصل معنا', 'en' => 'Contact us', 'fr' => 'Nous contacter'], 'fields' => [
-                $f('name', 'text', ['اسم', 'Name', 'Nom']), $f('reply', 'email', ['وسيلة رد', 'Reply email', 'Courriel de réponse']), $f('message', 'long_text', ['الرسالة', 'Message', 'Message']),
+            ['slug' => 'contact', 'kind' => 'contact', 'titles' => ['ar' => 'تواصل مع أكاديمية شاربفاي', 'en' => 'Contact Sharpefy Academy', 'fr' => 'Contacter Sharpefy Academy'], 'fields' => [
+                $f('name', 'text', ['الاسم الكامل', 'Full name', 'Nom complet']),
+                $f('reply', 'email', ['البريد الإلكتروني', 'Email address', 'Adresse e-mail']),
+                $f('message', 'long_text', ['الرسالة', 'Message', 'Message']),
             ]],
-            ['slug' => 'supported-seat', 'kind' => 'support', 'titles' => ['ar' => 'طلب مقعد مدعوم', 'en' => 'Supported-seat request', 'fr' => 'Demande de place aidée'], 'fields' => [
-                $f('program', 'text', ['برنامج مطلوب', 'Requested program', 'Programme souhaité']),
-                $f('ability', 'text', ['قدرة دفع تقريبية اختيارية', 'Approximate ability to pay (optional)', 'Capacité de paiement approximative (facultatif)'], false),
-                $f('need', 'long_text', ['شرح مختصر للحاجة', 'Brief explanation of need', 'Brève explication du besoin']),
-                $f('reply', 'email', ['وسيلة رد', 'Reply email', 'Courriel de réponse']),
+            ['slug' => 'supported-seat', 'kind' => 'support', 'titles' => ['ar' => 'طلب منحة أو دعم دراسي', 'en' => 'Scholarship & Tuition Support', 'fr' => 'Demande de bourse'], 'fields' => [
+                $f('program', 'text', ['البرنامج المطلوب', 'Requested course or track', 'Programme souhaité']),
+                $f('ability', 'text', ['الميزانية المتاحة (اختياري)', 'Estimated budget (optional)', 'Budget estimé (facultatif)'], false),
+                $f('need', 'long_text', ['نبذة عن أهدافك وطلب الدعم', 'Brief statement of goals & need', 'Brève présentation de vos objectifs']),
+                $f('reply', 'email', ['البريد الإلكتروني', 'Email address', 'Adresse e-mail']),
             ]],
         ];
-        // Drafts until the owner supplies privacy wording, retention and approved response times.
+
         foreach ($definitions as $d) {
-            if (! FormDefinition::where('slug', $d['slug'])->exists()) {
-                $form = FormDefinition::create(array_intersect_key($d, array_flip(['slug', 'titles', 'fields'])));
-                $form->forceFill(['kind' => $d['kind'], 'status' => 'draft'])->save();
-            }
+            $form = FormDefinition::updateOrCreate(
+                ['slug' => $d['slug']],
+                array_intersect_key($d, array_flip(['titles', 'fields']))
+            );
+            $form->forceFill(['kind' => $d['kind'], 'status' => 'published'])->save();
         }
     }
 }

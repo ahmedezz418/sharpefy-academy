@@ -55,7 +55,7 @@ class CertificateController extends Controller
         abort_if($certificate->revoked_at, 410);
         $path = $certificate->pdf_path;
         if (! $path || ! Storage::disk('certificates')->exists($path)) $path = $pdf->store($certificate);
-        return response()->download(Storage::disk('certificates')->path($path), 'afiidah-certificate-'.$certificate->code.'.pdf',
+        return response()->download(Storage::disk('certificates')->path($path), 'sharpefy-certificate-'.$certificate->code.'.pdf',
             ['Content-Type' => 'application/pdf', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
     }
 

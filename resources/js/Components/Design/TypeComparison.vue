@@ -49,19 +49,19 @@ function applyPair(pairKey) {
 
                 <div class="af-type-comp__sample" dir="rtl" lang="ar">
                     <h4 class="af-type-comp__ar-h" :style="{ fontFamily: pair.arDisplay }">
-                        أكاديمية أفئدة للقرآن الكريم والعلوم الشرعية
+                        أكاديمية شاربفاي للتعليم والتقنية
                     </h4>
                     <p class="af-type-comp__ar-p" :style="{ fontFamily: pair.arBody }">
-                        صرحٌ قرآني وتعليمي يُعنى برعاية الفطرة، وبناء الروح، ومدارسة كتاب الله بالسند المتصل على أيدي معلمين مجازين.
+                        منظومة تعليمية معتمدة في المملكة المتحدة تجمع بين هندسة البرمجيات، الذكاء الاصطناعي، تصميم المنتجات، والأعمال بقيادة خبراء الصناعة.
                     </p>
                     <p class="af-type-comp__quran" :style="{ fontFamily: pair.quran }">
-                        ﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾
+                        طريقة أذكى للتعلم، ومنصة أقوى للتدريس.
                     </p>
                 </div>
 
                 <div class="af-type-comp__sample af-type-comp__sample--latin" dir="ltr" lang="en">
                     <div class="af-type-comp__la-h" :style="{ fontFamily: pair.latinDisplay }">
-                        Afiidah Sacred Learning Platform · 1,240 Active Seats · €48,900
+                        Sharpefy Learning Academy · 10,000+ Active Learners · UK-Accredited
                     </div>
                 </div>
             </article>

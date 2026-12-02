@@ -45,11 +45,12 @@ const languageOptions = [
 ];
 
 const specialtyOptions = [
-    { id: 1, title: 'القرآن الكريم والتلاوة / Qur’an & Recitation' },
-    { id: 2, title: 'اللغة العربية / Arabic Language' },
-    { id: 3, title: 'الحديث والسنة / Hadith Studies' },
-    { id: 4, title: 'الفقه والعبادات / Fiqh & Worship' },
-    { id: 5, title: 'التأسيس للأطفال / Children Foundations' },
+    { id: 1, title: 'Software & Web Engineering / هندسة البرمجيات والويب' },
+    { id: 2, title: 'AI & Data Science / الذكاء الاصطناعي وعلوم البيانات' },
+    { id: 3, title: 'Product Design & UX / تصميم المنتجات وتجربة المستخدم' },
+    { id: 4, title: 'Business & Leadership / الأعمال والقيادة' },
+    { id: 5, title: 'Digital Marketing & Growth / التسويق الرقمي والنمو' },
+    { id: 6, title: 'Cloud & Cybersecurity / السحابة والأمن السيبراني' },
 ];
 
 const form = reactive({

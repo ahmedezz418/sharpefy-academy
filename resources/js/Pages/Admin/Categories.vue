@@ -34,26 +34,26 @@ const dragChildIndex = ref(null);
 const dragParentId = ref(null);
 
 const iconChoices = [
-    { key: 'solar:book-bookmark-bold-duotone', label: 'Qur’an / المصحف' },
-    { key: 'solar:microphone-3-bold-duotone', label: 'Tajweed / التجويد' },
-    { key: 'solar:translation-bold-duotone', label: 'Arabic / العربية' },
-    { key: 'solar:document-text-bold-duotone', label: 'Hadith / الحديث' },
-    { key: 'solar:scale-bold-duotone', label: 'Fiqh / الفقه' },
-    { key: 'solar:square-academic-cap-bold-duotone', label: 'Foundations / التأسيس' },
-    { key: 'solar:users-group-rounded-bold-duotone', label: 'Children / الأطفال' },
-    { key: 'solar:diploma-verified-bold-duotone', label: 'Ijazah / الإجازات' },
-    { key: 'solar:star-bold-duotone', label: 'Values / الآداب' },
+    { key: 'solar:code-circle-bold-duotone', label: 'Software & Code / البرمجة' },
+    { key: 'solar:cpu-bolt-bold-duotone', label: 'AI & Data / الذكاء الاصطناعي' },
+    { key: 'solar:palette-bold-duotone', label: 'Design & UX / التصميم' },
+    { key: 'solar:chart-square-bold-duotone', label: 'Business / الأعمال' },
+    { key: 'solar:graph-up-bold-duotone', label: 'Marketing / التسويق' },
+    { key: 'solar:shield-check-bold-duotone', label: 'Cloud & Security / السحابة والأمن' },
+    { key: 'solar:square-academic-cap-bold-duotone', label: 'Career Tracks / المسارات المهنية' },
+    { key: 'solar:diploma-verified-bold-duotone', label: 'UK Accredited / شهادات معتمدة' },
+    { key: 'solar:users-group-rounded-bold-duotone', label: 'Leadership / القيادة' },
 ];
 
 const colourPresets = [
-    '#d9a426',
-    '#10b981',
-    '#3b82f6',
-    '#8b5cf6',
-    '#f59e0b',
-    '#14b8a6',
-    '#ec4899',
-    '#f43f5e',
+    '#6C63FF',
+    '#FF6584',
+    '#00F5D4',
+    '#A855F7',
+    '#38BDF8',
+    '#34D399',
+    '#F59E0B',
+    '#F43F5E',
 ];
 
 const form = reactive({
@@ -516,7 +516,7 @@ async function removeCategory(cat) {
                                     v-model="form.slug"
                                     :label="t('categories.slug')"
                                     dir="ltr"
-                                    placeholder="quran-recitation"
+                                    placeholder="ai-engineering"
                                     required
                                 />
                             </v-col>

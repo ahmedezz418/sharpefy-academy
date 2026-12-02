@@ -47,11 +47,11 @@ class StripeGateway implements PaymentGateway
                     'price_data' => [
                         'currency' => strtolower($payment->currency),
                         'unit_amount' => $payment->amount_cents,
-                        'product_data' => ['name' => 'Afiidah '.$invoice->number],
+                        'product_data' => ['name' => 'Sharpefy Academy '.$invoice->number],
                     ],
                 ]],
                 'metadata' => ['payment_id' => (string) $payment->id, 'invoice' => $invoice->number],
-            ], ['idempotency_key' => 'afiidah-pay-'.$payment->idempotency_key]);
+            ], ['idempotency_key' => 'sharpefy-pay-'.$payment->idempotency_key]);
         } catch (ApiErrorException $e) {
             throw new PaymentException($e->getMessage(), 0, $e);
         }
@@ -106,7 +106,7 @@ class StripeGateway implements PaymentGateway
         try {
             return $this->client()->refunds->create(
                 ['payment_intent' => $intent, 'amount' => $amountCents],
-                ['idempotency_key' => 'afiidah-refund-'.$payment->id.'-'.($payment->refunded_cents + $amountCents)],
+                ['idempotency_key' => 'sharpefy-refund-'.$payment->id.'-'.($payment->refunded_cents + $amountCents)],
             )->id;
         } catch (ApiErrorException $e) {
             throw new PaymentException($e->getMessage(), 0, $e);

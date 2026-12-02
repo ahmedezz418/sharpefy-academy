@@ -2,16 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Enums\ProgramState;
 use App\Enums\Role;
 use App\Enums\UserStatus;
-use App\Enums\ProgramState;
-use App\Models\{User, Category, Department, Program, HomeSection, InstructorProfile, CourseReview, ContentPage, Enrollment};
-use App\Services\{EnrollmentService, InstructorProfiles, CourseCommunity, SiteEditor};
+use App\Models\{Category, ContentPage, CourseReview, Department, Enrollment, HomeSection, InstructorProfile, Program, User};
+use App\Services\{CourseCommunity, EnrollmentService, InstructorProfiles, SiteEditor};
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/** Local development accounts only. The password is random and printed once. */
+/** Local development fixtures for Sharpefy Academy. */
 class DemoSeeder extends Seeder
 {
     public function run(): void
@@ -23,89 +23,117 @@ class DemoSeeder extends Seeder
 
     private function fixtures(): void
     {
-        $this->call(RoleSeeder::class);
-        $sort = 0;
-        foreach (DepartmentSeeder::DEPARTMENTS as $ar => [$slug, $en, $fr]) {
-            Department::firstOrCreate(['slug' => $slug], ['name' => compact('ar', 'en', 'fr'), 'sort' => ++$sort]);
-        }
+        $this->call([RoleSeeder::class, DepartmentSeeder::class, FormSeeder::class]);
         $password = Str::password(14, symbols: false);
         $created = 0;
 
         $make = function (array $key, string $name, string $role, array $extra = [], string $status = 'approved') use ($password, &$created) {
-            $user = User::firstOrCreate($key, ['name' => $name, 'password' => $password, 'locale' => 'ar'] + $extra);
+            $user = User::firstOrCreate($key, ['name' => $name, 'password' => $password, 'locale' => 'en'] + $extra);
             if ($user->wasRecentlyCreated) {
                 $created++;
-                $user->forceFill(['status' => $status, 'approved_at' => $status === 'approved' ? now() : null])->save();
+                $user->forceFill(['status' => $status, 'approved_at' => $status === 'approved' ? now() : null, 'email_verified_at' => now()])->save();
                 $user->syncRoles([$role]);
             }
 
             return $user;
         };
 
-        $admin = $make(['email' => 'super@afiidah.test'], 'Super Admin', Role::SuperAdmin->value);
-        $make(['email' => 'admin@afiidah.test'], 'Admin', Role::Admin->value);
-        $teacher = $make(['email' => 'teacher@afiidah.test'], 'Teacher', Role::Teacher->value);
-        $pendingTeacher = $make(['email' => 'teacher.pending@afiidah.test'], 'DEMO pending profile teacher', Role::Teacher->value);
-        $student = $make(['email' => 'student@afiidah.test'], 'Student', Role::Student->value);
-        $guardian = $make(['email' => 'guardian@afiidah.test'], 'Guardian', Role::Guardian->value);
-        $make(['username' => 'child.demo'], 'Child Demo', Role::Student->value, ['age_group' => '8-10', 'guardian_id' => $guardian->id]);
-        $make(['email' => 'pending@afiidah.test'], 'Pending Student', Role::Student->value, [], UserStatus::Pending->value);
+        $admin = $make(['email' => 'admin@sharpefy.com'], 'Sharpefy Admin', Role::SuperAdmin->value);
+        $teacher = $make(['email' => 'instructor@sharpefy.com'], 'Dr. Emily Roberts', Role::Teacher->value);
+        $student = $make(['email' => 'learner@sharpefy.com'], 'Sarah Jenkins', Role::Student->value);
 
-        $categories = [];
+        $sampleCourses = [
+            [
+                'code' => 'SHP-FS-101',
+                'slug' => 'ai-full-stack-engineering',
+                'dept' => 'software-engineering',
+                'title' => $this->text('هندسة البرمجيات والذكاء الاصطناعي المتكامل', 'AI & Full-Stack Engineering Mastery', 'Maîtrise Ingénierie IA & Full-Stack'),
+                'summary' => $this->text('ابنِ تطبيقات ويب وأنظمة ذكاء اصطناعي جاهزة للإنتاج في 12 أسبوعاً.', 'Build production-grade web apps and applied AI systems in 12 weeks.', 'Créez des applications web et systèmes IA prêts pour la production en 12 semaines.'),
+                'description' => $this->text('مسار عملي مكثف يجمع بين هندسة الواجهات والخوادم وتكامل نماذج الذكاء الاصطناعي مع مراجعات أسبوعية ومشروع تخرج معتمد.', 'An intensive UK-accredited cohort combining modern full-stack architecture, API engineering, and applied AI with weekly mentor code reviews.', 'Une cohorte accréditée UK combinant architecture full-stack moderne, APIs et IA appliquée avec revues de code hebdomadaires.'),
+            ],
+            [
+                'code' => 'SHP-AI-201',
+                'slug' => 'applied-data-science-ai',
+                'dept' => 'ai-data-science',
+                'title' => $this->text('علوم البيانات وتعلم الآلة التطبيقي', 'Applied Data Science & Machine Learning', 'Data Science & Machine Learning Appliqué'),
+                'summary' => $this->text('أتقن تحليل البيانات وبناء نماذج التنبؤ باستخدام Python وأحدث أدوات الذكاء الاصطناعي.', 'Master Python analytics, predictive modeling, and modern AI pipelines.', 'Maîtrisez Python, la modélisation prédictive et les pipelines IA modernes.'),
+                'description' => $this->text('برنامج تطبيقي من الصفر حتى نشر النماذج الذكية، يشمل مشاريع حقيقية وتوجيه مباشر من خبراء البيانات.', 'Hands-on program from data foundations to deploying ML models in production with direct feedback from senior data scientists.', 'Programme pratique des fondamentaux data jusqu’au déploiement de modèles ML en production.'),
+            ],
+            [
+                'code' => 'SHP-UX-105',
+                'slug' => 'product-design-systems-ux',
+                'dept' => 'product-design',
+                'title' => $this->text('أنظمة التصميم وتجربة المستخدم الاحترافية', 'Product Design Systems & Modern UX', 'Design Systems & UX Produit Moderne'),
+                'summary' => $this->text('صمّم منتجات رقمية عالمية وأنظمة تصميم متكاملة باستخدام Figma.', 'Craft world-class digital products and scalable design systems in Figma.', 'Concevez des produits numériques et des design systems évolutifs sur Figma.'),
+                'description' => $this->text('تعلم البحث التصميمي وبناء مكتبات المكونات والنماذج التفاعلية مع نقد تصميمي مباشر لبناء معرض أعمال قوي.', 'Learn UX research, design tokens, interactive prototyping, and live design critiques to graduate with a standout portfolio.', 'Apprenez la recherche UX, les design tokens et le prototypage interactif avec critiques en direct.'),
+            ],
+        ];
+
+        $categories = Category::orderBy('position')->pluck('id')->all();
         $programs = [];
         $community = app(CourseCommunity::class);
-        foreach (Department::orderBy('sort')->limit(3)->get() as $i => $department) {
-            $n = $i + 1;
-            $category = Category::firstOrCreate(['slug' => 'demo-category-'.$n], ['name' => $this->text('تصنيف تجريبي '.$n, 'DEMO category '.$n, 'Catégorie DÉMO '.$n), 'active' => true, 'show_on_home' => true, 'position' => $n]);
-            $categories[] = $category->id;
-            $program = Program::firstOrCreate(['code' => 'DEMO-011-'.$n], ['slug' => 'demo-course-'.$n, 'department_id' => $department->id, 'category_id' => $category->id,
-                'title' => $this->text('دورة تجريبية '.$n, 'DEMO course '.$n, 'Cours DÉMO '.$n),
-                'summary' => $this->text('بيانات تجريبية محلية فقط.', 'Local demo fixture only.', 'Données de démonstration locales uniquement.'),
-                'description' => $this->text('هذه بيانات تجريبية وليست محتوى العميل.', 'Demo fixture; client copy is not supplied.', 'Démonstration ; le texte du client reste à fournir.'),
-                'sessions_count' => 2, 'minutes_per_session' => 45, 'weeks' => 2]);
+
+        foreach ($sampleCourses as $i => $c) {
+            $dept = Department::where('slug', $c['dept'])->first();
+            $cat = $dept ? Category::where('department_id', $dept->id)->first() : null;
+            if (! $dept || ! $cat) continue;
+
+            $program = Program::firstOrCreate(
+                ['code' => $c['code']],
+                [
+                    'slug' => $c['slug'],
+                    'department_id' => $dept->id,
+                    'category_id' => $cat->id,
+                    'title' => $c['title'],
+                    'summary' => $c['summary'],
+                    'description' => $c['description'],
+                    'sessions_count' => 12,
+                    'minutes_per_session' => 90,
+                    'weeks' => 12,
+                ]
+            );
             if ($program->wasRecentlyCreated) {
-                $program->refresh(); // Load the database's draft default before using the state machine.
-                foreach ([ProgramState::InReview, ProgramState::Approved, ProgramState::RegistrationOpen] as $state) $program->transitionTo($state);
+                $program->refresh();
+                foreach ([ProgramState::InReview, ProgramState::Approved, ProgramState::RegistrationOpen] as $state) {
+                    $program->transitionTo($state);
+                }
             }
             $programs[] = $program->id;
-            $cohort = $program->cohorts()->firstOrCreate(['name' => 'DEMO circle '.$n], ['teacher_id' => $teacher->id, 'capacity' => 10, 'timezone' => 'UTC', 'weekdays' => [1], 'start_time' => '18:00', 'start_date' => now()->addWeek()->toDateString()]);
-            if (! Enrollment::where('cohort_id', $cohort->id)->where('student_id', $student->id)->exists()) app(EnrollmentService::class)->enroll($cohort, $student, $admin, asAdmin: true);
-            if (! CourseReview::where('program_id', $program->id)->where('student_id', $student->id)->exists()) {
-                $review = $community->review($student, $program, ['rating' => $n === 2 ? 4 : 5, 'body' => 'DEMO / تجريبي / DÉMO: local review fixture '.$n]);
-                if ($n < 3) $community->moderate($admin, $review, 'approved');
+
+            $cohort = $program->cohorts()->firstOrCreate(
+                ['name' => 'Cohort '.($i + 1).' — 2026'],
+                ['teacher_id' => $teacher->id, 'capacity' => 25, 'timezone' => 'Europe/London', 'weekdays' => [2, 4], 'start_time' => '18:00', 'start_date' => now()->addWeeks(2)->toDateString()]
+            );
+
+            if (! Enrollment::where('cohort_id', $cohort->id)->where('student_id', $student->id)->exists()) {
+                app(EnrollmentService::class)->enroll($cohort, $student, $admin, asAdmin: true);
             }
-            if ($n === 1) $community->save($student, $program, true);
         }
 
-        // Curated bundled city only: never resolve a real geocoding provider from local configuration.
         $profiles = new InstructorProfiles;
-        foreach ([$teacher, $pendingTeacher] as $i => $account) {
-            if (InstructorProfile::where('user_id', $account->id)->exists()) continue;
-            $profile = new InstructorProfile(['user_id' => $account->id, 'slug' => $i === 0 ? 'demo-teacher' : 'demo-pending-teacher', 'display_name' => 'DEMO Teacher '.($i + 1),
-                'headline' => $this->text('ملف معلم تجريبي', 'DEMO teacher profile', 'Profil enseignant DÉMO'),
-                'bio' => $this->text('بيانات تجريبية محلية وليست سيرة حقيقية.', 'Local fixture, not a real biography.', 'Démonstration locale, aucune biographie réelle.'), 'specialties' => $categories, 'languages' => ['ar', 'en', 'fr']]);
-            $city = app(\App\Geocoding\BundledGeocoder::class)->city('cairo');
-            $profile->city = $city['id']; $profile->country = $city['country']; $profile->lat = $city['lat']; $profile->lng = $city['lng'];
-            $profile->public_consent = true; $profile->consented_at = now(); $profile->save();
-            if ($i === 0) $profiles->moderate($admin, $profile, 'approve');
+        if (! InstructorProfile::where('user_id', $teacher->id)->exists()) {
+            $profile = new InstructorProfile([
+                'user_id' => $teacher->id,
+                'slug' => 'dr-emily-roberts',
+                'display_name' => 'Dr. Emily Roberts',
+                'headline' => $this->text('خبيرة علوم البيانات والذكاء الاصطناعي', 'Lead AI & Data Science Instructor', 'Formatrice Principale IA & Data Science'),
+                'bio' => $this->text('أكثر من 12 عاماً في بناء الأنظمة الذكية وتدريب المهندسين حول العالم.', 'Over 12 years architecting production AI systems and mentoring engineers globally.', 'Plus de 12 ans d’expérience en architecture IA et mentorat international.'),
+                'specialties' => array_slice($categories, 0, 3),
+                'languages' => ['en', 'ar', 'fr'],
+            ]);
+            $profile->city = 'london';
+            $profile->country = 'GB';
+            $profile->lat = 51.5072;
+            $profile->lng = -0.1276;
+            $profile->public_consent = true;
+            $profile->consented_at = now();
+            $profile->save();
+            $profiles->moderate($admin, $profile, 'approve');
         }
 
-        $editor = app(SiteEditor::class);
-        if (! HomeSection::exists()) {
-            $sections = [];
-            foreach (SiteEditor::KINDS as $kind) {
-                $selection = match ($kind) { 'categories' => $categories, 'featured_courses' => $programs, 'featured_instructors' => InstructorProfile::publiclyVisible()->where('user_id', $teacher->id)->pluck('id')->all(), default => [] };
-                $sections[] = ['kind' => $kind, 'enabled' => true, 'copy_approved' => false, 'selection' => $selection,
-                    'content' => collect($this->text('قسم تجريبي: '.$kind, 'DEMO section: '.$kind, 'Section DÉMO : '.$kind))->map(fn ($title) => ['title' => $title])->all()];
-            }
-            $editor->home($admin, $sections);
+        if ($created) {
+            $this->command?->info("Created {$created} Sharpefy demo accounts. Password: {$password}");
         }
-        if (! ContentPage::where('slug', 'about')->exists()) {
-            $page = $editor->draft($admin, 'about', ['titles' => $this->text('صفحة تجريبية', 'DEMO page', 'Page DÉMO'), 'bodies' => $this->text('هذه صفحة تجريبية محلية. نص العميل مطلوب قبل النشر الفعلي.', 'Local demo page. Client copy is required before actual publication.', 'Page de démonstration locale. Le texte du client est requis avant publication réelle.')]);
-            $editor->publish($admin, $page, false);
-        }
-        if ($created) $this->command?->info("Password for {$created} newly created demo accounts: {$password}");
-        else $this->command?->info('Demo fixtures already exist; account passwords preserved.');
     }
 
     private function text(string $ar, string $en, string $fr): array

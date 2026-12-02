@@ -135,14 +135,14 @@ const savingLesson = ref(false);
 const attachmentKind = ref('file');
 const uploadingAttachment = ref(false);
 
-// Tab 3: Live Circles & Schedule Generator (integer weekdays 1..7)
+// Tab 3: Live Cohorts & Schedule Generator (integer weekdays 1..7)
 const scheduleForm = reactive({
-    name: 'الحلقة الأولى — الفوج ١',
+    name: 'Cohort 1 — 2026',
     teacher_id: null,
     co_teacher_ids: [],
     plan_id: null,
-    capacity: 12,
-    timezone: 'Europe/Paris',
+    capacity: 25,
+    timezone: 'Europe/London',
     weekdays: [1, 4],
     start_time: '18:00',
     start_date: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),

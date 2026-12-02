@@ -20,7 +20,7 @@ class CertificatePdf
             'autoScriptToLang' => true, 'autoLangToFont' => true]);
         $pdf->SetDirectionality('rtl');
         $pdf->SetTitle(__('certificates.'.$certificate->kind));
-        $pdf->SetAuthor('Afiidah');
+        $pdf->SetAuthor('Sharpefy Academy');
         $pdf->WriteHTML(view('certificates.pdf', compact('certificate', 'preview'))->render());
         return $pdf->Output('', Destination::STRING_RETURN);
     }
