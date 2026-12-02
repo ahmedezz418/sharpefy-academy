@@ -10,12 +10,13 @@ const { t } = useI18n();
 const form = useForm({ login: '', password: '', remember: false, portal: props.portal });
 const submit = () => form.post('/login', { onFinish: () => form.reset('password') });
 
-const portals = [
+const publicPortals = [
     { key: 'learner', href: '/login' },
     { key: 'teacher', href: '/teacher/login' },
-    { key: 'admin', href: '/admin/login' },
 ];
-const others = computed(() => portals.filter((p) => p.key !== props.portal));
+const others = computed(() =>
+    props.portal === 'admin' ? [] : publicPortals.filter((p) => p.key !== props.portal)
+);
 </script>
 
 <template>
@@ -24,7 +25,7 @@ const others = computed(() => portals.filter((p) => p.key !== props.portal));
         :title="t(`auth.title_${portal}`)"
         :intro="t(`auth.intro_${portal}`)"
         :mood="portal"
-        show-portal-switch
+        :show-portal-switch="portal !== 'admin'"
     >
         <form class="native-auth" @submit.prevent="submit">
             <label for="login">{{ t('auth.login') }}</label>
@@ -71,7 +72,7 @@ const others = computed(() => portals.filter((p) => p.key !== props.portal));
                 {{ t('auth.no_account') }}
                 <Link href="/register" class="font-weight-bold ms-1">{{ t('auth.register') }}</Link>
             </p>
-            <p class="text-medium-emphasis">
+            <p v-if="others.length" class="text-medium-emphasis">
                 {{ t('auth.other_portals') }}:
                 <template v-for="(p, i) in others" :key="p.key">
                     <Link :href="p.href">{{ t(`auth.portal_${p.key}`) }}</Link><span v-if="i < others.length - 1"> · </span>

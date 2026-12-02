@@ -36,7 +36,6 @@ const moodConfig = computed(() => (
 const portals = [
     { key: 'learner', href: '/login', labelKey: 'auth_ui.portal_learner' },
     { key: 'teacher', href: '/teacher/login', labelKey: 'auth_ui.portal_teacher' },
-    { key: 'admin', href: '/admin/login', labelKey: 'auth_ui.portal_admin' },
 ];
 
 function setLocale(code) {
@@ -484,7 +483,7 @@ function setLocale(code) {
 
 .af-auth__portal-tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     padding: 5px;
     margin-block-end: 16px;
