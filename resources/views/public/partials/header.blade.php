@@ -14,9 +14,13 @@
 <header class="public-header">
     <div class="public-header__row">
         <a href="{{ PublicSite::url() }}" class="public-brand">
-            <img src="/brand/logo.svg" alt="" width="48" height="48">
+            @include('partials.logo', ['size' => 44])
             <span class="public-brand__text">
-                <span class="public-brand__name">{{ $siteName }}</span>
+                @if($locale !== 'ar')
+                    <span class="public-brand__name" style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y <span style="font-weight:600;opacity:.92">ACADEMY</span></span>
+                @else
+                    <span class="public-brand__name">{{ $siteName }}</span>
+                @endif
                 <span data-public-tagline>{{ __('public.tagline') }}</span>
             </span>
         </a>

@@ -197,8 +197,12 @@ function setLocale(code) {
                 <!-- Form Column -->
                 <div class="af-auth__form-col">
                     <div class="af-auth__brand-head">
-                        <Logo variant="gold" :size="52" animated />
-                        <span class="af-auth__brand-name">{{ t('app.name') }}</span>
+                        <Logo variant="gold" :size="58" animated />
+                        <span v-if="page.props.locale !== 'ar'" class="af-auth__brand-name" style="letter-spacing: 0.06em; font-weight: 800;">
+                            <span style="color: #6C63FF">S</span>HARPE<span style="color: #6C63FF">F</span>Y
+                            <span style="display: block; font-size: 0.78em; letter-spacing: 0.14em; opacity: 0.88;">ACADEMY</span>
+                        </span>
+                        <span v-else class="af-auth__brand-name">{{ t('app.name') }}</span>
                     </div>
 
                     <!-- Role Portal Switcher Tabs when on Login -->

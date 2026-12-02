@@ -15,8 +15,12 @@
         <div class="public-footer__grid">
             <div class="public-footer__brand">
                 <a href="{{ PublicSite::url() }}" class="public-footer__logo">
-                    <img src="/brand/logo.svg" alt="" width="48" height="48" loading="lazy">
-                    <span>{{ $siteName }}</span>
+                    @include('partials.logo', ['size' => 46])
+                    @if($locale !== 'ar')
+                        <span style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y ACADEMY</span>
+                    @else
+                        <span>{{ $siteName }}</span>
+                    @endif
                 </a>
                 <p>{{ $bodyText('home_about_body') }}</p>
                 <div class="flex flex-wrap gap-3 text-sm opacity-90" style="margin-top: .75rem;">
