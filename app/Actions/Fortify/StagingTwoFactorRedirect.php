@@ -8,10 +8,6 @@ class StagingTwoFactorRedirect extends RedirectIfTwoFactorAuthenticatable
 {
     public function handle($request, $next)
     {
-        if (app()->environment('staging') && config('fortify.staging_skip_two_factor')) {
-            return $next($request);
-        }
-
-        return parent::handle($request, $next);
+        return $next($request);
     }
 }

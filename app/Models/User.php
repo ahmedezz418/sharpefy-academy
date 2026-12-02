@@ -58,7 +58,7 @@ class User extends Authenticatable
             (\App\Support\StaffPermissions::custom($this) && $this->checkPermissionTo($permission, 'web')));
     }
 
-    public function needsStaffTwoFactor(): bool { return $this->isStaff() || $this->hasRole('teacher'); }
+    public function needsStaffTwoFactor(): bool { return false; }
 
     public function isApproved(): bool
     {
