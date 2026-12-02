@@ -81,42 +81,98 @@ function setLocale(code) {
                         <h2 class="af-auth__showcase-title">{{ moodConfig.headline }}</h2>
                         <p class="af-auth__showcase-quote">{{ moodConfig.quote }}</p>
 
-                        <!-- Role-Specific Bespoke Geometric SVG Art -->
+                        <!-- Role-Specific Tech, Coding & Live Teaching SVG Art -->
                         <div class="af-auth__art" aria-hidden="true">
-                            <svg viewBox="0 0 360 160" class="af-auth__art-svg" fill="none">
+                            <svg viewBox="0 0 380 170" class="af-auth__art-svg" fill="none">
                                 <defs>
-                                    <linearGradient id="af-auth-gold" x1="0" y1="0" x2="1" y2="1">
+                                    <linearGradient id="sp-auth-grad" x1="0" y1="0" x2="1" y2="1">
                                         <stop offset="0%" stop-color="#6C63FF" />
-                                        <stop offset="55%" stop-color="#FF6584" />
-                                        <stop offset="100%" stop-color="#00F5D4" />
+                                        <stop offset="52%" stop-color="#A855F7" />
+                                        <stop offset="100%" stop-color="#FF6584" />
+                                    </linearGradient>
+                                    <linearGradient id="sp-auth-cyan" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#00F5D4" />
+                                        <stop offset="100%" stop-color="#6C63FF" />
                                     </linearGradient>
                                 </defs>
+
+                                <!-- Learner: Live Coding IDE + AI Lab & Skill Mastery -->
                                 <g v-if="mood === 'learner'">
-                                    <rect x="36" y="24" width="120" height="122" rx="18" stroke="url(#af-auth-gold)" stroke-opacity=".55" stroke-width="1.6" fill="#6C63FF" fill-opacity=".08" />
-                                    <path d="M70 100l26 10 26-10V78l-26 10-26-10z" fill="#6C63FF" fill-opacity=".22" stroke="url(#af-auth-gold)" stroke-width="1.8" />
-                                    <path d="M96 88v22M78 124l18-14 18 14" stroke="url(#af-auth-gold)" stroke-width="1.8" stroke-linecap="round" />
-                                    <path d="M205 36h120M205 84h120M205 132h120M205 36v96" stroke="url(#af-auth-gold)" stroke-opacity=".55" stroke-width="2" />
-                                    <circle cx="205" cy="36" r="7" fill="#05001F" stroke="#00F5D4" stroke-width="2" />
-                                    <circle cx="205" cy="84" r="7" fill="#05001F" stroke="#FF6584" stroke-width="2" />
-                                    <circle cx="205" cy="132" r="9" fill="url(#af-auth-gold)" />
-                                    <rect x="224" y="28" width="96" height="15" rx="7" fill="#6C63FF" fill-opacity=".24" />
-                                    <rect x="224" y="76" width="82" height="15" rx="7" fill="#FF6584" fill-opacity=".22" />
-                                    <rect x="224" y="124" width="104" height="15" rx="7" fill="#00F5D4" fill-opacity=".22" />
+                                    <!-- Code Editor Window -->
+                                    <rect x="14" y="14" width="212" height="142" rx="14" fill="#070326" stroke="url(#sp-auth-grad)" stroke-opacity=".55" stroke-width="1.5" />
+                                    <path d="M14 40H226" stroke="#8B84FF" stroke-opacity=".22" stroke-width="1" />
+                                    <circle cx="30" cy="27" r="3.5" fill="#FF6584" />
+                                    <circle cx="42" cy="27" r="3.5" fill="#FFB547" />
+                                    <circle cx="54" cy="27" r="3.5" fill="#00F5D4" />
+                                    <rect x="74" y="22" width="72" height="10" rx="5" fill="#6C63FF" fill-opacity=".22" />
+                                    <!-- Syntax Code Lines -->
+                                    <rect x="28" y="52" width="34" height="7" rx="3.5" fill="#FF6584" fill-opacity=".85" />
+                                    <rect x="68" y="52" width="66" height="7" rx="3.5" fill="#D8D5FF" fill-opacity=".75" />
+                                    <rect x="140" y="52" width="44" height="7" rx="3.5" fill="#00F5D4" fill-opacity=".8" />
+
+                                    <rect x="40" y="70" width="52" height="7" rx="3.5" fill="#8B84FF" fill-opacity=".8" />
+                                    <rect x="98" y="70" width="84" height="7" rx="3.5" fill="#D8D5FF" fill-opacity=".45" />
+
+                                    <rect x="40" y="88" width="44" height="7" rx="3.5" fill="#00F5D4" fill-opacity=".85" />
+                                    <rect x="90" y="88" width="56" height="7" rx="3.5" fill="#FF6584" fill-opacity=".75" />
+                                    <rect x="152" y="88" width="26" height="7" rx="3.5" fill="#8B84FF" fill-opacity=".6" />
+
+                                    <rect x="28" y="106" width="86" height="7" rx="3.5" fill="#D8D5FF" fill-opacity=".4" />
+                                    <rect class="sp-svg-blink" x="120" y="104" width="3" height="11" rx="1.5" fill="#00F5D4" />
+
+                                    <!-- Terminal Passed Pill -->
+                                    <rect x="28" y="126" width="128" height="18" rx="9" fill="#00F5D4" fill-opacity=".14" stroke="#00F5D4" stroke-opacity=".45" />
+                                    <path d="M39 135l3.5 3.5 6.5-7" stroke="#00F5D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    <rect x="56" y="132" width="84" height="6" rx="3" fill="#00F5D4" fill-opacity=".65" />
+
+                                    <!-- Right Side: Live Cohort Skill Nodes -->
+                                    <path d="M254 38V132" stroke="url(#sp-auth-grad)" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4" />
+                                    <circle cx="254" cy="38" r="10" fill="#0C0633" stroke="#00F5D4" stroke-width="2" />
+                                    <path d="M250 38l3 3 5.5-5.5" stroke="#00F5D4" stroke-width="1.8" stroke-linecap="round" />
+                                    <rect x="274" y="28" width="88" height="20" rx="8" fill="#6C63FF" fill-opacity=".18" stroke="#8B84FF" stroke-opacity=".35" />
+                                    <rect x="284" y="35" width="54" height="6" rx="3" fill="#D8D5FF" fill-opacity=".8" />
+
+                                    <circle cx="254" cy="85" r="10" fill="#0C0633" stroke="#FF6584" stroke-width="2" />
+                                    <circle cx="254" cy="85" r="3.5" fill="#FF6584" />
+                                    <rect x="274" y="75" width="88" height="20" rx="8" fill="#FF6584" fill-opacity=".14" stroke="#FF6584" stroke-opacity=".38" />
+                                    <rect x="284" y="82" width="62" height="6" rx="3" fill="#FFD1DC" fill-opacity=".8" />
+
+                                    <circle cx="254" cy="132" r="11" fill="url(#sp-auth-grad)" />
+                                    <path d="M250 132h8M254 128v8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                                    <rect x="274" y="122" width="88" height="20" rx="8" fill="#00F5D4" fill-opacity=".12" stroke="#00F5D4" stroke-opacity=".38" />
+                                    <rect x="284" y="129" width="48" height="6" rx="3" fill="#00F5D4" fill-opacity=".8" />
                                 </g>
+
+                                <!-- Teacher: Live Teaching Broadcast & Interactive Classroom -->
                                 <g v-else-if="mood === 'teacher'">
-                                    <rect x="34" y="26" width="124" height="114" rx="16" fill="#6C63FF" fill-opacity=".10" stroke="url(#af-auth-gold)" stroke-width="1.6" />
-                                    <path d="M54 54h84M54 74h72M54 94h60" stroke="#B3AEFF" stroke-width="2" stroke-linecap="round" />
-                                    <circle cx="126" cy="114" r="10" fill="url(#af-auth-gold)" />
-                                    <path d="M196 72v24M212 52v64M228 36v96M244 60v48M260 42v84M276 28v112M292 54v60M308 68v32M324 76v16" stroke="url(#af-auth-gold)" stroke-width="3" stroke-linecap="round" />
+                                    <rect x="18" y="18" width="186" height="134" rx="16" fill="#070326" stroke="url(#sp-auth-grad)" stroke-width="1.6" />
+                                    <rect x="32" y="32" width="44" height="16" rx="8" fill="#FF6584" fill-opacity=".22" stroke="#FF6584" stroke-opacity=".6" />
+                                    <circle cx="42" cy="40" r="3" fill="#FF6584" />
+                                    <rect x="50" y="37" width="18" height="6" rx="3" fill="#FFFFFF" fill-opacity=".9" />
+                                    <!-- Lecture Slide / Code Board -->
+                                    <rect x="32" y="60" width="158" height="54" rx="10" fill="#6C63FF" fill-opacity=".14" stroke="#8B84FF" stroke-opacity=".3" />
+                                    <path d="M46 78h72M46 92h104M46 104h56" stroke="#D8D5FF" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" />
+                                    <!-- Student Avatars Row -->
+                                    <circle cx="44" cy="134" r="9" fill="#6C63FF" />
+                                    <circle cx="64" cy="134" r="9" fill="#FF6584" />
+                                    <circle cx="84" cy="134" r="9" fill="#00F5D4" />
+                                    <rect x="104" y="129" width="84" height="10" rx="5" fill="#FFFFFF" fill-opacity=".12" />
+                                    <!-- Live Audio / Engagement Equalizer -->
+                                    <path d="M232 76v22M248 56v62M264 38v98M280 62v50M296 44v86M312 30v114M328 58v58M344 70v34M360 78v18" stroke="url(#sp-auth-grad)" stroke-width="4" stroke-linecap="round" />
                                 </g>
+
+                                <!-- Admin: Global Academy Command & Security Matrix -->
                                 <g v-else>
-                                    <rect x="52" y="37" width="90" height="90" rx="14" stroke="url(#af-auth-gold)" stroke-opacity=".55" stroke-width="1.6" />
-                                    <rect x="52" y="37" width="90" height="90" rx="14" transform="rotate(45 97 82)" stroke="url(#af-auth-gold)" stroke-opacity=".55" stroke-width="1.6" />
-                                    <path d="M97 48l28 11v25c0 20-13 34-28 41-15-7-28-21-28-41V59z" fill="#6C63FF" fill-opacity=".18" stroke="url(#af-auth-gold)" stroke-width="2" />
-                                    <path d="M88 84l6 6 14-15" stroke="#00F5D4" stroke-width="2.6" stroke-linecap="round" />
-                                    <rect x="190" y="38" width="136" height="22" rx="7" fill="#6C63FF" fill-opacity=".18" stroke="#8B84FF" stroke-opacity=".38" />
-                                    <rect x="190" y="72" width="112" height="22" rx="7" fill="#FF6584" fill-opacity=".16" stroke="#FF6584" stroke-opacity=".38" />
-                                    <rect x="190" y="106" width="144" height="22" rx="7" fill="#00F5D4" fill-opacity=".16" stroke="#00F5D4" stroke-opacity=".42" />
+                                    <rect x="44" y="36" width="94" height="94" rx="18" stroke="url(#sp-auth-grad)" stroke-opacity=".55" stroke-width="1.6" />
+                                    <rect x="44" y="36" width="94" height="94" rx="18" transform="rotate(45 91 83)" stroke="url(#sp-auth-cyan)" stroke-opacity=".45" stroke-width="1.4" />
+                                    <path d="M91 48l30 12v26c0 22-14 36-30 44-16-8-30-22-30-44V60z" fill="#6C63FF" fill-opacity=".22" stroke="url(#sp-auth-grad)" stroke-width="2" />
+                                    <path d="M81 85l7 7 15-16" stroke="#00F5D4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    <!-- Analytics Sparkline & Metrics -->
+                                    <rect x="178" y="24" width="184" height="122" rx="16" fill="#070326" stroke="#8B84FF" stroke-opacity=".3" />
+                                    <path d="M196 112L224 94L252 102L284 68L314 74L344 46" stroke="url(#sp-auth-cyan)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="344" cy="46" r="5" fill="#00F5D4" />
+                                    <rect x="196" y="124" width="64" height="8" rx="4" fill="#6C63FF" fill-opacity=".5" />
+                                    <rect x="270" y="124" width="74" height="8" rx="4" fill="#FF6584" fill-opacity=".45" />
                                 </g>
                             </svg>
                         </div>
@@ -250,8 +306,8 @@ function setLocale(code) {
     min-block-size: 44px;
     padding: 6px 14px;
     border-radius: var(--r-pill, 9999px);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(242, 189, 104, 0.24);
+    background: rgba(108, 99, 255, 0.12);
+    border: 1px solid rgba(139, 132, 255, 0.30);
     color: var(--af-text);
     font-family: var(--font-display);
     font-size: 0.95rem;
@@ -275,14 +331,14 @@ function setLocale(code) {
     min-block-size: 44px;
     padding: 8px 14px;
     color: var(--af-text);
-    background: rgba(7, 23, 32, 0.85);
-    border: 1px solid rgba(242, 189, 104, 0.35);
+    background: rgba(16, 9, 61, 0.88);
+    border: 1px solid rgba(139, 132, 255, 0.34);
     border-radius: 12px;
     cursor: pointer;
 }
 
 .auth-language select option {
-    background: #040F15;
+    background: #0C0633;
     color: var(--af-text);
 }
 
@@ -307,10 +363,12 @@ function setLocale(code) {
 .af-auth__showcase {
     padding: 28px;
     border-radius: var(--r-xl, 24px);
-    background: radial-gradient(120% 100% at 0% 0%, rgba(229, 164, 68, 0.14) 0%, transparent 60%), rgba(8, 26, 36, 0.62);
-    border: 1px solid rgba(242, 189, 104, 0.24);
+    background: radial-gradient(120% 100% at 0% 0%, rgba(108, 99, 255, 0.20) 0%, transparent 58%),
+                radial-gradient(90% 90% at 100% 100%, rgba(255, 101, 132, 0.14) 0%, transparent 58%),
+                rgba(14, 9, 54, 0.78);
+    border: 1px solid rgba(139, 132, 255, 0.28);
     box-shadow: var(--shadow-card);
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(22px);
 }
 
 .af-auth__verse-pill {
@@ -319,8 +377,8 @@ function setLocale(code) {
     gap: 8px;
     padding: 6px 14px;
     border-radius: var(--r-pill);
-    background: rgba(242, 189, 104, 0.1);
-    border: 1px solid rgba(242, 189, 104, 0.32);
+    background: rgba(108, 99, 255, 0.14);
+    border: 1px solid rgba(139, 132, 255, 0.34);
     margin-block-end: 16px;
 }
 
@@ -328,27 +386,28 @@ function setLocale(code) {
     inline-size: 7px;
     block-size: 7px;
     border-radius: 50%;
-    background: var(--amber-400);
+    background: #00F5D4;
+    box-shadow: 0 0 8px rgba(0, 245, 212, 0.7);
 }
 
 .af-auth__verse-text {
-    font-family: var(--font-quran);
-    font-size: 0.95rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
     font-weight: 700;
-    color: var(--af-amber-300);
+    color: #00F5D4;
 }
 
 .af-auth__role-badge {
     font: 800 0.78rem var(--font-display);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--af-amber-400);
+    color: #B3AEFF;
     margin-block-end: 8px;
 }
 
 .af-auth__showcase-title {
     margin: 0 0 12px;
-    font: 800 clamp(1.45rem, 2.5vw, 2.15rem)/1.45 var(--font-display);
+    font: 800 clamp(1.45rem, 2.5vw, 2.15rem)/1.35 var(--font-display);
     background: var(--grad-gold-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -358,21 +417,30 @@ function setLocale(code) {
     margin: 0 0 20px;
     font-size: 0.96rem;
     line-height: 1.75;
-    color: #D0DCE2;
+    color: #D4D2F0;
 }
 
 .af-auth__art {
     margin-block-end: 18px;
     padding: 12px;
     border-radius: var(--r-lg, 20px);
-    background: var(--af-light-control-bg, rgba(2, 9, 13, 0.42));
-    border: 1px solid rgba(242, 189, 104, 0.16);
+    background: rgba(5, 0, 31, 0.62);
+    border: 1px solid rgba(139, 132, 255, 0.22);
 }
 
 .af-auth__art-svg {
     display: block;
     inline-size: 100%;
-    max-block-size: 150px;
+    max-block-size: 168px;
+}
+
+.sp-svg-blink {
+    animation: sp-auth-blink 1.1s step-end infinite;
+}
+
+@keyframes sp-auth-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
 .af-auth__pillars {

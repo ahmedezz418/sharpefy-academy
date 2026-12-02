@@ -368,10 +368,11 @@ html[lang='ar'] :is(h1, h2, h3, h4, h5, h6, .text-h3, .text-h4, .text-h5, .text-
 
 .native-auth input:not([type='checkbox']):not([type='radio']):focus,
 .native-auth select:focus {
-    outline: 3px solid var(--amber-400, #F2BD68);
-    outline-offset: 1px;
-    border-color: var(--amber-400, #F2BD68);
-    background: var(--af-light-control-bg, rgba(7, 23, 32, 0.88));
+    outline: 2px solid var(--sp-violet-bright, #8B84FF);
+    outline-offset: 2px;
+    border-color: var(--sp-violet-bright, #8B84FF);
+    background: var(--af-light-control-bg, rgba(20, 13, 71, 0.92));
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.18);
 }
 
 .v-theme--light .native-auth input:not([type='checkbox']):not([type='radio']):focus,
