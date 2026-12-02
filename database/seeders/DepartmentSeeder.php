@@ -33,8 +33,8 @@ class DepartmentSeeder extends Seeder
                 [
                     'slug' => $slug,
                     'name' => $department->getTranslations('name'),
-                    'icon' => $icon,
-                    'color' => $color,
+                    'icon_key' => $icon,
+                    'colour' => $color,
                     'active' => true,
                     'show_on_home' => true,
                     'position' => $sort,
