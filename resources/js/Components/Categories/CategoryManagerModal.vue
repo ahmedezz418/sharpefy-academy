@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import AppIcon from '../Design/AppIcon.vue';
 import AppButton from '../Design/AppButton.vue';
@@ -19,6 +20,42 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'updated']);
 const { t } = useI18n();
+const page = usePage();
+const slugManuallyEdited = ref(false);
+
+const catGuide = computed(() => {
+    const loc = ['ar', 'en', 'fr'].includes(page.props.locale) ? page.props.locale : 'en';
+    return {
+        en: 'Quick Guide: 1) Enter the category name → 2) URL slug fills automatically → 3) Pick an icon & color and click Save. Drag items on the left to reorder.',
+        ar: 'دليل سريع: 1) اكتب اسم التصنيف ← 2) يتولد الرابط (Slug) تلقائياً ← 3) اختر الأيقونة واللون واضغط حفظ. يمكنك سحب التصنيفات من القائمة لترتيبها.',
+        fr: 'Guide rapide : 1) Saisissez le nom → 2) Le slug URL est généré automatiquement → 3) Choisissez une icône et une couleur puis enregistrez.',
+    }[loc];
+});
+
+function slugify(str) {
+    return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+}
+
+function autoFillSlug() {
+    if (!editingId.value && !slugManuallyEdited.value) {
+        form.slug = slugify(form.names.en);
+    }
+}
+
+function copyCatNameToEmpty() {
+    const src = form.names[langTab.value]?.trim() || form.names.en?.trim() || form.names.ar?.trim();
+    if (!src) return;
+    if (!form.names.en?.trim()) form.names.en = src;
+    if (!form.names.ar?.trim()) form.names.ar = src;
+    if (!form.names.fr?.trim()) form.names.fr = src;
+    autoFillSlug();
+}
 
 const loading = ref(false);
 const saving = ref(false);
@@ -237,6 +274,9 @@ onMounted(() => {
             </header>
 
             <div class="af-cat-modal__body">
+                <v-alert type="info" variant="tonal" density="compact" class="mb-4">
+                    {{ catGuide }}
+                </v-alert>
                 <v-alert
                     v-if="errorMsg"
                     type="error"
@@ -438,6 +478,7 @@ onMounted(() => {
                                     :label="t('categories.name_en')"
                                     dir="ltr"
                                     class="mb-2"
+                                    @update:model-value="autoFillSlug"
                                     @blur="autoSlug"
                                 />
                                 <v-textarea
@@ -474,6 +515,7 @@ onMounted(() => {
                                         dir="ltr"
                                         placeholder="ai-engineering"
                                         required
+                                        @input="slugManuallyEdited = true"
                                     />
                                 </v-col>
                                 <v-col cols="12" sm="6">

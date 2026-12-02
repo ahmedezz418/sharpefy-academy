@@ -35,6 +35,65 @@ const {
 const loading = ref(true);
 const stats = ref(null);
 const revWindow = ref(30);
+const showQuickGuide = ref(
+    typeof window !== 'undefined' ? localStorage.getItem('sharpefy-admin-guide-collapsed') !== '1' : true
+);
+
+function toggleQuickGuide() {
+    showQuickGuide.value = !showQuickGuide.value;
+    try {
+        localStorage.setItem('sharpefy-admin-guide-collapsed', showQuickGuide.value ? '0' : '1');
+    } catch {}
+}
+
+const locale = computed(() => page.props.locale || 'en');
+const guideCopy = computed(() => {
+    const loc = ['ar', 'en', 'fr'].includes(locale.value) ? locale.value : 'en';
+    return {
+        en: {
+            badge: 'ADMIN QUICK-START GUIDE',
+            title: 'Launch a new course in 4 effortless steps',
+            toggleHide: 'Hide guide',
+            toggleShow: 'Show quick guide',
+            steps: [
+                { num: '1', title: 'Organize Categories', desc: 'Create tracks (AI, Web, UX, Business) with auto-slug, icon & color.', cta: 'Manage Categories', action: 'categories' },
+                { num: '2', title: 'Create Course & Cover', desc: 'Pick a track, enter the title, upload a cover — autosaves every second.', cta: 'Create Course', action: 'wizard' },
+                { num: '3', title: 'Add Units, Videos & PDFs', desc: 'Use 1-click Video, PDF & Live Session presets inside the Course Studio.', cta: 'Open Courses', action: 'programs' },
+                { num: '4', title: 'Schedule, Price & Publish', desc: 'Assign an instructor, generate cohort dates, set tuition & publish.', cta: 'View Cohorts', action: 'programs' },
+            ],
+        },
+        ar: {
+            badge: 'دليل الأدمن السريع',
+            title: 'أضف وانشر دورتك الجديدة في 4 خطوات سهلة',
+            toggleHide: 'إخفاء الدليل',
+            toggleShow: 'عرض الدليل السريع',
+            steps: [
+                { num: '1', title: 'رتّب التصنيفات', desc: 'أضف تصنيفات الدورات (برمجة، ذكاء اصطناعي، أعمال) مع توليد الرابط تلقائياً.', cta: 'إدارة التصنيفات', action: 'categories' },
+                { num: '2', title: 'أنشئ الدورة والغلاف', desc: 'اختر التصنيف واكتب العنوان وارفع صورة الغلاف — مع حفظ تلقائي فوري.', cta: 'إضافة دورة جديدة', action: 'wizard' },
+                { num: '3', title: 'أضف الوحدات والفيديو والـ PDF', desc: 'استخدم أزرار الإضافة السريعة للفيديو والـ PDF والجلسات المباشرة داخل المعالج.', cta: 'فتح الدورات', action: 'programs' },
+                { num: '4', title: 'الجدول والسعر والنشر', desc: 'عيّن المدرب، ولّد مواعيد الدفعة تلقائياً، حدد السعر واضغط نشر.', cta: 'إدارة الدورات', action: 'programs' },
+            ],
+        },
+        fr: {
+            badge: 'GUIDE RAPIDE ADMIN',
+            title: 'Lancez un nouveau cours en 4 étapes simples',
+            toggleHide: 'Masquer le guide',
+            toggleShow: 'Afficher le guide',
+            steps: [
+                { num: '1', title: 'Organiser les catégories', desc: 'Créez vos filières (IA, Web, UX, Business) avec slug auto et icône.', cta: 'Gérer catégories', action: 'categories' },
+                { num: '2', title: 'Créer le cours & couverture', desc: 'Choisissez une filière, saisissez le titre et importez la couverture.', cta: 'Créer un cours', action: 'wizard' },
+                { num: '3', title: 'Ajouter modules, vidéos & PDF', desc: 'Utilisez les raccourcis Vidéo, PDF et Session en direct en 1 clic.', cta: 'Ouvrir les cours', action: 'programs' },
+                { num: '4', title: 'Planifier, tarifer & publier', desc: 'Assignez un formateur, générez la cohorte et publiez.', cta: 'Voir les cours', action: 'programs' },
+            ],
+        },
+    }[loc];
+});
+
+function runGuideAction(action) {
+    if (action === 'categories') openCategoryManager();
+    else if (action === 'wizard') openCourseWizard(null);
+    else if (action === 'programs') router.visit('/admin/programs');
+}
 
 onMounted(async () => {
     try {
@@ -167,20 +226,48 @@ const sessionsToday = computed(() => stats.value?.sessions_today || []);
                 </AppButton>
                 <AppButton
                     variant="secondary"
+                    icon="solar:widget-5-bold-duotone"
+                    @click="openCategoryManager"
+                >
+                    {{ t('categories.title') }}
+                </AppButton>
+                <AppButton
+                    variant="ghost"
                     icon="solar:users-group-rounded-bold-duotone"
                     @click="router.visit('/admin/users?status=pending')"
                 >
                     {{ t('dashboard.quick_review_users') }}
                 </AppButton>
-                <AppButton
-                    variant="ghost"
-                    icon="solar:chat-round-dots-bold-duotone"
-                    @click="openAssistant"
-                >
-                    {{ t('assistant.trigger_short') }}
-                </AppButton>
             </div>
         </section>
+
+        <!-- Interactive Admin Quick-Start Playbook -->
+        <section class="sp-admin-guide mb-6">
+            <div class="sp-admin-guide__head">
+                <div class="d-flex align-center flex-wrap ga-2">
+                    <span class="sp-admin-guide__badge">✦ {{ guideCopy.badge }}</span>
+                    <h2 class="sp-admin-guide__title">{{ guideCopy.title }}</h2>
+                </div>
+                <button type="button" class="sp-admin-guide__toggle" @click="toggleQuickGuide">
+                    {{ showQuickGuide ? guideCopy.toggleHide : guideCopy.toggleShow }}
+                </button>
+            </div>
+            <div v-if="showQuickGuide" class="sp-admin-guide__grid">
+                <button
+                    v-for="step in guideCopy.steps"
+                    :key="step.num"
+                    type="button"
+                    class="sp-guide-step"
+                    @click="runGuideAction(step.action)"
+                >
+                    <span class="sp-guide-step__num">{{ step.num }}</span>
+                    <strong class="sp-guide-step__title">{{ step.title }}</strong>
+                    <p class="sp-guide-step__desc">{{ step.desc }}</p>
+                    <span class="sp-guide-step__cta">{{ step.cta }} →</span>
+                </button>
+            </div>
+        </section>
+
         <TaskCenter />
         <QuickActions role="admin" />
 
@@ -441,6 +528,101 @@ const sessionsToday = computed(() => stats.value?.sessions_today || []);
 </template>
 
 <style scoped>
+.sp-admin-guide {
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.14) 0%, rgba(255, 101, 132, 0.08) 100%);
+    border: 1px solid rgba(139, 132, 255, 0.28);
+}
+.sp-admin-guide__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.sp-admin-guide__badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #00F5D4;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.30);
+}
+.v-theme--light .sp-admin-guide__badge {
+    color: #554AE8;
+    background: rgba(85, 74, 232, 0.10);
+    border-color: rgba(85, 74, 232, 0.25);
+}
+.sp-admin-guide__title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+}
+.sp-admin-guide__toggle {
+    background: transparent;
+    border: 1px solid var(--af-border-strong);
+    color: var(--af-text);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.sp-admin-guide__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+.sp-guide-step {
+    text-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--af-surface);
+    border: 1px solid var(--af-border);
+    color: var(--af-text);
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.sp-guide-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--sp-violet-bright, #8B84FF);
+    box-shadow: var(--shadow-card-hover);
+}
+.sp-guide-step__num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--grad-gold);
+}
+.sp-guide-step__title {
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+.sp-guide-step__desc {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--af-text-muted);
+    flex: 1;
+}
+.sp-guide-step__cta {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--af-amber-300);
+}
 .af-dash-hero {
     display: flex;
     flex-wrap: wrap;

@@ -904,6 +904,128 @@ async function runDuplicate() {
 function closeWizard() {
     emit('update:modelValue', false);
 }
+
+// Guided UX helpers & 1-click time-savers for admins
+const uiLocale = computed(() => {
+    const loc = page.props.locale || 'en';
+    return ['ar', 'en', 'fr'].includes(loc) ? loc : 'en';
+});
+
+const stepGuide = computed(() => {
+    const stepKey = !builderState.value?.program ? 0 : currentStep.value;
+    const guides = {
+        en: {
+            0: { title: 'Step 0 · Pick a Track & Starter Template', body: 'Choose which faculty/department this course belongs to, pick a template, and click "Create New Course". Everything you enter next is autosaved automatically.', tip: 'Tip: Use "Guided" to start with pre-structured modules ready to customize.' },
+            1: { title: 'Step 1 · Course Identity & Cover', body: 'Select the Category, enter your Course Title, Summary, and Description, and upload a cover image on the right.', tip: 'Time-saver: Type in English or Arabic once, then click "Copy to empty languages" to auto-fill the other tabs.' },
+            2: { title: 'Step 2 · Modules, Videos & PDFs', body: '1) Add your course Modules (or click "+ 4 Starter Modules") and click "Save Structure". 2) Pick a module below, choose Video, PDF, or Live Session in 1 click, attach your file or video link, and click Save.', tip: 'Tip: You can upload MP4 videos directly, paste a YouTube/Vimeo link, or attach multiple PDF guides per lesson.' },
+            3: { title: 'Step 3 · Live Cohorts & Schedule', body: 'Assign an Instructor, choose the weekly days and start time, then click Generate to automatically create all live sessions.', tip: 'Tip: You can add multiple cohorts for the same course (e.g., Morning & Evening).' },
+            4: { title: 'Step 4 · Pricing & Tuition', body: 'Set the course tuition fee (or 0 for a free course), currency, and how many days learners keep access.', tip: 'Tip: Clear pricing immediately unlocks online checkout and bank transfer invoicing.' },
+            5: { title: 'Step 5 · Outcomes, Requirements & Certificates', body: 'List what students will master, any prerequisites, FAQs, and enable automatic Sharpefy Academy certificate rules.', tip: 'Tip: Even 3 concise learning outcomes dramatically boost course sign-ups.' },
+            6: { title: 'Step 6 · SEO & Share Preview', body: 'Customize the URL slug and social share title/description for Google and LinkedIn.', tip: 'Tip: Already pre-filled from your course title — edit only if you want custom wording.' },
+            7: { title: 'Step 7 · Review & Publish', body: 'Check the readiness list below. If anything is missing, click it to jump directly there. When ready, click Publish!', tip: 'Tip: Use "Student Preview" anytime to see how learners will view your course.' },
+        },
+        ar: {
+            0: { title: 'الخطوة 0 · اختر القسم وقالب البداية', body: 'اختر القسم المناسب للدورة ثم اختر قالب البداية واضغط «إنشاء دورة جديدة». كل خطوة بعد ذلك تُحفظ تلقائياً.', tip: 'نصيحة: اختر القالب الإرشادي ليجهّز لك هيكلاً مرتباً قابلاً للتعديل فوراً.' },
+            1: { title: 'الخطوة 1 · بيانات الدورة والغلاف', body: 'اختر التصنيف واكتب عنوان الدورة والملخص والوصف، ثم ارفع صورة الغلاف من الجهة المقابلة.', tip: 'توفير وقت: اكتب بالعربي أو الإنجليزي مرة واحدة واضغط «نسخ للغات الفارغة» لملء باقي التبويبات تلقائياً.' },
+            2: { title: 'الخطوة 2 · الوحدات والفيديو والـ PDF', body: '1) أضف الوحدات الدراسية (أو اضغط «+ 4 وحدات جاهزة») ثم اضغط «حفظ هيكل الوحدات». 2) اختر الوحدة بالأسفل، واضغط زر «فيديو» أو «ملف PDF» أو «جلسة مباشرة»، ثم ارفع الملف أو ضع رابط الفيديو واحفظ.', tip: 'نصيحة: يمكنك رفع فيديو MP4 مباشر أو لصق رابط YouTube/Vimeo وإرفاق عدة ملفات PDF لكل درس.' },
+            3: { title: 'الخطوة 3 · الدفعات ومواعيد الجلسات', body: 'اختر المدرب وأيام الأسبوع ووقت البداية ثم اضغط توليد المواعيد لإنشاء كل الجلسات تلقائياً.', tip: 'نصيحة: يمكنك إنشاء أكثر من دفعة لنفس الدورة (صباحية ومسائية مثلاً).' },
+            4: { title: 'الخطوة 4 · السعر ومدة الوصول', body: 'حدد رسوم الدورة (أو 0 للدورة المجانية) والعملة وعدد أيام وصول المتعلم للمحتوى.', tip: 'نصيحة: تحديد الخطة يفعّل الدفع الإلكتروني والتحويل البنكي تلقائياً.' },
+            5: { title: 'الخطوة 5 · المخرجات والمتطلبات والشهادات', body: 'أضف ما سيتعلمه الطالب والأسئلة الشائعة، وفعّل إصدار شهادة أكاديمية شاربفاي المعتمدة.', tip: 'نصيحة: إضافة 3 مخرجات تعليمية واضحة ترفع نسبة تسجيل الطلاب بشكل كبير.' },
+            6: { title: 'الخطوة 6 · تحسين محركات البحث (SEO)', body: 'خصص رابط الدورة وعنوان ووصف المشاركة على Google و LinkedIn.', tip: 'نصيحة: الحقول ممتلئة تلقائياً من عنوان الدورة — عدّلها فقط إذا أردت صياغة خاصة.' },
+            7: { title: 'الخطوة 7 · المراجعة النهائية والنشر', body: 'راجع قائمة الجاهزية بالأسفل؛ أي بند ناقص يمكنك الضغط عليه للانتقال إليه فوراً، ثم اضغط نشر!', tip: 'نصيحة: استخدم «معاينة الطالب» لرؤية صفحة الدورة كما يراها المتعلم.' },
+        },
+        fr: {
+            0: { title: 'Étape 0 · Choisir une filière & un modèle', body: 'Sélectionnez la filière du cours, choisissez un modèle et cliquez sur « Créer un nouveau cours ». Tout est sauvegardé automatiquement.', tip: 'Astuce : le modèle guidé pré-remplit une structure prête à l’emploi.' },
+            1: { title: 'Étape 1 · Identité du cours & couverture', body: 'Choisissez la catégorie, saisissez le titre, le résumé et la description, puis importez l’image de couverture.', tip: 'Gain de temps : remplissez une langue puis cliquez sur « Copier vers les langues vides ».' },
+            2: { title: 'Étape 2 · Modules, Vidéos & PDF', body: '1) Ajoutez vos modules (ou « + 4 modules types ») puis cliquez sur « Enregistrer la structure ». 2) Utilisez les raccourcis Vidéo, PDF ou Session en direct ci-dessous.', tip: 'Astuce : importez un MP4, collez un lien YouTube/Vimeo ou joignez plusieurs PDF par leçon.' },
+            3: { title: 'Étape 3 · Cohortes & Planning', body: 'Assignez un formateur, choisissez les jours et l’horaire puis générez automatiquement les sessions.', tip: 'Astuce : vous pouvez créer plusieurs cohortes pour un même cours.' },
+            4: { title: 'Étape 4 · Tarifs & Accès', body: 'Définissez le tarif (ou 0 pour gratuit) et la durée d’accès des apprenants.', tip: 'Astuce : le tarif active immédiatement le paiement en ligne.' },
+            5: { title: 'Étape 5 · Objectifs, Prérequis & Certificat', body: 'Listez les acquis, prérequis, FAQ et activez les règles de certification Sharpefy.', tip: 'Astuce : 3 objectifs clairs augmentent fortement les inscriptions.' },
+            6: { title: 'Étape 6 · SEO & Partage', body: 'Personnalisez le slug et les métadonnées Google/LinkedIn.', tip: 'Astuce : déjà pré-rempli depuis le titre du cours.' },
+            7: { title: 'Étape 7 · Vérification & Publication', body: 'Vérifiez la checklist ci-dessous. Cliquez sur un élément manquant pour y accéder, puis publiez !', tip: 'Astuce : cliquez sur « Aperçu élève » pour vérifier le rendu final.' },
+        },
+    };
+    return guides[uiLocale.value][stepKey] || guides.en[0];
+});
+
+const quickLabels = computed(() => ({
+    en: {
+        copyLangs: 'Copy to empty languages',
+        starterModules: '+ 4 Starter Modules',
+        saveFirstHint: 'Click "Save Structure" above first so your new modules appear in the dropdown below.',
+        presetsLabel: 'Quick-add lesson type:',
+        presetVideo: '🎬 Video Lesson',
+        presetPdf: '📄 PDF / File',
+        presetLive: '📡 Live Session',
+        presetTask: '📝 Project / Task',
+        copyLessonTitle: 'Copy title to EN/AR/FR',
+    },
+    ar: {
+        copyLangs: 'نسخ للغات الفارغة',
+        starterModules: '+ 4 وحدات جاهزة',
+        saveFirstHint: 'اضغط «حفظ هيكل الوحدات» بالأعلى أولاً لتظهر الوحدات الجديدة في القائمة بالأسفل وتضيف لها الدروس.',
+        presetsLabel: 'إضافة سريعة لنوع الدرس:',
+        presetVideo: '🎬 درس فيديو',
+        presetPdf: '📄 ملف PDF / مرفق',
+        presetLive: '📡 جلسة مباشرة',
+        presetTask: '📝 مشروع / واجب',
+        copyLessonTitle: 'نسخ العنوان لباقي اللغات',
+    },
+    fr: {
+        copyLangs: 'Copier vers langues vides',
+        starterModules: '+ 4 modules types',
+        saveFirstHint: 'Cliquez d’abord sur « Enregistrer la structure » ci-dessus pour sélectionner vos modules.',
+        presetsLabel: 'Ajout rapide :',
+        presetVideo: '🎬 Vidéo',
+        presetPdf: '📄 PDF / Fichier',
+        presetLive: '📡 Session Live',
+        presetTask: '📝 Projet / Devoir',
+        copyLessonTitle: 'Copier le titre (AR/EN/FR)',
+    },
+}[uiLocale.value]));
+
+function copyBasicsToOtherLangs() {
+    const src = langTab.value;
+    for (const loc of ['ar', 'en', 'fr']) {
+        if (loc === src) continue;
+        if (!basicsForm.titles[loc]?.trim() && basicsForm.titles[src]?.trim()) basicsForm.titles[loc] = basicsForm.titles[src];
+        if (!basicsForm.summaries[loc]?.trim() && basicsForm.summaries[src]?.trim()) basicsForm.summaries[loc] = basicsForm.summaries[src];
+        if (!basicsForm.descriptions[loc]?.trim() && basicsForm.descriptions[src]?.trim()) basicsForm.descriptions[loc] = basicsForm.descriptions[src];
+    }
+    scheduleAutosave();
+}
+
+function addStarterModules() {
+    const starters = [
+        { ar: 'الوحدة 1: الأساسيات والانطلاق', en: 'Module 1: Foundations & Setup', fr: 'Module 1 : Fondamentaux & Mise en place' },
+        { ar: 'الوحدة 2: المهارات الأساسية والتطبيق', en: 'Module 2: Core Skills & Architecture', fr: 'Module 2 : Compétences clés & Architecture' },
+        { ar: 'الوحدة 3: المشروع العملي التطبيقي', en: 'Module 3: Hands-On Production Project', fr: 'Module 3 : Projet Pratique' },
+        { ar: 'الوحدة 4: المراجعة النهائية والشهادة', en: 'Module 4: Capstone Review & Certification', fr: 'Module 4 : Soutenance & Certification' },
+    ];
+    for (const s of starters) {
+        editableUnits.value.push({ id: null, titles: { ...s }, lessons: [] });
+    }
+}
+
+function setLessonPreset(kind) {
+    lessonForm.kind = kind;
+    if (kind === 'video') lessonForm.duration_minutes = 20;
+    else if (kind === 'file') lessonForm.duration_minutes = 15;
+    else if (kind === 'session') lessonForm.duration_minutes = 60;
+    else if (kind === 'assignment') lessonForm.duration_minutes = 45;
+    if (!lessonForm.course_unit_id) {
+        const savedUnit = editableUnits.value.find((u) => u.id);
+        if (savedUnit) lessonForm.course_unit_id = savedUnit.id;
+    }
+}
+
+function copyLessonTitleToOtherLangs() {
+    const src = lessonForm.titles.en?.trim() || lessonForm.titles.ar?.trim() || lessonForm.titles.fr?.trim();
+    if (!src) return;
+    if (!lessonForm.titles.en?.trim()) lessonForm.titles.en = src;
+    if (!lessonForm.titles.ar?.trim()) lessonForm.titles.ar = src;
+    if (!lessonForm.titles.fr?.trim()) lessonForm.titles.fr = src;
+}
 </script>
 
 <template>
@@ -1098,6 +1220,16 @@ function closeWizard() {
                         <div class="text-caption">{{ t('wizard.publish_Next_steps') }}</div>
                     </v-alert>
 
+                    <!-- Contextual Step-by-Step Guide Strip -->
+                    <div class="sp-step-guide mb-4">
+                        <div class="sp-step-guide__head">
+                            <span class="sp-step-guide__icon">✦</span>
+                            <strong>{{ stepGuide.title }}</strong>
+                        </div>
+                        <p class="sp-step-guide__body">{{ stepGuide.body }}</p>
+                        <p class="sp-step-guide__tip">{{ stepGuide.tip }}</p>
+                    </div>
+
                     <!-- Starter Screen: Choose Department & Template -->
                     <section v-if="!builderState?.program" class="af-wizard-card">
                         <div class="d-flex align-center ga-3 mb-3">
@@ -1164,17 +1296,27 @@ function closeWizard() {
                                 <h3 class="text-h6 font-weight-bold">{{ t('studio.tab_basics') }}</h3>
                                 <p class="text-body-2 text-medium-emphasis mb-0">{{ t('wizard.why_title') }}</p>
                             </div>
-                            <div class="af-lang-pills">
-                                <button
-                                    v-for="l in ['ar', 'en', 'fr']"
-                                    :key="l"
-                                    type="button"
-                                    class="af-lang-pill"
-                                    :class="{ 'af-lang-pill--active': langTab === l }"
-                                    @click="langTab = l"
+                            <div class="d-flex flex-wrap align-center ga-2">
+                                <div class="af-lang-pills">
+                                    <button
+                                        v-for="l in ['ar', 'en', 'fr']"
+                                        :key="l"
+                                        type="button"
+                                        class="af-lang-pill"
+                                        :class="{ 'af-lang-pill--active': langTab === l }"
+                                        @click="langTab = l"
+                                    >
+                                        {{ l.toUpperCase() }}
+                                    </button>
+                                </div>
+                                <v-btn
+                                    size="small"
+                                    variant="tonal"
+                                    color="primary"
+                                    @click="copyBasicsToOtherLangs"
                                 >
-                                    {{ l.toUpperCase() }}
-                                </button>
+                                    {{ quickLabels.copyLangs }}
+                                </v-btn>
                             </div>
                         </div>
 
@@ -1366,6 +1508,13 @@ function closeWizard() {
                             </div>
                             <div class="d-flex flex-wrap ga-2">
                                 <AppButton
+                                    variant="ghost"
+                                    icon="solar:magic-stick-3-bold-duotone"
+                                    @click="addStarterModules"
+                                >
+                                    {{ quickLabels.starterModules }}
+                                </AppButton>
+                                <AppButton
                                     variant="secondary"
                                     icon="lucide:plus"
                                     @click="addUnit"
@@ -1484,9 +1633,38 @@ function closeWizard() {
 
                         <!-- Lesson Authoring Box -->
                         <div class="af-unit-card">
-                            <h4 class="text-subtitle-1 font-weight-bold mb-3">
-                                {{ lessonForm.id ? t('learning.edit') : t('learning.add') }}
-                            </h4>
+                            <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-3">
+                                <h4 class="text-subtitle-1 font-weight-bold mb-0">
+                                    {{ lessonForm.id ? t('learning.edit') : t('learning.add') }}
+                                </h4>
+                                <v-btn
+                                    size="x-small"
+                                    variant="tonal"
+                                    color="primary"
+                                    @click="copyLessonTitleToOtherLangs"
+                                >
+                                    {{ quickLabels.copyLessonTitle }}
+                                </v-btn>
+                            </div>
+
+                            <v-alert
+                                v-if="!editableUnits.some((u) => u.id)"
+                                type="info"
+                                variant="tonal"
+                                density="compact"
+                                class="mb-3"
+                            >
+                                {{ quickLabels.saveFirstHint }}
+                            </v-alert>
+
+                            <!-- 1-Click Lesson Type Presets (Video / PDF / Live / Project) -->
+                            <div class="sp-preset-bar mb-4">
+                                <span class="sp-preset-bar__label">{{ quickLabels.presetsLabel }}</span>
+                                <button type="button" class="sp-preset-btn" :class="{ 'is-active': lessonForm.kind === 'video' }" @click="setLessonPreset('video')">{{ quickLabels.presetVideo }}</button>
+                                <button type="button" class="sp-preset-btn" :class="{ 'is-active': lessonForm.kind === 'file' }" @click="setLessonPreset('file')">{{ quickLabels.presetPdf }}</button>
+                                <button type="button" class="sp-preset-btn" :class="{ 'is-active': lessonForm.kind === 'session' }" @click="setLessonPreset('session')">{{ quickLabels.presetLive }}</button>
+                                <button type="button" class="sp-preset-btn" :class="{ 'is-active': lessonForm.kind === 'assignment' }" @click="setLessonPreset('assignment')">{{ quickLabels.presetTask }}</button>
+                            </div>
                             <v-row>
                                 <v-col cols="12" md="7">
                                     <v-select
@@ -1924,17 +2102,27 @@ function closeWizard() {
                                 <h3 class="text-h6 font-weight-bold">{{ t('studio.tab_extras') }}</h3>
                                 <p class="text-body-2 text-medium-emphasis mb-0">{{ t('studio.outcomes_title') }}</p>
                             </div>
-                            <div class="af-lang-pills">
-                                <button
-                                    v-for="l in ['ar', 'en', 'fr']"
-                                    :key="l"
-                                    type="button"
-                                    class="af-lang-pill"
-                                    :class="{ 'af-lang-pill--active': langTab === l }"
-                                    @click="langTab = l"
+                            <div class="d-flex flex-wrap align-center ga-2">
+                                <div class="af-lang-pills">
+                                    <button
+                                        v-for="l in ['ar', 'en', 'fr']"
+                                        :key="l"
+                                        type="button"
+                                        class="af-lang-pill"
+                                        :class="{ 'af-lang-pill--active': langTab === l }"
+                                        @click="langTab = l"
+                                    >
+                                        {{ l.toUpperCase() }}
+                                    </button>
+                                </div>
+                                <v-btn
+                                    size="small"
+                                    variant="tonal"
+                                    color="primary"
+                                    @click="copyBasicsToOtherLangs"
                                 >
-                                    {{ l.toUpperCase() }}
-                                </button>
+                                    {{ quickLabels.copyLangs }}
+                                </v-btn>
                             </div>
                         </div>
 
@@ -2058,17 +2246,27 @@ function closeWizard() {
                             <div>
                                 <h3 class="text-h6 font-weight-bold">{{ t('studio.tab_seo') }}</h3>
                             </div>
-                            <div class="af-lang-pills">
-                                <button
-                                    v-for="l in ['ar', 'en', 'fr']"
-                                    :key="l"
-                                    type="button"
-                                    class="af-lang-pill"
-                                    :class="{ 'af-lang-pill--active': langTab === l }"
-                                    @click="langTab = l"
+                            <div class="d-flex flex-wrap align-center ga-2">
+                                <div class="af-lang-pills">
+                                    <button
+                                        v-for="l in ['ar', 'en', 'fr']"
+                                        :key="l"
+                                        type="button"
+                                        class="af-lang-pill"
+                                        :class="{ 'af-lang-pill--active': langTab === l }"
+                                        @click="langTab = l"
+                                    >
+                                        {{ l.toUpperCase() }}
+                                    </button>
+                                </div>
+                                <v-btn
+                                    size="small"
+                                    variant="tonal"
+                                    color="primary"
+                                    @click="copyBasicsToOtherLangs"
                                 >
-                                    {{ l.toUpperCase() }}
-                                </button>
+                                    {{ quickLabels.copyLangs }}
+                                </v-btn>
                             </div>
                         </div>
 
@@ -2300,6 +2498,70 @@ function closeWizard() {
 </template>
 
 <style scoped>
+.sp-step-guide {
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.14) 0%, rgba(0, 245, 212, 0.07) 100%);
+    border: 1px solid rgba(139, 132, 255, 0.30);
+}
+.sp-step-guide__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+}
+.sp-step-guide__icon {
+    color: #00F5D4;
+}
+.sp-step-guide__body {
+    margin: 0 0 4px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--af-text);
+}
+.sp-step-guide__tip {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--af-amber-300);
+}
+.sp-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(108, 99, 255, 0.08);
+    border: 1px dashed rgba(139, 132, 255, 0.32);
+}
+.sp-preset-bar__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--af-text-muted);
+    margin-inline-end: 4px;
+}
+.sp-preset-btn {
+    border: 1px solid var(--af-border-strong);
+    background: var(--af-surface);
+    color: var(--af-text);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+.sp-preset-btn:hover {
+    border-color: var(--sp-violet-bright, #8B84FF);
+}
+.sp-preset-btn.is-active {
+    background: var(--grad-gold);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: var(--shadow-gold-btn);
+}
 .af-wizard {
     min-height: 100vh;
     background: var(--af-bg);
