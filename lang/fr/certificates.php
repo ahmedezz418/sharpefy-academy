@@ -25,7 +25,7 @@ return [
     'ready_in_account' => 'Le certificat apparaît dans les comptes de l’élève et de son responsable avec un téléchargement PDF privé.',
     'other_types' => 'Autres types de documents',
     'preview' => 'Aperçu du modèle',
-    'academy' => 'Sharpefy Academy',
+    'academy' => 'SHARPEFY Academy',
     'awarded_to' => 'Ce certificat est attribué à',
     'for_course' => 'Pour le cours',
     'default_student' => 'Nom de l’élève',

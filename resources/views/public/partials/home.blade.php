@@ -195,6 +195,10 @@
     </div>
 </section>
 
+@include('public.partials.sharpefy-agents')
+
+@include('public.partials.membership-pricing')
+
 <section id="testimonials" class="section polish-band" aria-labelledby="testimonials-title">
     <div class="container">
         <div class="polish-intro">

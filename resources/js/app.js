@@ -20,7 +20,7 @@ const vuetify = await makeVuetify(locale);
 const pages = import.meta.glob('./Pages/**/*.vue');
 
 createInertiaApp({
-    title: (title) => (title ? `${title} | Sharpefy Academy` : 'Sharpefy Academy'),
+    title: (title) => (title ? `${title} | SHARPEFY Academy` : 'SHARPEFY Academy'),
     // One lazy chunk per page: a student never downloads admin code.
     resolve: (name) => pages[`./Pages/${name}.vue`](),
     setup({ el, App, props, plugin }) {

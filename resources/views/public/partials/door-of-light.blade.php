@@ -18,9 +18,9 @@
             'tracks' => [
                 [
                     'tab' => 'AI & Code',
-                    'code' => 'UK · CPD',
+                    'code' => 'DAI-GEN-I-F0001',
                     'title' => 'AI & Full-Stack Mastery',
-                    'sub' => 'UK-Accredited Career Track · 12 Weeks',
+                    'sub' => 'Insight · Skill · Career · Orion Agent IA',
                     'pct' => 94,
                     'snippet' => 'const agent = await sharpefy.deploy({ model: "v4" });',
                     'velocity' => '+142%',

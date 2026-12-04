@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Sharpefy Academy"
+    "name": "SHARPEFY Academy"
   },
   "common": {
     "save": "Enregistrer",
@@ -643,7 +643,7 @@
     "ready_in_account": "Le certificat apparaît dans les comptes de l’élève et de son responsable avec un téléchargement PDF privé.",
     "other_types": "Autres types de documents",
     "preview": "Aperçu du modèle",
-    "academy": "Sharpefy Academy",
+    "academy": "SHARPEFY Academy",
     "awarded_to": "Ce certificat est attribué à",
     "for_course": "Pour le cours",
     "default_student": "Nom de l’élève",
@@ -663,7 +663,7 @@
     "approved": "Approuvé"
   },
   "public": {
-    "brand": "Sharpefy Academy",
+    "brand": "SHARPEFY Academy",
     "description": "Écosystème éducatif accrédité au Royaume-Uni pour les apprenants visionnaires et les formateurs experts.",
     "home": "Accueil",
     "programs": "Cours & Parcours",
@@ -716,7 +716,7 @@
     "search": "Rechercher",
     "search_label": "Rechercher un programme",
     "all_states": "Tous les états d’inscription",
-    "hero_title": "Une façon plus intelligente d’apprendre, une plateforme plus forte pour enseigner.",
+    "hero_title": "Talent isn't born. It's sharpened.",
     "hero_body": "Former des apprenants visionnaires aux compétences de pointe et offrir aux meilleurs formateurs une portée stratégique mondiale.",
     "goal_title": "Un texte approuvé par le propriétaire est requis avant publication.",
     "approach_title": "Un texte approuvé par le propriétaire est requis avant publication.",
@@ -828,7 +828,7 @@
     "all_instructors": "Tous les formateurs",
     "prerequisites": "Prérequis",
     "theme_toggle": "Changer le thème clair ou sombre",
-    "tagline": "Écosystème éducatif accrédité UK",
+    "tagline": "Get sharper.",
     "nav_vision": "Pourquoi Sharpefy",
     "nav_programs": "Cours",
     "nav_teachers": "Formateurs",
@@ -838,7 +838,7 @@
     "admin_area": "Administration",
     "teacher_area": "Espace enseignant",
     "learning_area": "Espace élève",
-    "hero_eyebrow": "Écosystème éducatif accrédité UK",
+    "hero_eyebrow": "We don't tell you how. We get you doing it.",
     "hero_secondary": "Comment ça marche",
     "highlight_units": "10 000+ Apprenants actifs",
     "highlight_units_body": "Parcours axés carrière en tech, business, IA et design",
@@ -880,8 +880,8 @@
     "home_step_4_title": "Obtenez votre certificat",
     "home_step_4_body": "Décrochez votre certificat Sharpefy vérifié et valorisez vos compétences dans le monde entier.",
     "home_closing_body": "Rejoignez des milliers d’apprenants et de formateurs sur Sharpefy Learning Academy. Contact : contact@sharpefy.com · +44 7578 872555.",
-    "door_kicker": "Écosystème éducatif accrédité UK",
-    "door_title": "Une façon plus intelligente d’apprendre, une plateforme plus forte pour enseigner.",
+    "door_kicker": "We don't tell you how. We get you doing it.",
+    "door_title": "Talent isn't born. It's sharpened.",
     "door_body": "Programmes accélérés pour votre carrière, certifications mondiales vérifiées et mentorat en direct par des experts du secteur.",
     "door_how": "Comment ça marche"
   },
@@ -1025,9 +1025,9 @@
     "mobile_quick_nav": "Navigation rapide"
   },
   "auth_ui": {
-    "sacred_verse": "Écosystème éducatif accrédité UK · Formation mondiale en ligne",
+    "sacred_verse": "We don't tell you how. We get you doing it.",
     "learner_badge": "Espace Apprenant",
-    "learner_headline": "Une façon plus intelligente d’apprendre et d’accélérer votre carrière.",
+    "learner_headline": "Talent isn't born. It's sharpened.",
     "learner_quote": "Cohortes en direct avec des experts, projets concrets et certifications vérifiées.",
     "learner_pillar_1": "Accrédité UK",
     "learner_pillar_2": "Mentors experts",

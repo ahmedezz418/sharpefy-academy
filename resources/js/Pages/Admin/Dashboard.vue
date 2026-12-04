@@ -233,10 +233,10 @@ const sessionsToday = computed(() => stats.value?.sessions_today || []);
                 </AppButton>
                 <AppButton
                     variant="ghost"
-                    icon="solar:users-group-rounded-bold-duotone"
-                    @click="router.visit('/admin/users?status=pending')"
+                    icon="solar:cpu-bolt-bold-duotone"
+                    @click="router.visit('/admin/ai-queue')"
                 >
-                    {{ t('dashboard.quick_review_users') }}
+                    Agent IA Queue (48h)
                 </AppButton>
             </div>
         </section>

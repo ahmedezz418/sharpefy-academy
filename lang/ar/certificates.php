@@ -25,7 +25,7 @@ return [
     'ready_in_account' => 'تظهر الشهادة في حساب الطالب وولي أمره، مع رابط تحميل PDF خاص.',
     'other_types' => 'أنواع الوثائق الأخرى',
     'preview' => 'معاينة القالب',
-    'academy' => 'أكاديمية شاربفاي',
+    'academy' => 'SHARPEFY Academy',
     'awarded_to' => 'تُمنح هذه الشهادة إلى',
     'for_course' => 'عن الدورة',
     'default_student' => 'اسم الطالب',

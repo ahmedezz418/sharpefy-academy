@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "أكاديمية شاربفاي"
+    "name": "SHARPEFY Academy"
   },
   "common": {
     "save": "حفظ",
@@ -643,7 +643,7 @@
     "ready_in_account": "تظهر الشهادة في حساب الطالب وولي أمره، مع رابط تحميل PDF خاص.",
     "other_types": "أنواع الوثائق الأخرى",
     "preview": "معاينة القالب",
-    "academy": "أكاديمية شاربفاي",
+    "academy": "SHARPEFY Academy",
     "awarded_to": "تُمنح هذه الشهادة إلى",
     "for_course": "عن الدورة",
     "default_student": "اسم الطالب",
@@ -663,7 +663,7 @@
     "approved": "معتمد"
   },
   "public": {
-    "brand": "أكاديمية شاربفاي",
+    "brand": "SHARPEFY Academy",
     "description": "منظومة تعليمية معتمدة في المملكة المتحدة تمكّن المتعلمين الطموحين والمدربين الخبراء عالمياً.",
     "home": "الرئيسية",
     "programs": "الدورات والمسارات",
@@ -716,7 +716,7 @@
     "search": "بحث",
     "search_label": "بحث عن برنامج",
     "all_states": "كل حالات التسجيل",
-    "hero_title": "طريقة أذكى للتعلم، ومنصة أقوى للتدريس.",
+    "hero_title": "Talent isn't born. It's sharpened.",
     "hero_body": "نمكّن المتعلمين الطموحين بمهارات المستقبل المتقدمة، ونوفر لأفضل المدربين منصة عالمية ودعماً تسويقياً واستراتيجياً متكاملاً.",
     "goal_title": "ما الخطوة التي تبحث عنها؟",
     "approach_title": "نتعلم بخطة، ونتابع أثرها.",
@@ -828,7 +828,7 @@
     "all_instructors": "عرض جميع المدربين",
     "prerequisites": "المتطلبات السابقة",
     "theme_toggle": "تبديل المظهر الفاتح والداكن",
-    "tagline": "منظومة تعليمية معتمدة في المملكة المتحدة",
+    "tagline": "Get sharper.",
     "nav_vision": "لماذا شاربفاي",
     "nav_programs": "الدورات",
     "nav_teachers": "المدربون",
@@ -838,7 +838,7 @@
     "admin_area": "لوحة الإدارة",
     "teacher_area": "لوحة المعلّم",
     "learning_area": "منطقة التعلّم",
-    "hero_eyebrow": "منظومة تعليمية معتمدة في المملكة المتحدة",
+    "hero_eyebrow": "We don't tell you how. We get you doing it.",
     "hero_secondary": "كيف نعمل",
     "highlight_units": "+10,000 متعلم نشط",
     "highlight_units_body": "مسارات عملية مسرّعة للمسار المهني في التقنية والأعمال والتصميم",
@@ -880,8 +880,8 @@
     "home_step_4_title": "احصل على الشهادة وانطلق",
     "home_step_4_body": "احصل على شهادة شاربفاي الموثقة واعرض مهاراتك الجديدة أمام سوق العمل العالمي.",
     "home_closing_body": "انضم إلى آلاف المتعلمين والمدربين الخبراء في أكاديمية شاربفاي. للتواصل: contact@sharpefy.com أو +44 7578 872555.",
-    "door_kicker": "منظومة تعليمية معتمدة في المملكة المتحدة",
-    "door_title": "طريقة أذكى للتعلم، ومنصة أقوى للتدريس.",
+    "door_kicker": "We don't tell you how. We get you doing it.",
+    "door_title": "Talent isn't born. It's sharpened.",
     "door_body": "برامج مهنية وتقنية متسارعة، وشهادات عالمية موثّقة، وإرشاد مباشر مع نخبة من خبراء الصناعة حول العالم.",
     "door_how": "كيف نعمل"
   },
@@ -1025,9 +1025,9 @@
     "mobile_quick_nav": "التنقل السريع"
   },
   "auth_ui": {
-    "sacred_verse": "منظومة تعليمية معتمدة في المملكة المتحدة · تعليم عن بُعد عالمي",
+    "sacred_verse": "We don't tell you how. We get you doing it.",
     "learner_badge": "مساحة المتعلم",
-    "learner_headline": "طريقة أذكى للتعلم، مصممة لقفزتك المهنية القادمة.",
+    "learner_headline": "Talent isn't born. It's sharpened.",
     "learner_quote": "دفعات مباشرة مع خبراء الصناعة، مشاريع عملية، وشهادات موثقة عالمياً.",
     "learner_pillar_1": "اعتماد بريطاني",
     "learner_pillar_2": "مدربون خبراء",

@@ -25,7 +25,7 @@ return [
     'ready_in_account' => 'The certificate appears in the student and guardian accounts with a private PDF download.',
     'other_types' => 'Other document types',
     'preview' => 'Template preview',
-    'academy' => 'Sharpefy Academy',
+    'academy' => 'SHARPEFY Academy',
     'awarded_to' => 'This certificate is awarded to',
     'for_course' => 'For the course',
     'default_student' => 'Student name',

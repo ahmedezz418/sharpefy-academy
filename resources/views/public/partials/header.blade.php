@@ -16,12 +16,8 @@
         <a href="{{ PublicSite::url() }}" class="public-brand">
             @include('partials.logo', ['size' => 44])
             <span class="public-brand__text">
-                @if($locale !== 'ar')
-                    <span class="public-brand__name" style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y <span style="font-weight:600;opacity:.92">ACADEMY</span></span>
-                @else
-                    <span class="public-brand__name">{{ $siteName }}</span>
-                @endif
-                <span data-public-tagline>{{ __('public.tagline') }}</span>
+                <span class="public-brand__name" dir="ltr" style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y <span style="font-weight:600;opacity:.92">Academy</span></span>
+                <span data-public-tagline dir="ltr">Get sharper.</span>
             </span>
         </a>
         <nav class="public-header__nav" aria-label="{{ __('public.navigation') }}">

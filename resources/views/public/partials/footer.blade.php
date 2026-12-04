@@ -16,11 +16,7 @@
             <div class="public-footer__brand">
                 <a href="{{ PublicSite::url() }}" class="public-footer__logo">
                     @include('partials.logo', ['size' => 46])
-                    @if($locale !== 'ar')
-                        <span style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y ACADEMY</span>
-                    @else
-                        <span>{{ $siteName }}</span>
-                    @endif
+                    <span dir="ltr" style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y Academy</span>
                 </a>
                 <p>{{ $bodyText('home_about_body') }}</p>
                 <div class="flex flex-wrap gap-3 text-sm opacity-90" style="margin-top: .75rem;">
@@ -49,7 +45,7 @@
             </nav>
         </div>
         <div class="public-footer__bottom">
-            <p>© {{ date('Y') }} Sharpefy Learning Academy. {{ __('public.footer_rights') }}</p>
+            <p>© {{ date('Y') }} SHARPEFY Academy · <span dir="ltr">Get sharper.</span></p>
             <div class="public-footer__utilities">
                 <button id="install-app" hidden>{{ __('public.install') }}</button>
                 <a href="#content" class="public-footer__top">

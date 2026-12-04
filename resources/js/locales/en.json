@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Sharpefy Academy"
+    "name": "SHARPEFY Academy"
   },
   "common": {
     "save": "Save",
@@ -643,7 +643,7 @@
     "ready_in_account": "The certificate appears in the student and guardian accounts with a private PDF download.",
     "other_types": "Other document types",
     "preview": "Template preview",
-    "academy": "Sharpefy Academy",
+    "academy": "SHARPEFY Academy",
     "awarded_to": "This certificate is awarded to",
     "for_course": "For the course",
     "default_student": "Student name",
@@ -663,7 +663,7 @@
     "approved": "Approved"
   },
   "public": {
-    "brand": "Sharpefy Academy",
+    "brand": "SHARPEFY Academy",
     "description": "UK-accredited educational ecosystem empowering visionary learners and expert instructors worldwide.",
     "home": "Home",
     "programs": "Courses & Tracks",
@@ -716,7 +716,7 @@
     "search": "Search",
     "search_label": "Search programs",
     "all_states": "All registration states",
-    "hero_title": "A smarter way to learn, a stronger way to teach.",
+    "hero_title": "Talent isn't born. It's sharpened.",
     "hero_body": "Empowering visionary learners with cutting-edge skills and providing top instructors with global strategic reach and marketing support.",
     "goal_title": "Owner-approved copy is required before publication.",
     "approach_title": "Owner-approved copy is required before publication.",
@@ -828,7 +828,7 @@
     "all_instructors": "View All Instructors",
     "prerequisites": "Prerequisites",
     "theme_toggle": "Switch light and dark theme",
-    "tagline": "UK-Accredited Learning Ecosystem",
+    "tagline": "Get sharper.",
     "nav_vision": "Why Sharpefy",
     "nav_programs": "Courses",
     "nav_teachers": "Instructors",
@@ -838,7 +838,7 @@
     "admin_area": "Administration",
     "teacher_area": "Teacher area",
     "learning_area": "Learning area",
-    "hero_eyebrow": "UK-Accredited Educational Ecosystem",
+    "hero_eyebrow": "We don't tell you how. We get you doing it.",
     "hero_secondary": "How It Works",
     "highlight_units": "10,000+ Active Learners",
     "highlight_units_body": "Career-accelerated tracks across tech, business, and design",
@@ -880,8 +880,8 @@
     "home_step_4_title": "Get Certified & Scale",
     "home_step_4_body": "Earn your verified Sharpefy certificate and showcase your new skills globally.",
     "home_closing_body": "Join thousands of learners and expert instructors building the future with Sharpefy Learning Academy. Contact us at contact@sharpefy.com or +44 7578 872555.",
-    "door_kicker": "UK-Accredited Educational Ecosystem",
-    "door_title": "A smarter way to learn, a stronger way to teach.",
+    "door_kicker": "We don't tell you how. We get you doing it.",
+    "door_title": "Talent isn't born. It's sharpened.",
     "door_body": "Empowering visionary learners with career-accelerated programs, verified global certification, and live mentorship from industry leaders.",
     "door_how": "How It Works"
   },
@@ -1025,9 +1025,9 @@
     "mobile_quick_nav": "Quick navigation"
   },
   "auth_ui": {
-    "sacred_verse": "UK-Accredited Educational Ecosystem · Global Remote Learning",
+    "sacred_verse": "We don't tell you how. We get you doing it.",
     "learner_badge": "Learner Workspace",
-    "learner_headline": "A smarter way to learn, built for your next career leap.",
+    "learner_headline": "Talent isn't born. It's sharpened.",
     "learner_quote": "Live expert-led cohorts, hands-on projects, and globally verified certification.",
     "learner_pillar_1": "UK Accredited",
     "learner_pillar_2": "Industry Mentors",
