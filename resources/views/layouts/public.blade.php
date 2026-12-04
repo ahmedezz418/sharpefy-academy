@@ -17,10 +17,10 @@
     <meta name="description" content="{{ $description }}">
     <meta name="robots" content="{{ ($noindex ?? false) || ! app()->environment('production') ? 'noindex, nofollow' : 'index, follow' }}">
     <link rel="canonical" href="{{ PublicSite::url($path) }}">
-    @foreach(['en', 'ar', 'fr'] as $language)
+    @foreach(['fr', 'en'] as $language)
         <link rel="alternate" hreflang="{{ $language }}" href="{{ PublicSite::url($path, $language) }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ PublicSite::url($path, 'en') }}">
+    <link rel="alternate" hreflang="x-default" href="{{ PublicSite::url($path, 'fr') }}">
     <link rel="manifest" href="/{{ $locale }}/manifest.webmanifest">
     @include('partials.theme-head')
     <link rel="icon" href="/brand/logo.svg" type="image/svg+xml">

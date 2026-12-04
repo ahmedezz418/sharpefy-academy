@@ -1,6 +1,6 @@
 @php use App\Support\PublicSite; @endphp
 <div class="public-languages" role="group" aria-label="{{ __('public.language') }}">
-    @foreach(['ar' => 'عربي', 'en' => 'EN', 'fr' => 'FR'] as $language => $label)
+    @foreach(['fr' => 'FR', 'en' => 'EN'] as $language => $label)
         <a href="{{ PublicSite::url($path, $language) }}" lang="{{ $language }}" hreflang="{{ $language }}" @if($locale === $language) aria-current="true" @endif>{{ $label }}</a>
     @endforeach
 </div>

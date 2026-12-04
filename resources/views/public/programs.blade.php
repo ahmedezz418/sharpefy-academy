@@ -20,7 +20,7 @@
             {{ __('public.all_courses') }}
         </h1>
         <p class="text-gray-300 text-sm sm:text-base leading-relaxed font-light">
-            {{ $rtl ? 'استكشف كافة البرامج والمقررات المعتمدة بالسند المتصل عبر مسارات القرآن الكريم واللغة العربية والعلوم الشرعية.' : 'Browse all accredited programs and courses with verified transmission across the Holy Quran, Arabic language, and sacred sciences.' }}
+            {{ __('public.programs_lead') }}
         </p>
     </div>
 

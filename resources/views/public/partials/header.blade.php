@@ -4,7 +4,7 @@
     $dashUrl = $user?->isStaff() ? '/admin' : ($user?->hasRole('teacher') ? '/panel' : '/learning');
     $dashKey = $user?->isStaff() ? 'admin_area' : ($user?->hasRole('teacher') ? 'teacher_area' : 'learning_area');
     $navigation = [
-        ['url' => PublicSite::url().'#impact', 'key' => 'nav_vision'],
+        ['url' => PublicSite::url().'#why-us', 'key' => 'nav_vision'],
         ['url' => PublicSite::url('categories'), 'key' => 'categories'],
         ['url' => PublicSite::url('programs'), 'key' => 'nav_programs'],
         ['url' => PublicSite::url('teachers'), 'key' => 'nav_teachers'],
@@ -44,7 +44,7 @@
         @foreach($navigation as $link)
             <a href="{{ $link['url'] }}">{{ __('public.'.$link['key']) }}</a>
         @endforeach
-        @foreach(['methodology', 'pricing', 'about', 'contact'] as $key)
+        @foreach(['methodology', 'about', 'contact'] as $key)
             <a href="{{ PublicSite::url($key) }}">{{ __('public.'.$key) }}</a>
         @endforeach
     </nav>

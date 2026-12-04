@@ -3,7 +3,7 @@
 return [
     'eyebrow' => 'Learn at your own pace',
     'headline' => 'Open a new chapter of learning',
-    'subtitle' => 'Choose a membership and unlock its included Qur’an, Arabic and Islamic studies courses.',
+    'subtitle' => 'Choose your SHARPEFY Pass and unlock practical programs across our 11 Pôles.',
     'starter' => 'Essential',
     'plus' => 'Plus',
     'premium' => 'Complete',

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', [PublicDiscoveryController::class, 'sitemap']);
 Route::get('/robots.txt', [PublicDiscoveryController::class, 'robots']);
-Route::prefix('{locale}')->where(['locale' => 'ar|en|fr'])->middleware(PublicLocale::class)->withoutMiddleware(HandleInertiaRequests::class)->group(function () {
+Route::prefix('{locale}')->where(['locale' => 'en|fr'])->middleware(PublicLocale::class)->withoutMiddleware(HandleInertiaRequests::class)->group(function () {
     Route::get('/instructor-photos/{id}', [\App\Http\Controllers\CourseDiscoveryController::class, 'photo']);
     Route::get('/manifest.webmanifest', [PublicDiscoveryController::class, 'manifest']);
     Route::get('/offline', [PublicDiscoveryController::class, 'offline']);

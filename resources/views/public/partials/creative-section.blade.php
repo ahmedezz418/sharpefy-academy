@@ -1,40 +1,28 @@
 @php
-    $loc = in_array(app()->getLocale(), ['ar', 'en', 'fr'], true) ? app()->getLocale() : 'en';
+    $loc = in_array(app()->getLocale(), ['en', 'fr'], true) ? app()->getLocale() : 'fr';
     $t = [
-        'ar' => [
-            'eyebrow' => 'منهجية شاربفاي للإتقان',
-            'title' => 'أربع مراحل متكاملة تصنع فارقاً حقيقياً في مسارك',
-            'hint' => 'مرّر لأسفل لاستكشاف المراحل',
-            'unit' => 'المرحلة',
-            'stages' => [
-                ['استكشف', 'اختر المسار المهني المناسب لمستواك وأهدافك، مع وضوح كامل في المنهج والمخرجات والجدول الزمني.'],
-                ['تعلّم', 'احضر الجلسات المباشرة التفاعلية مع نخبة من خبراء الصناعة والمدربين المعتمدين في بيئة عملية مركّزة.'],
-                ['طبّق', 'نفّذ مشاريع واقعية قابلة للعرض في معرض أعمالك، واحصل على مراجعات مفصّلة وتوجيه مباشر.'],
-                ['توثّق', 'احصل على شهادة أكاديمية شاربفاي المعتمدة برقم تحقق إلكتروني وانطلق بثقة نحو فرصك العالمية.'],
-            ],
-        ],
         'en' => [
-            'eyebrow' => 'The Sharpefy Mastery Engine',
-            'title' => 'Four structured stages built to accelerate real career growth',
+            'eyebrow' => 'SHARPEFY Method',
+            'title' => 'Four structured stages built around real execution',
             'hint' => 'Scroll to explore each stage',
             'unit' => 'Stage',
             'stages' => [
-                ['Discover', 'Select a UK-accredited track matched to your goals, with transparent prerequisites, syllabus, and live cohort schedules.'],
-                ['Master', 'Learn directly in live interactive cohorts led by vetted engineers, strategists, and senior practitioners.'],
-                ['Build', 'Ship real-world capstone projects and receive line-by-line mentor feedback that turns knowledge into proof.'],
-                ['Certify', 'Earn your cryptographically verifiable Sharpefy certificate and showcase your expertise to global employers.'],
+                ['Insight', 'Start with focused Sprints designed to build immediate clarity on real tools and methods.'],
+                ['Skill', 'Practice through guided exercises with structured Agent IA drafts reviewed by our human team within 48h.'],
+                ['Sharpstone', 'Deliver a concrete real-world project and validate your work through Sharpview evaluation.'],
+                ['Sharpfolio', 'Publish your verified proof of work in your Sharpfolio and receive your Certificate of completion issued by SHARPEFY LTD.'],
             ],
         ],
         'fr' => [
-            'eyebrow' => 'La méthode Sharpefy',
-            'title' => 'Quatre étapes structurées pour accélérer votre carrière',
+            'eyebrow' => 'La méthode SHARPEFY',
+            'title' => 'Quatre étapes concrètes centrées sur la pratique',
             'hint' => 'Faites défiler pour découvrir',
             'unit' => 'Étape',
             'stages' => [
-                ['Découvrir', 'Choisissez un parcours accrédité UK adapté à vos objectifs, avec prérequis et programme détaillés.'],
-                ['Maîtriser', 'Participez à des cohortes en direct animées par des experts et praticiens reconnus.'],
-                ['Construire', 'Réalisez des projets concrets évalués par votre mentor pour prouver vos compétences.'],
-                ['Certifier', 'Obtenez votre certificat Sharpefy vérifiable en ligne et valorisez votre expertise à l’international.'],
+                ['Insight', 'Démarrez par des Sprints ciblés pour maîtriser rapidement les outils et méthodes essentiels.'],
+                ['Skill', 'Pratiquez sur des cas concrets avec des retours Agent IA validés par l’équipe humaine sous 48h.'],
+                ['Sharpstone', 'Réalisez un projet concret et validez vos acquis grâce à l’évaluation Sharpview.'],
+                ['Sharpfolio', 'Publiez vos preuves dans votre Sharpfolio et recevez votre Certificat de réussite délivré par SHARPEFY LTD.'],
             ],
         ],
     ][$loc];
@@ -45,7 +33,7 @@
     $nodeAngles = [-90, 0, 90, 180];
 @endphp
 
-<section class="cr" data-creative aria-labelledby="cr-title" dir="{{ $loc === 'ar' ? 'rtl' : 'ltr' }}">
+<section class="cr" data-creative aria-labelledby="cr-title" dir="ltr">
     <style>
         .cr{--cr-violet:#6C63FF;--cr-pink:#FF6584;--cr-cyan:#00F5D4;--cr-bg:#05001F;position:relative;height:340vh;background:linear-gradient(180deg,var(--cr-bg) 0%,#0B0530 50%,var(--cr-bg) 100%);color:#F4F3FF;isolation:isolate}
         .cr__stage{position:sticky;top:0;height:100vh;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(1rem,4vw,4rem);padding:5.5rem clamp(1rem,5vw,5rem) 3rem;overflow:hidden}
@@ -55,7 +43,6 @@
         .cr__eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cr-cyan)}
         .cr__eyebrow::before{content:"";width:2.2rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cr-violet),var(--cr-cyan))}
         .cr__title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.85rem,3.4vw,3.1rem);line-height:1.22;margin:0;max-width:18ch;color:#F4F3FF}
-        html[lang="ar"] .cr__title{line-height:1.45}
         .cr__steps{position:relative;min-height:9.5rem;margin-top:.5rem}
         .cr__step{position:absolute;inset:0 auto auto 0;inline-size:100%;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .55s ease,transform .55s ease,filter .55s ease;pointer-events:none}
         .cr__step.is-on{opacity:1;transform:none;filter:none;pointer-events:auto}
@@ -65,7 +52,6 @@
         .cr__rail{display:flex;gap:.5rem;margin-top:1rem}
         .cr__rail i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
         .cr__rail i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cr-violet),var(--cr-pink),var(--cr-cyan));transform-origin:left center;transform:scaleX(var(--f,0))}
-        html[dir="rtl"] .cr__rail i::after,.cr[dir="rtl"] .cr__rail i::after{transform-origin:right center}
         .cr__hint{font-size:.78rem;color:#9B97C7;display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
         .cr__hint::after{content:"";width:2px;height:1.4rem;background:linear-gradient(var(--cr-cyan),transparent);animation:cr-drip 1.8s ease-in-out infinite}
         @keyframes cr-drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -82,30 +68,13 @@
         .cr__core{fill:var(--cr-cyan);opacity:calc(var(--d,0));filter:drop-shadow(0 0 calc(var(--d,0) * 18px) rgba(0,245,212,1))}
         .cr__orbit{position:absolute;inset:0;pointer-events:none}
         .cr__dot{position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:6px;block-size:6px;margin:-3px;border-radius:50%;background:var(--cr-cyan);box-shadow:0 0 12px 2px rgba(0,245,212,.7);transform:rotate(calc(var(--p,0) * 720deg + var(--o,0) * 1deg)) translateX(calc(var(--r,40) * 1%));opacity:calc(.3 + var(--p,0) * .7)}
-        @media (max-width:860px){
-            .cr{height:360vh}
-            .cr__stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem;padding:5rem 1.25rem 2rem}
-            .cr__art{order:-1;inline-size:min(78vw,44vh)}
-            .cr__title{max-width:none;font-size:clamp(1.5rem,6.4vw,2rem)}
-            .cr__steps{min-height:10.5rem}
-            .cr__step-text{font-size:.95rem;line-height:1.75}
-            .cr__hint{display:none}
-        }
-        .cr:not(.cr--on),.cr.cr--static{height:auto}
-        .cr:not(.cr--on) .cr__stage,.cr.cr--static .cr__stage{position:relative;height:auto;min-height:0}
-        .cr:not(.cr--on),.cr.cr--static{--p:1}
-        .cr:not(.cr--on) .cr__draw,.cr.cr--static .cr__draw,.cr:not(.cr--on) .cr__core,.cr.cr--static .cr__core,.cr:not(.cr--on) .cr__fill,.cr.cr--static .cr__fill{--d:1}
-        .cr:not(.cr--on) .cr__steps,.cr.cr--static .cr__steps{min-height:0;display:grid;gap:1.1rem}
-        .cr:not(.cr--on) .cr__step,.cr.cr--static .cr__step{position:static;opacity:1;transform:none;filter:none}
-        .cr:not(.cr--on) .cr__step-name,.cr.cr--static .cr__step-name{font-size:clamp(1.6rem,4vw,2.2rem)}
-        .cr:not(.cr--on) .cr__rail,.cr.cr--static .cr__rail,.cr:not(.cr--on) .cr__hint,.cr.cr--static .cr__hint,.cr:not(.cr--on) .cr__orbit,.cr.cr--static .cr__orbit{display:none}
+        @media (max-width:860px){.cr{height:360vh}.cr__stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:1rem;padding:5rem 1.25rem 2rem}.cr__art{order:-1;inline-size:min(78vw,44vh)}.cr__title{max-width:none;font-size:clamp(1.5rem,6.4vw,2rem)}.cr__steps{min-height:10.5rem}.cr__step-text{font-size:.95rem;line-height:1.75}.cr__hint{display:none}}
+        .cr:not(.cr--on),.cr.cr--static{height:auto}.cr:not(.cr--on) .cr__stage,.cr.cr--static .cr__stage{position:relative;height:auto;min-height:0}.cr:not(.cr--on),.cr.cr--static{--p:1}.cr:not(.cr--on) .cr__draw,.cr.cr--static .cr__draw,.cr:not(.cr--on) .cr__core,.cr.cr--static .cr__core,.cr:not(.cr--on) .cr__fill,.cr.cr--static .cr__fill{--d:1}.cr:not(.cr--on) .cr__steps,.cr.cr--static .cr__steps{min-height:0;display:grid;gap:1.1rem}.cr:not(.cr--on) .cr__step,.cr.cr--static .cr__step{position:static;opacity:1;transform:none;filter:none}.cr:not(.cr--on) .cr__step-name,.cr.cr--static .cr__step-name{font-size:clamp(1.6rem,4vw,2.2rem)}.cr:not(.cr--on) .cr__rail,.cr.cr--static .cr__rail,.cr:not(.cr--on) .cr__hint,.cr.cr--static .cr__hint,.cr:not(.cr--on) .cr__orbit,.cr.cr--static .cr__orbit{display:none}
         @media (prefers-reduced-motion:reduce){.cr__spin{transform:none}.cr__step{transition:none}.cr__hint::after{animation:none}}
     </style>
-
     <div class="cr__stage">
         <div class="cr__glow" aria-hidden="true"></div>
         <div class="cr__grain" aria-hidden="true"></div>
-
         <div class="cr__copy">
             <span class="cr__eyebrow">{{ $t['eyebrow'] }}</span>
             <h2 class="cr__title" id="cr-title">{{ $t['title'] }}</h2>
@@ -121,7 +90,6 @@
             <div class="cr__rail" aria-hidden="true"><i data-cr-rail></i><i data-cr-rail></i><i data-cr-rail></i><i data-cr-rail></i></div>
             <span class="cr__hint">{{ $t['hint'] }}</span>
         </div>
-
         <div class="cr__art" aria-hidden="true">
             <div class="cr__orbit">
                 @foreach ([[0, 46], [90, 38], [180, 42], [270, 34], [45, 30], [225, 26]] as [$o, $r])
@@ -152,7 +120,6 @@
             </svg>
         </div>
     </div>
-
     <script>
     (function () {
         var root = document.currentScript.closest('[data-creative]');
@@ -172,10 +139,7 @@
             var p = span > 0 ? clamp(-r.top / span) : 1;
             root.style.setProperty('--p', p.toFixed(4));
             var q = p * 4 * 0.92;
-            draws.forEach(function (el) {
-                var s = +el.getAttribute('data-cr-draw');
-                el.style.setProperty('--d', clamp(q - s).toFixed(3));
-            });
+            draws.forEach(function (el) { el.style.setProperty('--d', clamp(q - (+el.getAttribute('data-cr-draw'))).toFixed(3)); });
             rails.forEach(function (el, i) { el.style.setProperty('--f', clamp(q - i).toFixed(3)); });
             var idx = Math.min(3, Math.floor(q));
             if (idx !== last) {

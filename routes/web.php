@@ -56,7 +56,9 @@ Route::get('/account/security', fn () => Inertia::render('Account/Security', [
 ]))->middleware(['auth', 'approved'])->name('account.security');
 
 // Public URLs have an explicit locale; private dashboard URLs stay unchanged.
-Route::redirect('/', '/ar');
+Route::redirect('/', '/fr');
+Route::redirect('/ar', '/fr');
+Route::get('/ar/{any}', fn () => redirect('/fr'))->where('any', '.*');
 require __DIR__.'/completeness.php';
 require __DIR__.'/public.php';
 require __DIR__.'/memberships.php';

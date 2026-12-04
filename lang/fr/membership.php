@@ -3,7 +3,7 @@
 return [
     'eyebrow' => 'Apprenez à votre rythme',
     'headline' => 'Ouvrez un nouveau chapitre',
-    'subtitle' => 'Choisissez votre forfait et accédez aux cours inclus de Coran, d’arabe et de sciences islamiques.',
+    'subtitle' => 'Choisissez votre Pass SHARPEFY et accédez aux programmes pratiques sur nos 11 Pôles.',
     'starter' => 'Essentiel',
     'plus' => 'Plus',
     'premium' => 'Complet',
