@@ -230,6 +230,7 @@ function setFilter(status) {
                 <div class="pa-3 rounded-lg mb-3" style="background: rgba(255,255,255,0.04); border: 1px solid var(--af-border);">
                     <div class="text-caption text-medium-emphasis mb-1">{{ copy.submissionLabel }}</div>
                     <div class="text-body-2">{{ item.submission_summary }}</div>
+                    <a v-if="item.attachment_url" :href="item.attachment_url" target="_blank" rel="noopener">{{ loc==='fr'?'Voir le rendu joint':'View attached work' }}</a>
                 </div>
 
                 <v-textarea

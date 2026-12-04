@@ -243,6 +243,7 @@ class AcademicCoreTest extends TestCase
         $child = $this->user(Role::Student, ['email' => null, 'username' => 'kid.one', 'guardian_id' => $guardian->id]);
         $stranger = $this->user(Role::Student);
         $cohort = $this->cohort($this->program());
+        $cohort->update(['junior_only'=>true]);
         $this->actingAs($guardian);
 
         $this->post("/cohorts/{$cohort->id}/enroll", ['student_id' => $stranger->id])->assertSessionHasErrors('enroll');

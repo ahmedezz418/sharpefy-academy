@@ -1,0 +1,5 @@
+<section><h2>{{ __('academy.founder_title') }}</h2><p>{{ __('academy.founder_body') }}</p><p>{{ __('academy.founder_benefits') }}</p><p class="academy-badge">{{ __('academy.remaining',['seats'=>$remaining]) }}</p>
+@if($founder)<p class="academy-number">#{{ str_pad($founder->number,3,'0',STR_PAD_LEFT) }}</p><p>{{ __('academy.trial_until') }}: {{ $founder->trial_ends_at->format('d/m/Y') }}</p><p>{{ __('academy.renewal') }}</p>@if(!$founder->cancelled_at)<form method="post" action="/academy/founders/cancel">@csrf<button class="af-button af-button--secondary">{{ __('academy.cancel') }}</button></form>@else<p>{{ __('academy.cancelled') }}</p>@endif
+@elseif($remaining>0)@auth<form class="academy-form" method="post" action="/academy/founders">@csrf<label class="academy-check"><input type="checkbox" name="consent" value="1" required>{{ __('academy.founder_benefits') }}</label><button class="af-button af-button--primary">{{ __('academy.founder_claim') }}</button></form>@else<a class="af-button af-button--primary" href="/register">{{ __('academy.founder_claim') }}</a>@endauth
+@else<p>{{ __('academy.sold_out') }}</p>@endif
+</section>

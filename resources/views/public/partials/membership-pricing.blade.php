@@ -1,14 +1,7 @@
 @php
     $loc = in_array(app()->getLocale(), ['ar', 'en', 'fr'], true) ? app()->getLocale() : 'en';
     $lifetimeLimit = (int) config('memberships.lifetime_cap', 200);
-    $lifetimeSold = 0;
-    try {
-        if (\Illuminate\Support\Facades\Schema::hasTable('memberships')) {
-            $lifetimeSold = (int) \Illuminate\Support\Facades\DB::table('memberships')->where('plan_key', 'pass_a_vie')->count();
-        }
-    } catch (\Throwable) {
-        $lifetimeSold = 0;
-    }
+    $lifetimeSold = \App\Models\Invoice::where('membership_key', 'pass_a_vie')->whereIn('status', ['open', 'paid'])->count();
     $lifetimeRemaining = max(0, $lifetimeLimit - $lifetimeSold);
     $lifetimePct = $lifetimeLimit > 0 ? min(100, round(($lifetimeSold / $lifetimeLimit) * 100)) : 0;
 
@@ -22,7 +15,7 @@
             'per_month' => '/ month',
             'per_year' => '/ year',
             'one_time' => 'one-time',
-            'popular' => 'Most Popular',
+            'popular' => 'Sharpefy Pass',
             'limited' => 'Limited to 200 seats',
             'remaining' => ':n / 200 seats remaining',
             'cta' => 'Choose Pass',
@@ -30,15 +23,15 @@
                 'pass_insight' => 'Full access to all Insight programs across the academy.',
                 'pass_pole' => 'Complete access to 1 Pôle of your choice (Insight & Skill).',
                 'sharpefy_pass' => 'Unlimited access across all 11 Pôles, Skill tracks & Sharpfolio.',
-                'pass_pro' => 'All Career tracks, Sharpstone & Sharpview reviews + priority 48h feedback.',
+                'pass_pro' => 'All Career tracks, Sharpstone & Sharpview reviews + Sharpview included and 30% off live cohorts.',
                 'pass_a_vie' => 'Lifetime access to SHARPEFY Academy — strictly capped at 200 founding seats.',
             ],
             'features' => [
-                'pass_insight' => ['All Insight programs', 'Guided Sprints', 'Sharpview self-checks'],
+                'pass_insight' => ['All Insight programs', 'Guided Sprints', 'Self-paced programmes'],
                 'pass_pole' => ['1 full Pôle unlocked', 'Insight + Skill programs', 'Sharpstone projects'],
                 'sharpefy_pass' => ['All 11 Pôles unlocked', 'Insight & Skill tracks', 'Verified Sharpfolio'],
-                'pass_pro' => ['All 23 Career tracks', 'Human-reviewed AI Agent feedback (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
-                'pass_a_vie' => ['Everything in Pass Pro forever', 'Founding member status (200 max)', 'All future Pôles & Agents included'],
+                'pass_pro' => ['Sharpview included · 30% off live cohorts', 'Human-reviewed AI Agent feedback (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
+                'pass_a_vie' => ['Everything in Sharpefy Pass forever', 'Limited to 200 lifetime places', 'All future Pôles & Agents included'],
             ],
         ],
         'fr' => [
@@ -50,7 +43,7 @@
             'per_month' => '/ mois',
             'per_year' => '/ an',
             'one_time' => 'une seule fois',
-            'popular' => 'Le plus choisi',
+            'popular' => 'Sharpefy Pass',
             'limited' => 'Limité à 200 places',
             'remaining' => ':n / 200 places restantes',
             'cta' => 'Choisir ce Pass',
@@ -62,11 +55,11 @@
                 'pass_a_vie' => 'Accès à vie à SHARPEFY Academy — strictement limité à 200 places.',
             ],
             'features' => [
-                'pass_insight' => ['Tous les programmes Insight', 'Sprints guidés', 'Évaluations Sharpview'],
+                'pass_insight' => ['Tous les programmes Insight', 'Sprints guidés', 'Programmes en autonomie'],
                 'pass_pole' => ['1 Pôle complet au choix', 'Programmes Insight + Skill', 'Projets Sharpstone'],
                 'sharpefy_pass' => ['Les 11 Pôles débloqués', 'Parcours Insight & Skill', 'Sharpfolio vérifié'],
-                'pass_pro' => ['Les 23 parcours Career', 'Retours Agent IA validés par humain (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
-                'pass_a_vie' => ['Tout le Pass Pro à vie', 'Statut membre fondateur (200 max)', 'Tous les futurs Pôles inclus'],
+                'pass_pro' => ['Sharpview incluse · -30 % sur les cohortes live', 'Retours Agent IA validés par humain (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
+                'pass_a_vie' => ['Tout le Sharpefy Pass à vie', 'Limité à 200 places à vie', 'Tous les futurs Pôles inclus'],
             ],
         ],
         'ar' => [
@@ -175,7 +168,7 @@
 
                     @if($isLifetime)
                         <div class="sp-lifetime-counter">
-                            <div>{{ str_replace(':n', (string) $lifetimeRemaining, $copy['remaining']) }}</div>
+                            <div>{{ $lifetimeRemaining === 0 ? __('membership.sold_out') : str_replace(':n', (string) $lifetimeRemaining, $copy['remaining']) }}</div>
                             <div class="sp-lifetime-bar"><i style="width: {{ max(4, 100 - $lifetimePct) }}%"></i></div>
                         </div>
                     @endif

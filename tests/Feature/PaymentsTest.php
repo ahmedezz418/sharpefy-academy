@@ -92,6 +92,7 @@ class PaymentsTest extends TestCase
     private function enrolled(Cohort $cohort, ?User $student = null): array
     {
         $student ??= $this->user(Role::Student);
+        if($student->isChild())$cohort->update(['junior_only'=>true]);
         $enrollment = app(EnrollmentService::class)->enroll($cohort, $student, $student);
 
         return [$student, $enrollment, Invoice::where('enrollment_id', $enrollment->id)->first()];

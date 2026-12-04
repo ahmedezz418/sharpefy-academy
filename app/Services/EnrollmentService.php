@@ -38,6 +38,8 @@ class EnrollmentService
         return DB::transaction(function () use ($cohort, $student, $by, $asAdmin) {
             $cohort = Cohort::query()->whereKey($cohort->id)->lockForUpdate()->with('program')->firstOrFail();
             $state = $cohort->program->state;
+            $this->guard($student->isChild() !== (bool)$cohort->junior_only,'not_open');
+            if($cohort->program->programme_type) $this->guard(!app(AcademyLaunch::class)->programmeOpen($cohort->program),'not_open');
 
             $this->guard(! $student->hasRole(Role::Student->value) || ! $student->isApproved(), 'not_a_student');
             $this->guard($cohort->status === 'cancelled' || $cohort->status === 'completed', 'cohort_closed');

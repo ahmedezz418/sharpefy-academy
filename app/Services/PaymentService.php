@@ -260,6 +260,10 @@ class PaymentService
     /** Paid: the seat becomes real and the monthly subscription exists. */
     private function activate(Invoice $invoice): void
     {
+        if(isset($invoice->snapshot['organization_request_id'])) {
+            \App\Models\OrganizationRequest::whereKey($invoice->snapshot['organization_request_id'])->where('user_id',$invoice->user_id)->where('status','approved')->update(['access_until'=>now()->addMonthNoOverflow()]);return;
+        }
+        if(isset($invoice->snapshot['purchase_code'])) { app(ProgrammeSales::class)->activate($invoice); return; }
         if ($invoice->membership_key) {
             app(BundleMemberships::class)->activate($invoice);
             return;

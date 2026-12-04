@@ -23,7 +23,8 @@ class SiteSettings
     {
         $locale ??= app()->getLocale(); $data = $this->all();
         foreach (self::REGISTRY as $key => $type) if ($type === 'localized' && isset($data[$key])) $data[$key] = $data[$key][$locale] ?? null;
-        $data['languages'] ??= ['ar', 'en', 'fr'];
+        $data['languages'] = array_values(array_intersect($data['languages'] ?? ['fr', 'en'], ['fr', 'en']));
+        if (!$data['languages']) $data['languages'] = ['fr', 'en'];
         $data['currency'] = 'EUR';
         return $data;
     }
@@ -42,7 +43,6 @@ class SiteSettings
                 default => ['value' => ['nullable', 'string', 'max:255']],
             };
             Validator::make(['value' => $value], $rules)->validate();
-            if ($key === 'languages' && ! in_array('ar', $value, true)) Validator::make([], ['languages' => ['required']])->validate();
         }
         DB::transaction(function () use ($u, $values) {
             foreach ($values as $key => $value) Setting::updateOrCreate(['key' => $key], ['value' => $value]);

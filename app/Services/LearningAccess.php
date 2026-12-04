@@ -30,6 +30,8 @@ class LearningAccess
 
     public function active(User $student, Program $program): bool
     {
+        if($program->programme_type&&!app(AcademyLaunch::class)->programmeOpen($program))return false;
+        if(app(ProgrammeSales::class)->courses($student)->whereKey($program->id)->exists())return true;
         return app(BundleMemberships::class)->courses($student)->whereKey($program->id)->exists() || $this->seats($student)->whereHas('cohort', fn ($q) => $q->where('program_id', $program->id))->exists();
     }
 

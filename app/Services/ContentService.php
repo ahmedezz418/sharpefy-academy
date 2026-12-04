@@ -17,6 +17,7 @@ class ContentService
 {
     public function save(Program $program, array $data, ?Lesson $lesson = null, ?UploadedFile $upload = null): Lesson
     {
+        if($program->programme_type) $program->forceFill(['content_approved_at'=>null])->save();
         $lesson ??= new Lesson(['program_id' => $program->id, 'position' => (int) Lesson::where('program_id', $program->id)->max('position') + 1]);
         $hasFile = $lesson->exists && $lesson->kind === $data['kind'] && $lesson->files()->exists();
         if (in_array($data['kind'], ['file', 'audio', 'video']) && ! $upload && ! $hasFile && ! ($data['kind'] === 'video' && filled($data['video_url'] ?? null))) {

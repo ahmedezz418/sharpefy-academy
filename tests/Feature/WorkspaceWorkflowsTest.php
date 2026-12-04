@@ -40,7 +40,7 @@ class WorkspaceWorkflowsTest extends TestCase
     }
     private function paid(User $u): Invoice
     {
-        $i=app(BundleMemberships::class)->invoice($u,'plus');
+        $i=app(BundleMemberships::class)->invoice($u,'pass_insight');
         $p=app(PaymentService::class)->start($i,'fake',['success'=>'http://localhost/billing','cancel'=>'http://localhost/billing','webhook'=>'http://localhost/webhooks/fake']);
         app(PaymentService::class)->handleEvent('fake',new GatewayEvent('wf-'.$p->id,'confirmed',$p->id,$p->amount_cents,'fake_'.$p->id));return $i->fresh();
     }
@@ -117,7 +117,7 @@ class WorkspaceWorkflowsTest extends TestCase
         BundleMembership::first()->update(['ends_at'=>now()->addDays(3)]);
         $this->actingAs($u)->get('/student')->assertInertia(fn($page)=>$page->where('membership.status','active')->where('membership.courses_count',1)->where('membership.days_left',3)->where('membership.action_url','/memberships'));
         $this->travel(4)->days();$this->get('/student')->assertInertia(fn($page)=>$page->where('membership.status','expired')->where('membership.courses_count',0));
-        app(BundleMemberships::class)->invoice($u,'starter');$this->get('/student')->assertInertia(fn($page)=>$page->where('membership.pending',true)->where('membership.action_url','/billing'));
+        app(BundleMemberships::class)->invoice($u,'pass_insight');$this->get('/student')->assertInertia(fn($page)=>$page->where('membership.pending',true)->where('membership.action_url','/billing'));
     }
     public function test_full_user_profile_is_scoped_and_financial_details_require_separate_permission(): void
     {

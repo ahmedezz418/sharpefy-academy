@@ -1,6 +1,16 @@
 <?php
 
 return [
+    'cycle' => 'Période',
+    'year' => 'par an',
+    'hub' => 'Choisissez votre pôle',
+    'pass_insight' => 'Pass Insight',
+    'pass_pole' => 'Pass Pôle',
+    'sharpefy_pass' => 'Sharpefy Pass',
+    'pass_pro' => 'Pass Pro',
+    'pass_a_vie' => 'Pass À vie',
+    'sold_out' => 'Complet',
+    'lifetime' => 'Accès à vie',
     'eyebrow' => 'Apprenez à votre rythme',
     'headline' => 'Ouvrez un nouveau chapitre',
     'subtitle' => 'Choisissez votre Pass SHARPEFY et accédez aux programmes pratiques sur nos 11 Pôles.',
@@ -20,7 +30,7 @@ return [
     'progress' => 'Suivez votre progression',
     'lower' => 'Inclut aussi les cours des forfaits inférieurs',
     'all' => 'Tous les cours attribués aux trois forfaits',
-    'manual' => 'Un mois après confirmation du paiement, sans débit automatique. Renouvelez à l’échéance.',
+    'manual' => 'L’accès commence après confirmation du paiement. Les Pass mensuels et annuels se renouvellent manuellement ; le Pass À vie n’expire pas.',
     'live_note' => 'Le forfait ouvre les contenus inclus. Les cercles en direct et les places réservées ont une inscription distincte.',
     'faq' => 'Avant de choisir',
     'faq_access' => 'Quand les cours sont-ils ouverts ?',

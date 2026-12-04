@@ -4,10 +4,10 @@
     $dashUrl = $user?->isStaff() ? '/admin' : ($user?->hasRole('teacher') ? '/panel' : '/learning');
     $dashKey = $user?->isStaff() ? 'admin_area' : ($user?->hasRole('teacher') ? 'teacher_area' : 'learning_area');
     $navigation = [
-        ['url' => PublicSite::url().'#why-us', 'key' => 'nav_vision'],
-        ['url' => PublicSite::url('categories'), 'key' => 'categories'],
-        ['url' => PublicSite::url('programs'), 'key' => 'nav_programs'],
-        ['url' => PublicSite::url('teachers'), 'key' => 'nav_teachers'],
+        ['url' => PublicSite::url('hubs'), 'key' => 'hubs'],
+        ['url' => PublicSite::url('method'), 'key' => 'method'],
+        ['url' => PublicSite::url('team'), 'key' => 'team'],
+        ['url' => PublicSite::url('truth'), 'key' => 'truth'],
         ['url' => PublicSite::url('pricing'), 'key' => 'pricing'],
     ];
 @endphp
@@ -22,7 +22,7 @@
         </a>
         <nav class="public-header__nav" aria-label="{{ __('public.navigation') }}">
             @foreach($navigation as $link)
-                <a href="{{ $link['url'] }}">{{ __('public.'.$link['key']) }}</a>
+                <a href="{{ $link['url'] }}">{{ __('academy.'.$link['key']) }}</a>
             @endforeach
         </nav>
         <div class="public-header__actions">
@@ -42,7 +42,7 @@
     </div>
     <nav class="public-menu__nav" aria-label="{{ __('public.navigation') }}">
         @foreach($navigation as $link)
-            <a href="{{ $link['url'] }}">{{ __('public.'.$link['key']) }}</a>
+            <a href="{{ $link['url'] }}">{{ __('academy.'.$link['key']) }}</a>
         @endforeach
         @foreach(['methodology', 'about', 'contact'] as $key)
             <a href="{{ PublicSite::url($key) }}">{{ __('public.'.$key) }}</a>

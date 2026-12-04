@@ -46,6 +46,8 @@ class InvoiceService
             return null;
         }
 
+        $pro=app(BundleMemberships::class)->current($enrollment->student)?->plan_key==='pass_pro';
+        $discount=$pro?(int)round($plan->price_cents*.3):0;
         return DB::transaction(fn () => Invoice::create([
             'number' => $this->nextNumber((int) $start->format('Y')),
             // A child never pays: the guardian does.
@@ -57,7 +59,8 @@ class InvoiceService
             'period_end' => $end->toDateString(),
             'sessions_count' => $sessions,
             'subtotal_cents' => $plan->price_cents,
-            'amount_cents' => $plan->price_cents,
+            'discount_cents' => $discount,
+            'amount_cents' => $plan->price_cents-$discount,
             'currency' => $plan->currency,
             'snapshot' => [
                 'program' => $cohort->program->getTranslations('title'),
@@ -90,6 +93,7 @@ class InvoiceService
             $invoice = Invoice::whereKey($invoice->id)->lockForUpdate()->firstOrFail();
             $this->guard($invoice->status !== 'open', 'invoice_not_open');
             $this->guard($invoice->coupon_id !== null, 'coupon_already');
+            $this->guard($invoice->discount_cents>0,'coupon_already');
             $this->guard($invoice->payments()->where('status', 'processing')->exists(), 'payment_in_progress');
 
             $coupon = Coupon::query()->where('code', strtoupper(trim($code)))->lockForUpdate()->first();

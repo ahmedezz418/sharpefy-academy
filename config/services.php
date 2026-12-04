@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'academy_claude' => ['key' => env('ASSISTANT_CLAUDE_KEY'), 'model' => env('ASSISTANT_CLAUDE_MODEL')],
 
     /*
     |--------------------------------------------------------------------------

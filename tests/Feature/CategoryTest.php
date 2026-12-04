@@ -10,7 +10,7 @@ class CategoryTest extends TeachingCase
 {
     public function test_departments_become_categories_without_changing_program_departments(): void
     {
-        $this->assertSame(8, Category::count());
+        $this->assertSame(11, Category::count());
         $this->assertNotNull(Category::where('department_id', $this->program->department_id)->first());
         $this->assertSame($this->program->department_id, $this->program->fresh()->department_id);
     }

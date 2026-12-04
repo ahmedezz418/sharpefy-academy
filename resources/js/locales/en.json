@@ -147,7 +147,8 @@
     "recovery_code": "Recovery code",
     "use_recovery": "Use a recovery code",
     "use_code": "Use the app code",
-    "verify": "Verify"
+    "verify": "Verify",
+    "adult_confirmed": "I confirm I am at least 18. A parent or legal guardian must create a junior account."
   },
   "dashboard": {
     "my_enrollments": "My enrolments",
@@ -310,7 +311,8 @@
     "enrollments_empty": "Nobody is enrolled yet.",
     "enroll_student": "Enrol a student",
     "student": "Student",
-    "back": "Back to the program"
+    "back": "Back to the program",
+    "junior_only": "Junior-only cohort (15–17)"
   },
   "learner": {
     "title": "Available programs",

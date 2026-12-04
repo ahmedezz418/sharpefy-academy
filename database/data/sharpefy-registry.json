@@ -1,0 +1,349 @@
+{
+  "specialties": {
+    "DAI": {
+      "BI": "Data analyse & BI",
+      "ML": "Machine learning",
+      "GEN": "IA générative & LLM",
+      "AUT": "Agents et automatisation IA"
+    },
+    "MKT": {
+      "STR": "Stratégie & analytics",
+      "SEO": "SEO & contenu",
+      "ADS": "Publicité payante",
+      "SOC": "Social media & vidéo",
+      "ECO": "E-commerce & marketplaces"
+    },
+    "DSN": {
+      "UX": "Recherche UX",
+      "UI": "UI & design systems",
+      "TOK": "Design tokens",
+      "BRD": "Branding & identité",
+      "RTL": "Design arabe (RTL)"
+    },
+    "WEB": {
+      "FE": "Front-end React & Next.js",
+      "BE": "Back-end & API",
+      "FS": "Full-stack",
+      "PERF": "Performance & SEO technique"
+    },
+    "SAS": {
+      "ARC": "Architecture SaaS",
+      "DB": "Bases de données PostgreSQL",
+      "ERP": "ERP & CRM sur mesure",
+      "LC": "Low-code & automatisation"
+    },
+    "MOB": {
+      "FLT": "Flutter",
+      "RN": "React Native",
+      "UX": "UX mobile",
+      "PUB": "Publication & monétisation"
+    },
+    "CLD": {
+      "FND": "Fondamentaux cloud",
+      "AWS": "Architecture AWS",
+      "EDG": "Edge & CDN",
+      "OPS": "DevOps & infrastructure as code"
+    },
+    "CYB": {
+      "APP": "Sécurité applicative (OWASP)",
+      "ZT": "Architecture Zero-Trust",
+      "SOC": "Défense & SOC",
+      "GRC": "Conformité RGPD & ISO 27001"
+    },
+    "TRF": {
+      "EA": "Architecture d’entreprise",
+      "FIN": "FinOps",
+      "PM": "Gestion de projet & produit",
+      "CHG": "Conduite du changement"
+    },
+    "OPS": {
+      "SRE": "SRE & observabilité",
+      "INC": "Gestion des incidents",
+      "SUP": "Support & maintenance applicative"
+    },
+    "CAR": {
+      "FRE": "Freelance",
+      "PRO": "Compétences pro",
+      "LEAD": "Leadership & management",
+      "TRN": "Formation de formateurs"
+    }
+  },
+  "programmes": [
+    [
+      "DAI-GEN-I-F0001",
+      "Découvrir l’IA : à quoi servent ChatGPT, Claude, Gemini…",
+      "Discover AI: what ChatGPT, Claude, Gemini… are for",
+      true
+    ],
+    [
+      "DAI-GEN-S-F0001",
+      "Utiliser l’IA au quotidien : écrire, résumer, organiser ses e-mails et documents",
+      "Use AI every day: write, summarise, organise your emails and documents",
+      true
+    ],
+    [
+      "DAI-GEN-S-F0002",
+      "Créer un site web avec l’IA, sans coder",
+      "Build a website with AI, no code",
+      false
+    ],
+    [
+      "DAI-GEN-S-P0001",
+      "Créer des visuels et des vidéos avec l’IA",
+      "Create visuals and videos with AI",
+      false
+    ],
+    [
+      "DAI-AUT-S-P0001",
+      "Automatiser son travail avec l’IA",
+      "Automate your work with AI",
+      false
+    ],
+    [
+      "DAI-AUT-S-E0001",
+      "Construire ses propres assistants et agents IA",
+      "Build your own AI assistants and agents",
+      false
+    ],
+    [
+      "MKT-STR-I-F0001",
+      "Les fondamentaux du marketing digital",
+      "Digital marketing foundations",
+      true
+    ],
+    [
+      "MKT-SOC-S-F0001",
+      "Créer du contenu pour les réseaux avec l’IA",
+      "Create social media content with AI",
+      false
+    ],
+    [
+      "MKT-ADS-S-P0001",
+      "Lancer sa première campagne publicitaire (Meta et Google)",
+      "Launch your first ad campaign (Meta and Google)",
+      false
+    ],
+    [
+      "DSN-BRD-S-F0001",
+      "Créer une identité de marque",
+      "Create a brand identity",
+      true
+    ],
+    [
+      "DSN-UI-S-P0001",
+      "Designer une interface avec Figma",
+      "Design an interface with Figma",
+      false
+    ],
+    [
+      "DSN-BRD-I-X0001",
+      "Le branding pour dirigeants",
+      "Branding for leaders",
+      false
+    ],
+    [
+      "WEB-FE-S-F0001",
+      "Créer un site vitrine professionnel",
+      "Build a professional showcase website",
+      true
+    ],
+    [
+      "WEB-FE-S-P0001",
+      "Développer un site moderne avec React et Next.js",
+      "Build a modern website with React and Next.js",
+      false
+    ],
+    [
+      "WEB-FS-I-X0001",
+      "Comprendre un projet web pour mieux le piloter",
+      "Understand a web project to lead it better",
+      false
+    ]
+  ],
+  "paths": [
+    [
+      "DAI-AUT-C-E0001",
+      "Spécialiste en automatisation IA",
+      "AI Automation Specialist"
+    ],
+    [
+      "DAI-BI-C-P0001",
+      "Data analyst",
+      "Data analyst"
+    ],
+    [
+      "DAI-ML-C-E0001",
+      "Ingénieur IA",
+      "AI engineer"
+    ],
+    [
+      "MKT-STR-C-P0001",
+      "Créer et lancer une marque en ligne",
+      "Build and launch a brand online"
+    ],
+    [
+      "MKT-STR-C-P0002",
+      "Spécialiste marketing digital",
+      "Digital marketing specialist"
+    ],
+    [
+      "MKT-ECO-C-P0001",
+      "E-commerce manager",
+      "E-commerce manager"
+    ],
+    [
+      "DSN-UX-C-P0001",
+      "Product designer",
+      "Product designer"
+    ],
+    [
+      "DSN-UI-C-P0001",
+      "Designer UI",
+      "UI designer"
+    ],
+    [
+      "WEB-FE-C-P0001",
+      "Développeur front-end",
+      "Front-end developer"
+    ],
+    [
+      "WEB-FS-C-E0001",
+      "Développeur full-stack",
+      "Full-stack developer"
+    ],
+    [
+      "SAS-ARC-C-P0001",
+      "Développeur SaaS",
+      "SaaS developer"
+    ],
+    [
+      "SAS-ERP-C-P0001",
+      "Intégrateur ERP/CRM",
+      "ERP/CRM integrator"
+    ],
+    [
+      "MOB-FLT-C-P0001",
+      "Développeur mobile",
+      "Mobile developer"
+    ],
+    [
+      "CLD-OPS-C-P0001",
+      "Ingénieur DevOps",
+      "DevOps engineer"
+    ],
+    [
+      "CLD-AWS-C-E0001",
+      "Architecte cloud",
+      "Cloud architect"
+    ],
+    [
+      "CYB-SOC-C-P0001",
+      "Analyste SOC",
+      "SOC analyst"
+    ],
+    [
+      "CYB-APP-C-P0001",
+      "Spécialiste sécurité applicative",
+      "Application security specialist"
+    ],
+    [
+      "TRF-PM-C-P0001",
+      "Chef de projet digital",
+      "Digital project manager"
+    ],
+    [
+      "TRF-CHG-C-E0001",
+      "Consultant en transformation digitale",
+      "Digital transformation consultant"
+    ],
+    [
+      "OPS-SRE-C-P0001",
+      "Ingénieur SRE",
+      "SRE engineer"
+    ],
+    [
+      "OPS-SUP-C-P0001",
+      "Technicien support",
+      "Support technician"
+    ],
+    [
+      "CAR-FRE-C-P0001",
+      "Freelance digital",
+      "Digital freelancer"
+    ],
+    [
+      "CAR-LEAD-C-P0001",
+      "Manager d’équipe",
+      "Team manager"
+    ]
+  ],
+  "specialties_en": {
+    "DAI": {
+      "BI": "Data analytics & BI",
+      "ML": "Machine learning",
+      "GEN": "Generative AI & LLMs",
+      "AUT": "AI agents & automation"
+    },
+    "MKT": {
+      "STR": "Strategy & analytics",
+      "SEO": "SEO & content",
+      "ADS": "Paid advertising",
+      "SOC": "Social media & video",
+      "ECO": "E-commerce & marketplaces"
+    },
+    "DSN": {
+      "UX": "UX research",
+      "UI": "UI & design systems",
+      "TOK": "Design tokens",
+      "BRD": "Branding & identity",
+      "RTL": "Arabic design (RTL)"
+    },
+    "WEB": {
+      "FE": "Front-end React & Next.js",
+      "BE": "Back-end & APIs",
+      "FS": "Full-stack",
+      "PERF": "Performance & technical SEO"
+    },
+    "SAS": {
+      "ARC": "SaaS architecture",
+      "DB": "PostgreSQL databases",
+      "ERP": "Custom ERP & CRM",
+      "LC": "Low-code & automation"
+    },
+    "MOB": {
+      "FLT": "Flutter",
+      "RN": "React Native",
+      "UX": "Mobile UX",
+      "PUB": "Publishing & monetisation"
+    },
+    "CLD": {
+      "FND": "Cloud foundations",
+      "AWS": "AWS architecture",
+      "EDG": "Edge & CDN",
+      "OPS": "DevOps & infrastructure as code"
+    },
+    "CYB": {
+      "APP": "Application security (OWASP)",
+      "ZT": "Zero-Trust architecture",
+      "SOC": "Defence & SOC",
+      "GRC": "GDPR & ISO 27001 compliance"
+    },
+    "TRF": {
+      "EA": "Enterprise architecture",
+      "FIN": "FinOps",
+      "PM": "Project & product management",
+      "CHG": "Change management"
+    },
+    "OPS": {
+      "SRE": "SRE & observability",
+      "INC": "Incident management",
+      "SUP": "Application support & maintenance"
+    },
+    "CAR": {
+      "FRE": "Freelancing",
+      "PRO": "Professional skills",
+      "LEAD": "Leadership & management",
+      "TRN": "Training trainers"
+    }
+  }
+}

@@ -29,6 +29,7 @@ class Program extends Model
     {
         return [
             'catalogue_baseline' => 'array',
+            'opening_at' => 'datetime', 'content_approved_at' => 'datetime',
             'tags' => 'array', 'extras' => 'array', 'access_days' => 'integer',
             'waitlist_only' => 'boolean',
             'prerequisites' => 'array',

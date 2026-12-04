@@ -12,6 +12,9 @@ class ChildService
 {
     public function create(User $guardian, array $data): User
     {
+        if(!config('academy.juniors_ready')) throw \Illuminate\Validation\ValidationException::withMessages(['name'=>__('academy.parent_policy')]);
+        \Illuminate\Support\Facades\Validator::make($data,['age_group'=>'required|in:15-17'])->validate();
+        if(!config('academy.mail_ready')||in_array(config('mail.default'),['log','array'])) throw \Illuminate\Validation\ValidationException::withMessages(['name'=>__('academy.parent_policy')]);
         app(PrivacyConsent::class)->validate($data['policy_version']);
 
         return DB::transaction(function () use ($guardian, $data) {
@@ -25,13 +28,13 @@ class ChildService
                 'timezone' => $guardian->timezone ?? 'UTC',
                 'guardian_id' => $guardian->id,
             ]);
-            $child->forceFill(['status' => UserStatus::Approved->value, 'approved_at' => now()])->save();
+            $child->forceFill(['status' => UserStatus::Pending->value])->save();
             $child->assignRole(Role::Student->value);
 
             activity('users')->causedBy($guardian)->performedOn($child)
                 ->event('child.created')->log('child.created');
 
-            app(PrivacyConsent::class)->record($guardian, $child, 'guardian_child');
+            \Illuminate\Support\Facades\DB::afterCommit(fn()=>$guardian->notify(new \App\Notifications\ParentConsentInvitation($child->id,config('privacy.policy_version'))));
 
             return $child;
         });

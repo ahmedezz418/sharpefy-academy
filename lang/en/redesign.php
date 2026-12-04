@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'nav_academy_launch' => 'Launch administration',
+    'nav_sharp_passport' => 'Sharp Passport',
     'group_overview' => 'Overview',
     'group_learning' => 'Learning',
     'group_people' => 'People',

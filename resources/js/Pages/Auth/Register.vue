@@ -13,6 +13,7 @@ const form = useForm({
     password: '',
     password_confirmation: '',
     accept_terms: false,
+    adult_confirmed: false,
     policy_version: props.policyVersion,
 });
 const submit = () => form.post('/register', { onFinish: () => form.reset('password', 'password_confirmation') });
@@ -29,6 +30,7 @@ const submit = () => form.post('/register', { onFinish: () => form.reset('passwo
                 <p v-if="form.errors.role" class="text-error" role="alert">{{ form.errors.role }}</p>
             </fieldset>
 
+            <label class="auth-check"><input type="checkbox" v-model="form.adult_confirmed" required>{{ t('auth.adult_confirmed') }}</label><p v-if="form.errors.adult_confirmed" role="alert">{{ form.errors.adult_confirmed }}</p>
             <label for="name">{{ t('common.name') }}</label>
             <input id="name" v-model="form.name" autocomplete="name" required maxlength="255" aria-describedby="name-error" :aria-invalid="!!form.errors.name">
             <p v-if="form.errors.name" id="name-error" class="text-error" role="alert">{{ form.errors.name }}</p>

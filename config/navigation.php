@@ -8,6 +8,8 @@ $screen = fn ($key, $href, $roles, $icon, $permission, $keywords, $badge = null)
 
 return [
     'overview' => [
+        $item('academy_launch', '/admin/academy-launch', $staff, 'solar:rocket-bold-duotone'),
+        $item('sharp_passport', '/passport', ['student'], 'solar:medal-star-bold-duotone'),
         $item('admin_dashboard', '/admin', $staff, 'solar:widget-2-bold-duotone'),
         $item('teacher_dashboard', '/teacher', ['teacher'], 'solar:widget-2-bold-duotone'),
         $item('student_dashboard', '/student', ['student'], 'solar:widget-2-bold-duotone'),

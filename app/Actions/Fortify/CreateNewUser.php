@@ -25,6 +25,7 @@ class CreateNewUser implements CreatesNewUsers
             'phone' => ['nullable', 'string', 'max:32'],
             'role' => ['required', Rule::in(Role::selfRegistrable())],
             'accept_terms' => ['accepted'],
+            'adult_confirmed' => ['accepted'],
             'policy_version' => ['required', 'string', 'max:100'],
             'password' => $this->passwordRules(),
         ])->validate();

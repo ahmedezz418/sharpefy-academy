@@ -18,9 +18,9 @@ class CertificatePdf
         $pdf = new Mpdf(['mode' => 'utf-8', 'format' => 'A4-L', 'tempDir' => $temp,
             'margin_left' => 10, 'margin_right' => 10, 'margin_top' => 10, 'margin_bottom' => 10,
             'autoScriptToLang' => true, 'autoLangToFont' => true]);
-        $pdf->SetDirectionality('rtl');
+        $pdf->SetDirectionality('ltr');
         $pdf->SetTitle(__('certificates.'.$certificate->kind));
-        $pdf->SetAuthor('Sharpefy Academy');
+        $pdf->SetAuthor('SHARPEFY LTD');
         $pdf->WriteHTML(view('certificates.pdf', compact('certificate', 'preview'))->render());
         return $pdf->Output('', Destination::STRING_RETURN);
     }

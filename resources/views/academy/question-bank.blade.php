@@ -1,0 +1,3 @@
+@extends('layouts.public')
+@push('styles')<link rel="stylesheet" href="/academy.css?v=20261204">@endpush
+@section('content')<div class="container academy-page"><h1>Insight · {{ $program->title }}</h1><p>40+ questions · FR/EN · 4 options · correct: 0–3</p><a href="/admin/academy-launch">{{ __('academy.admin') }} →</a>@if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif<form method="post" class="academy-form">@csrf<label>JSON<textarea name="questions" rows="25" required>{{ old('questions',json_encode($bank,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)) }}</textarea></label><button class="af-button af-button--primary">{{ __('academy.save') }}</button></form></div>@endsection

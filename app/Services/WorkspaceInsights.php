@@ -39,9 +39,9 @@ class WorkspaceInsights
         $current = $service->current($student);
         $latest = $current ?? BundleMembership::where('user_id', $student->id)->latest('id')->first();
         $pending = Invoice::where('user_id', $student->id)->whereNotNull('membership_key')->where('status', 'open')->exists();
-        return ['status' => $current ? 'active' : ($latest && $latest->ends_at->isPast() ? 'expired' : 'inactive'),
+        return ['status' => $current ? 'active' : ($latest && $latest->ends_at?->isPast() ? 'expired' : 'inactive'),
             'plan' => $latest ? __('membership.'.$latest->plan_key) : null,
-            'ends_at' => $latest?->ends_at->toIso8601String(), 'days_left' => $current ? (int) ceil(max(0, now()->diffInSeconds($current->ends_at, false)) / 86400) : 0,
+            'ends_at' => $latest?->ends_at?->toIso8601String(), 'days_left' => $current?->ends_at ? (int) ceil(max(0, now()->diffInSeconds($current->ends_at, false)) / 86400) : 0,
             'courses_count' => $service->courses($student)->count(), 'pending' => $pending,
             'action_url' => $pending ? '/billing' : ($current ? '/memberships' : '/'.$student->locale.'/pricing')];
     }

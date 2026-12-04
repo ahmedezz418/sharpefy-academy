@@ -16,7 +16,9 @@ class CachePublicPage
         if (! $eligible) {
             return $next($request)->header('Cache-Control', 'private, no-store')->header('X-Public-Cache', 'BYPASS');
         }
-        $key = PublicPageCache::key($request->path());
+        // Pass counters appear in HTML only; keep catalogue data cache queries bounded.
+        $reserved = \App\Models\Invoice::where('membership_key', 'pass_a_vie')->whereIn('status', ['open', 'paid'])->count();
+        $key = PublicPageCache::key($request->path()).':lifetime-'.$reserved;
         if ($html = Cache::get($key)) {
             return response($html)->header('Cache-Control', 'private, no-cache')->header('X-Public-Cache', 'HIT');
         }

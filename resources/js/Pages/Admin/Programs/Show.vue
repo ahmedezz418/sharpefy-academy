@@ -56,7 +56,7 @@ function toggleUnit(i) {
 
 const dialog = ref(false);
 const cohort = useForm({
-    name: '', teacher_id: null, capacity: 6, timezone: 'Europe/Paris', weekdays: [1], start_time: '18:00',
+    name: '', teacher_id: null, junior_only: false, capacity: 6, timezone: 'Europe/Paris', weekdays: [1], start_time: '18:00',
     start_date: new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10),
 });
 const addCohort = () => cohort.post(`/admin/programs/${props.program.id}/cohorts`, { onSuccess: () => (dialog.value = false) });
@@ -472,7 +472,7 @@ function savePlan() {
                     <v-text-field v-model="cohort.name" :label="t('programs.cohort_name')" :error-messages="cohort.errors.name" autofocus class="mb-2" />
                     <v-select v-model="cohort.teacher_id" :items="teachers.map((x) => ({ value: x.id, title: x.name }))" :label="t('programs.teacher')" :error-messages="cohort.errors.teacher_id" clearable class="mb-2" />
                     <v-row dense>
-                        <v-col cols="6"><v-text-field v-model.number="cohort.capacity" type="number" min="1" max="30" :label="t('programs.capacity')" :error-messages="cohort.errors.capacity" /></v-col>
+                        <v-col cols="12"><v-checkbox v-model="cohort.junior_only" :label="t('programs.junior_only')" /></v-col><v-col cols="6"><v-text-field v-model.number="cohort.capacity" type="number" min="1" max="30" :label="t('programs.capacity')" :error-messages="cohort.errors.capacity" /></v-col>
                         <v-col cols="6"><v-select v-model="cohort.timezone" :items="timezones" :label="t('programs.timezone')" :error-messages="cohort.errors.timezone" /></v-col>
                     </v-row>
                     <div class="text-body-2 text-medium-emphasis mb-1">{{ t('programs.weekdays') }}</div>

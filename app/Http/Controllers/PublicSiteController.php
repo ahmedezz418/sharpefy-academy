@@ -14,6 +14,7 @@ class PublicSiteController extends Controller
 {
     public function page(Request $request, string $locale, string $page = 'home')
     {
+        if (in_array($page,['home','about','faq','methodology','teachers'],true)) return app(AcademyController::class)->page($request,$locale,match($page){'methodology'=>'method','teachers'=>'team',default=>$page});
         abort_unless(in_array($page, PublicSite::PAGES, true), 404);
         $data = $this->meta($page === 'home' ? '' : $page, __('public.'.$page));
         $data['page'] = $page;
@@ -43,6 +44,7 @@ class PublicSiteController extends Controller
 
     public function programs(PublicCatalogRequest $request, string $locale)
     {
+        if(!$request->expectsJson())return app(AcademyController::class)->page($request,$locale,'hubs');
         $filters = $request->validated();
         $discovery = app(\App\Services\PublicDiscoveryData::class);
         if ($request->expectsJson()) return response()->json($discovery->catalogue($filters, 'programs'));
@@ -72,11 +74,7 @@ class PublicSiteController extends Controller
 
     public function pricing(PublicCatalogRequest $request)
     {
-        $request->validated();
-        $programs = PublicSite::programs()->whereHas('plans', fn ($q) => $q->where('active', true)->whereNotNull('price_cents')->where('price_cents', '>=', 0)->where('currency', 'EUR'))
-            ->with(['plans' => fn ($q) => $q->select(['id', 'program_id', 'name', 'price_cents', 'currency', 'sessions_per_month', 'group_size'])->where('active', true)->whereNotNull('price_cents')->where('price_cents', '>=', 0)->where('currency', 'EUR')])->orderBy('code')->paginate(12);
-
-        return view('public.pricing', $this->meta('pricing', __('public.pricing')) + compact('programs'));
+        return app(AcademyController::class)->page($request, app()->getLocale(), 'pricing');
     }
 
     public function policy(Request $request, string $locale, string $policy)
@@ -95,7 +93,7 @@ class PublicSiteController extends Controller
         $data = $request->validate(['code' => ['nullable', 'string', 'regex:/^[A-Z0-9]{32}$/']]);
         $code ??= $data['code'] ?? null;
         abort_if($code !== null && ! preg_match('/^[A-Z0-9]{32}$/', $code), 404);
-        $record = $code ? Certificate::where('code', $code)->first(['code', 'kind', 'issued_at', 'revoked_at']) : null;
+        $record = $code ? Certificate::where('code', $code)->with('student','program')->first(['code', 'kind', 'issued_at', 'revoked_at','student_id','program_id','student_display_name','program_display_name']) : null;
 
         return response()->view('public.verify', $this->meta('verify'.($code ? '/'.$code : ''), __('public.verify')) + compact('record', 'code'))->header('Cache-Control', 'private, no-store')->header('X-Robots-Tag', 'noindex, nofollow');
     }

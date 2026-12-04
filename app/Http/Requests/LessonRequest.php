@@ -21,7 +21,7 @@ class LessonRequest extends FormRequest
         };
 
         return [
-            'titles.ar' => ['required', 'string', 'max:255'],
+            'titles.ar' => [($this->route('program')?->programme_type || $this->is('admin/academy-launch/content')) ? 'nullable' : 'required', 'string', 'max:255'],
             'titles.en' => ['nullable', 'string', 'max:255'],
             'titles.fr' => ['nullable', 'string', 'max:255'],
             'unit' => ['nullable', 'string', 'max:255'],

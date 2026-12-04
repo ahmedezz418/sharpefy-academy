@@ -58,6 +58,7 @@ Artisan::command('afiidah:heartbeat', function () {
     Cache::put('operations.scheduler_heartbeat', now()->timestamp, now()->addDay());
 });
 Schedule::command('afiidah:heartbeat')->everyMinute();
+Schedule::command('academy:tick')->everyMinute()->withoutOverlapping();
 
 // On the 20th, invoice every active subscription for the coming month (masterplan §1.2: manual monthly payment).
 Schedule::command('afiidah:bill-subscriptions')->monthlyOn(20, '06:00');

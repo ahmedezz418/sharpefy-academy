@@ -11,6 +11,24 @@
     $previewMarketing = ! app()->environment('production') || config('public-site.copy_approved');
 @endphp
 
+@if(isset($remaining))
+    <div class="sp-launch-ribbon">
+        <div class="container sp-launch-ribbon__inner">
+            <span class="sp-launch-ribbon__dot" aria-hidden="true"></span>
+            <a href="{{ PublicSite::url('founders') }}">
+                <strong>{{ __('academy.founders') }}</strong>
+                @if(isset($launch) && ! $launch->isOpen() && isset($days))
+                    <span aria-hidden="true">·</span>
+                    <span>{{ __('academy.days', ['days' => $days]) }}</span>
+                @endif
+                <span aria-hidden="true">·</span>
+                <span>{{ __('academy.remaining', ['seats' => $remaining]) }}</span>
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+@endif
+
 @include('public.partials.door-of-light')
 
 <section aria-label="{{ $bodyText('highlight_units') }}">
@@ -28,8 +46,8 @@
     <div class="container">
         <div class="polish-intro">
             <p class="af-kicker">{{ $bodyText('home_about_eyebrow') }}</p>
-            <h2>{{ $bodyText('home_about_title') }}</h2>
-            <p class="lead">{{ $bodyText('home_about_body') }}</p>
+            <h2>{{ __('academy.agency_title') }}</h2>
+            <p class="lead">{{ __('academy.agency_body') }}</p>
         </div>
         <div class="polish-three">
             @foreach(['reading', 'family', 'beginning'] as $subject)
@@ -50,12 +68,13 @@
                 <h2 id="tracks-title">{{ $bodyText('categories_slider_title') }}</h2>
                 <p>{{ $bodyText('categories_lead') }}</p>
             </div>
-            <a class="af-button af-button--ghost sp-pill-btn" href="{{ PublicSite::url('categories') }}">{{ __('public.all_categories') }}</a>
+            <a class="af-button af-button--ghost sp-pill-btn" href="{{ PublicSite::url('hubs') }}">{{ __('public.all_categories') }}</a>
         </div>
         <div class="af-slider-frame">
             @include('public.partials.slider-controls')
             <div class="af-slider-track" data-af-slider-track tabindex="0" role="region" aria-label="{{ __('public.categories') }}">
             @forelse($categoryTree as $category)
+                @php($category['url'] = PublicSite::url('hubs').'#'.$category['slug'])
                 @include('public.partials.category-card', ['cardIndex' => $loop->iteration])
             @empty
                 <p>{{ __('public.no_programs') }}</p>
@@ -109,8 +128,8 @@
     <div class="container polish-method">
         <div class="polish-intro">
             <p class="af-kicker">{{ $bodyText('home_method_eyebrow') }}</p>
-            <h2>{{ $bodyText('home_method_title') }}</h2>
-            <p class="lead">{{ $bodyText('home_method_body') }}</p>
+            <h2>{{ __('academy.method_title') }}</h2>
+            <p class="lead">{{ __('academy.method_body') }}</p>
         </div>
         <div class="polish-two">
             @foreach(['transmission', 'units', 'assessment', 'circle'] as $method)
@@ -144,6 +163,8 @@
 {{-- AI Agents & Team (Équipe) Section — replaces fake "0 Instructors" & fake testimonials --}}
 @include('public.partials.sharpefy-agents')
 
+@include('public.partials.academy-launch-home')
+
 @include('public.partials.membership-pricing')
 
 <section id="faq" class="section polish-band" aria-labelledby="home-faq-title">
@@ -153,10 +174,10 @@
             <h2 id="home-faq-title">{{ __('public.faq') }}</h2>
         </div>
         <div class="sp-faq-list">
-            @foreach(range(0, 4) as $i)
-                <details class="sp-faq-item" @if($i === 0) open @endif>
-                    <summary>{{ $bodyText('faq_q'.$i) }}</summary>
-                    <p>{{ $bodyText('faq_a'.$i) }}</p>
+            @foreach(__('academy.faq') as [$question, $answer])
+                <details class="sp-faq-item" @if($loop->first) open @endif>
+                    <summary>{{ $question }}</summary>
+                    <p>{{ $answer }}</p>
                 </details>
             @endforeach
         </div>
@@ -166,9 +187,9 @@
 <section id="cta" class="section">
     <div class="container polish-closing">
         <h2 dir="ltr">Talent isn't born. It's sharpened.</h2>
-        <p>{{ $bodyText('home_closing_body') }}</p>
+        <p>{{ __('academy.brief_intro') }}</p>
         <div class="af-actions">
-            <a class="af-button af-button--primary af-button--large sp-pill-btn" href="{{ PublicSite::url('programs') }}">{{ __('public.start_action') }}</a>
+            <a class="af-button af-button--primary af-button--large sp-pill-btn" href="{{ PublicSite::url('mini-briefs') }}">{{ __('academy.cta') }}</a>
             <a class="af-button af-button--secondary af-button--large sp-pill-btn" href="{{ PublicSite::url('contact') }}">{{ __('public.contact') }}</a>
         </div>
     </div>

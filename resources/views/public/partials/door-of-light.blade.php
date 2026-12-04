@@ -1,7 +1,7 @@
 @php
     $loc = in_array(app()->getLocale(), ['en', 'fr'], true) ? app()->getLocale() : 'fr';
-    $liveProgramsCount = \App\Support\PublicSite::programs()->count();
-    $livePolesCount = \App\Models\Category::where('active', true)->count();
+    $liveProgramsCount = $counters['programmes'] ?? 0;
+    $livePolesCount = isset($hubs) ? $hubs->count() : 11;
 
     $heroCopy = [
         'en' => [
@@ -10,7 +10,7 @@
             'cert_code' => 'Issued by SHARPEFY LTD',
             'proof_label' => 'Proof of mastery',
             'proof_val' => 'Sharpstone · Sharpview · Sharpfolio',
-            'stat_1_val' => (string) max(11, $livePolesCount),
+            'stat_1_val' => (string) $livePolesCount,
             'stat_1_lbl' => 'Pôles (4 open at launch)',
             'stat_2_val' => (string) $liveProgramsCount,
             'stat_2_lbl' => 'Published Programs',
@@ -23,7 +23,7 @@
                     'code' => 'DAI-GEN-I-F0001',
                     'title' => 'Data & Applied AI Sprint',
                     'sub' => 'Insight · Skill · Career · Orion · Agent IA',
-                    'badge' => 'OPEN',
+                    'badge' => 'PREVIEW',
                     'snippet' => 'sharpstone.submit({ code: "DAI-GEN-I-F0001", agent: "Orion" });',
                     'modules' => [
                         ['Sprint 1 · Foundations & Tools', true],
@@ -33,11 +33,11 @@
                 ],
                 [
                     'tab' => 'DSN · Design',
-                    'code' => 'DSN-UXP-S-F0002',
+                    'code' => 'DSN-BRD-S-F0001',
                     'title' => 'Product Design & UX Systems',
-                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
-                    'badge' => 'OPEN',
-                    'snippet' => 'sharpfolio.publish({ code: "DSN-UXP-S-F0002", agent: "Mira" });',
+                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
+                    'badge' => 'PREVIEW',
+                    'snippet' => 'sharpfolio.publish({ code: "DSN-BRD-S-F0001", agent: "Lyra" });',
                     'modules' => [
                         ['Sprint 1 · UX Architecture & Tokens', true],
                         ['Sprint 2 · Sharpstone Prototype', true],
@@ -46,11 +46,11 @@
                 ],
                 [
                     'tab' => 'WEB · Web',
-                    'code' => 'WEB-CLD-C-F0003',
+                    'code' => 'WEB-FE-S-F0001',
                     'title' => 'Modern Web & Cloud Engineering',
-                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
-                    'badge' => 'OPEN',
-                    'snippet' => 'sharpview.verify({ code: "WEB-CLD-C-F0003", agent: "Lyra" });',
+                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
+                    'badge' => 'PREVIEW',
+                    'snippet' => 'sharpview.verify({ code: "WEB-FE-S-F0001", agent: "Atlas" });',
                     'modules' => [
                         ['Sprint 1 · Full-Stack Architecture', true],
                         ['Sprint 2 · Sharpstone Production App', true],
@@ -59,11 +59,11 @@
                 ],
                 [
                     'tab' => 'MKT · Marketing',
-                    'code' => 'MKT-GRW-S-F0004',
+                    'code' => 'MKT-STR-I-F0001',
                     'title' => 'Digital Marketing & Growth',
-                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
-                    'badge' => 'OPEN',
-                    'snippet' => 'sharpstone.launch({ code: "MKT-GRW-S-F0004", agent: "Atlas" });',
+                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
+                    'badge' => 'PREVIEW',
+                    'snippet' => 'sharpstone.launch({ code: "MKT-STR-I-F0001", agent: "Mira" });',
                     'modules' => [
                         ['Sprint 1 · Positioning & Acquisition', true],
                         ['Sprint 2 · Sharpstone Campaign', true],
@@ -78,7 +78,7 @@
             'cert_code' => 'Délivré par SHARPEFY LTD',
             'proof_label' => 'Preuves de maîtrise',
             'proof_val' => 'Sharpstone · Sharpview · Sharpfolio',
-            'stat_1_val' => (string) max(11, $livePolesCount),
+            'stat_1_val' => (string) $livePolesCount,
             'stat_1_lbl' => 'Pôles (4 ouverts au lancement)',
             'stat_2_val' => (string) $liveProgramsCount,
             'stat_2_lbl' => 'Programmes publiés',
@@ -91,7 +91,7 @@
                     'code' => 'DAI-GEN-I-F0001',
                     'title' => 'Data & IA Appliquée',
                     'sub' => 'Insight · Skill · Career · Orion · Agent IA',
-                    'badge' => 'OUVERT',
+                    'badge' => 'APERÇU',
                     'snippet' => 'sharpstone.submit({ code: "DAI-GEN-I-F0001", agent: "Orion" });',
                     'modules' => [
                         ['Sprint 1 · Fondamentaux & Outils', true],
@@ -101,11 +101,11 @@
                 ],
                 [
                     'tab' => 'DSN · Design',
-                    'code' => 'DSN-UXP-S-F0002',
+                    'code' => 'DSN-BRD-S-F0001',
                     'title' => 'Design Produit & UX',
-                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
-                    'badge' => 'OUVERT',
-                    'snippet' => 'sharpfolio.publish({ code: "DSN-UXP-S-F0002", agent: "Mira" });',
+                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
+                    'badge' => 'APERÇU',
+                    'snippet' => 'sharpfolio.publish({ code: "DSN-BRD-S-F0001", agent: "Lyra" });',
                     'modules' => [
                         ['Sprint 1 · Architecture UX & Systèmes', true],
                         ['Sprint 2 · Prototype Sharpstone', true],
@@ -114,11 +114,11 @@
                 ],
                 [
                     'tab' => 'WEB · Web',
-                    'code' => 'WEB-CLD-C-F0003',
+                    'code' => 'WEB-FE-S-F0001',
                     'title' => 'Développement Web & Cloud',
-                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
-                    'badge' => 'OUVERT',
-                    'snippet' => 'sharpview.verify({ code: "WEB-CLD-C-F0003", agent: "Lyra" });',
+                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
+                    'badge' => 'APERÇU',
+                    'snippet' => 'sharpview.verify({ code: "WEB-FE-S-F0001", agent: "Atlas" });',
                     'modules' => [
                         ['Sprint 1 · Architecture Full-Stack', true],
                         ['Sprint 2 · Application Sharpstone', true],
@@ -127,11 +127,11 @@
                 ],
                 [
                     'tab' => 'MKT · Marketing',
-                    'code' => 'MKT-GRW-S-F0004',
+                    'code' => 'MKT-STR-I-F0001',
                     'title' => 'Marketing Digital & Croissance',
-                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
-                    'badge' => 'OUVERT',
-                    'snippet' => 'sharpstone.launch({ code: "MKT-GRW-S-F0004", agent: "Atlas" });',
+                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
+                    'badge' => 'APERÇU',
+                    'snippet' => 'sharpstone.launch({ code: "MKT-STR-I-F0001", agent: "Mira" });',
                     'modules' => [
                         ['Sprint 1 · Positionnement & Acquisition', true],
                         ['Sprint 2 · Campagne Sharpstone', true],
@@ -163,14 +163,15 @@
             </div>
             {{-- Untranslated English Slogan --}}
             <h1 id="door-title" class="sp-hero__title sp-anim-in" style="--delay: 80ms" dir="ltr">Talent isn't born. It's sharpened.</h1>
-            <p class="sp-hero__body sp-anim-in" style="--delay: 160ms">{{ $bodyText('door_body') }}</p>
+            <p class="sp-hero__body sp-anim-in" style="--delay: 160ms">{{ __('academy.home_title') }} {{ __('academy.home_intro') }}</p>
             <div class="af-actions sp-hero__actions sp-anim-in" style="--delay: 240ms">
-                <a class="af-button af-button--primary af-button--large sp-pill-btn sp-cta-shine" href="{{ \App\Support\PublicSite::url('programs') }}">
-                    <span>{{ __('public.start_action') }}</span>
+                <a class="af-button af-button--primary af-button--large sp-pill-btn sp-cta-shine" href="{{ \App\Support\PublicSite::url('mini-briefs') }}">
+                    <span>{{ __('academy.cta') }}</span>
                     <svg class="sp-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </a>
                 <a class="af-button af-button--secondary af-button--large sp-pill-btn" href="#why-us">{{ $bodyText('door_how') }}</a>
             </div>
+            <p class="sp-hero__note sp-anim-in" style="--delay: 280ms">{{ __('academy.free') }}</p>
             {{-- Live DB-driven factual counters (zero invented metrics) --}}
             <dl class="sp-hero__stats sp-anim-in" style="--delay: 320ms">
                 <div>

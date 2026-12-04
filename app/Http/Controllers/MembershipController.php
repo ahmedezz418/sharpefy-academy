@@ -20,7 +20,8 @@ class MembershipController extends Controller
     }
     public function checkout(Request $request, string $plan, BundleMemberships $memberships)
     {
-        $memberships->invoice($request->user(), $plan);
+        $data = $request->validate(['cycle' => ['sometimes', 'in:monthly,yearly'], 'department_id' => [\Illuminate\Validation\Rule::requiredIf($plan === 'pass_pole'), 'nullable', 'integer']]);
+        $memberships->invoice($request->user(), $plan, $data['cycle'] ?? 'monthly', isset($data['department_id']) ? (int) $data['department_id'] : null);
         return redirect('/billing');
     }
     public function discard(Request $request, Invoice $invoice)

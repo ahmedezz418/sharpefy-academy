@@ -24,6 +24,7 @@ class CohortController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
+            'junior_only' => ['sometimes','boolean'],
             'teacher_id' => ['nullable', Rule::exists('users', 'id')->where(fn ($q) => $q->where('status', 'approved'))],
             'capacity' => ['required', 'integer', 'min:1', 'max:30'],
             'timezone' => ['required', Rule::in(DateTimeZone::listIdentifiers())],

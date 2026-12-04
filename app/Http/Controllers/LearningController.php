@@ -73,7 +73,7 @@ class LearningController extends Controller
                 'logs' => $empty, 'attendance' => $empty, 'assignments' => $empty]);
         }
         $student = $access->student($r->user(), $data['student_id'] ?? $students->first()?->id);
-        $programs = Program::where(fn ($q) => $q->whereIn('id', Cohort::whereIn('id', $access->seats($student)->select('cohort_id'))->select('program_id'))->orWhereIn('id', app(\App\Services\BundleMemberships::class)->courses($student)->select('id')))
+        $programs = Program::where(fn ($q) => $q->whereIn('id', Cohort::whereIn('id', $access->seats($student)->select('cohort_id'))->select('program_id'))->orWhereIn('id', app(\App\Services\BundleMemberships::class)->courses($student)->select('id'))->orWhereIn('id',app(\App\Services\ProgrammeSales::class)->courses($student)->select('id')))
             ->with(['lessons' => fn ($q) => $q->where('status', 'published')->with('files'), 'lessonProgress' => fn ($q) => $q->where('student_id', $student->id)])
             ->select(['id', 'title', 'content'])->get();
 

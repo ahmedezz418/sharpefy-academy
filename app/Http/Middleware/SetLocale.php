@@ -33,7 +33,7 @@ class SetLocale
             ?? config('app.locale');
 
         if (! in_array($locale, $enabled, true)) {
-            $locale = 'ar';
+            $locale = in_array('fr', $enabled, true) ? 'fr' : $enabled[0];
         }
 
         app()->setLocale($locale);

@@ -1,6 +1,16 @@
 <?php
 
 return [
+    'cycle' => 'Billing cycle',
+    'year' => 'per year',
+    'hub' => 'Choose your hub',
+    'pass_insight' => 'Pass Insight',
+    'pass_pole' => 'Pass Pôle',
+    'sharpefy_pass' => 'Sharpefy Pass',
+    'pass_pro' => 'Pass Pro',
+    'pass_a_vie' => 'Pass À vie',
+    'sold_out' => 'Sold out',
+    'lifetime' => 'Lifetime access',
     'eyebrow' => 'Learn at your own pace',
     'headline' => 'Open a new chapter of learning',
     'subtitle' => 'Choose your SHARPEFY Pass and unlock practical programs across our 11 Pôles.',
@@ -20,7 +30,7 @@ return [
     'progress' => 'Track progress in your account',
     'lower' => 'Includes lower-tier courses too',
     'all' => 'All courses assigned to the three memberships',
-    'manual' => 'One month from payment confirmation, with no automatic charge. Renew after your membership ends.',
+    'manual' => 'Access starts after payment confirmation. Monthly and yearly passes renew manually; Lifetime Pass has no expiry.',
     'live_note' => 'Membership unlocks included course content. Live circles and reserved seats have separate enrollment and plans.',
     'faq' => 'Before you choose',
     'faq_access' => 'When do courses unlock?',

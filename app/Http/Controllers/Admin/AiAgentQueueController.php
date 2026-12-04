@@ -28,6 +28,7 @@ class AiAgentQueueController extends Controller
             'id' => $r->id,
             'agent_name' => $r->agent_name,
             'learner_name' => $r->learner?->name ?? 'Learner',
+            'attachment_url' => ($brief=\App\Models\MiniBrief::where('ai_agent_review_id',$r->id)->whereNotNull('attachment')->first()) ? '/admin/academy-launch/briefs/'.$brief->id.'/image' : null,
             'submission_summary' => $r->submission_summary,
             'ai_draft' => $r->ai_draft,
             'final_reply' => $r->final_reply,
@@ -46,7 +47,7 @@ class AiAgentQueueController extends Controller
         return Inertia::render('Admin/AiAgentQueue', [
             'items' => $items,
             'filter' => $status ?: 'all',
-            'claudeConfigured' => ! empty(env('ASSISTANT_CLAUDE_KEY')),
+            'claudeConfigured' => ! empty(config('services.academy_claude.key')) && !empty(config('services.academy_claude.model')),
             'agents' => AiAgentReviewService::AGENTS,
             'summary' => [
                 'pending' => $open->where('status', 'pending_review')->count(),
@@ -63,7 +64,10 @@ class AiAgentQueueController extends Controller
             'final_reply' => ['required', 'string', 'min:5', 'max:10000'],
         ]);
 
-        $service->approveAndSend($review, $request->user(), $data['final_reply']);
+        \Illuminate\Support\Facades\DB::transaction(function()use($review,$request,$data,$service){
+            $locked=AiAgentReview::whereKey($review->id)->lockForUpdate()->firstOrFail();
+            $service->approveAndSend($locked,$request->user(),$data['final_reply']);
+        });
 
         return back()->with('status', 'AI Agent reply approved and sent to learner.');
     }

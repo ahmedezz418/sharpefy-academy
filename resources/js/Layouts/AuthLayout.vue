@@ -15,7 +15,6 @@ const props = defineProps({
 const page = usePage();
 const { t, te } = useI18n();
 const locales = [
-    { code: 'ar', label: 'العربية' },
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
 ];

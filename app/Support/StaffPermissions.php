@@ -11,6 +11,7 @@ class StaffPermissions
     public const ALL = ['dashboard.view', 'users.manage', 'users.transfer', 'courses.manage', 'teaching.manage', 'payments.manage', 'forms.manage', 'certificates.manage', 'privacy.manage', 'translations.manage', 'categories.manage', 'instructors.manage', 'reviews.manage', 'questions.manage', 'settings.manage', 'home.manage', 'reports.view', 'templates.manage', 'pages.manage', 'audit.view'];
 
     public const SCREENS = [
+            'admin/academy-launch' => 'courses.manage', 'admin/ai-queue' => 'courses.manage',
             'academics' => 'teaching.manage', 'academic-schedule' => 'teaching.manage', 'academic-operations' => 'teaching.manage',
             'academic-certificates' => 'certificates.manage', 'academic-providers' => 'settings.manage', 'exams' => 'teaching.manage',
             'admin/users/import' => 'users.transfer', 'admin/users/export' => 'users.transfer',

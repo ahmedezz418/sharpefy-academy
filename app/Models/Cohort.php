@@ -10,12 +10,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Cohort extends Model
 {
     protected $fillable = [
-        'program_id', 'plan_id', 'teacher_id', 'name', 'capacity', 'timezone', 'weekdays', 'start_time', 'start_date', 'status',
+        'program_id', 'plan_id', 'teacher_id', 'name', 'capacity', 'timezone', 'weekdays', 'start_time', 'start_date', 'status', 'junior_only',
     ];
 
     protected function casts(): array
     {
-        return ['weekdays' => 'array', 'start_date' => 'date:Y-m-d'];
+        return ['weekdays' => 'array', 'start_date' => 'date:Y-m-d','junior_only'=>'boolean'];
     }
 
     public function program(): BelongsTo

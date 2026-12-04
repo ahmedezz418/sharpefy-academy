@@ -15,7 +15,7 @@ use Inertia\Response;
 
 class ChildController extends Controller
 {
-    public const AGE_GROUPS = ['5-7', '8-10', '11-13', '14-17'];
+    public const AGE_GROUPS = ['15-17'];
 
     public function index(Request $request): Response
     {
@@ -56,5 +56,14 @@ class ChildController extends Controller
         $child->delete();
 
         return back()->with('status', 'saved');
+    }
+    public function confirm(Request $request,User $child): RedirectResponse {
+        abort_unless(config('academy.juniors_ready')&&$child->guardian_id===$request->user()->id&&$child->age_group==='15-17',403);
+        app(\App\Services\PrivacyConsent::class)->validate($request->string('version')->toString());
+        if($child->status==='pending') {
+            $child->forceFill(['status'=>'approved','approved_at'=>now()])->save();
+            app(\App\Services\PrivacyConsent::class)->record($request->user(),$child,'guardian_child');
+        }
+        return redirect('/guardian/children')->with('status','saved');
     }
 }

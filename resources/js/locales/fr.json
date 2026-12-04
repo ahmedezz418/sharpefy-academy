@@ -147,7 +147,8 @@
     "recovery_code": "Code de récupération",
     "use_recovery": "Utiliser un code de récupération",
     "use_code": "Utiliser le code de l’application",
-    "verify": "Vérifier"
+    "verify": "Vérifier",
+    "adult_confirmed": "Je confirme avoir au moins 18 ans. Pour un junior, un parent ou responsable légal doit créer le compte."
   },
   "dashboard": {
     "my_enrollments": "Mes inscriptions",
@@ -310,7 +311,8 @@
     "enrollments_empty": "Personne n’est encore inscrit.",
     "enroll_student": "Inscrire un élève",
     "student": "Élève",
-    "back": "Retour au programme"
+    "back": "Retour au programme",
+    "junior_only": "Cohorte juniors uniquement (15–17 ans)"
   },
   "learner": {
     "title": "Programmes disponibles",

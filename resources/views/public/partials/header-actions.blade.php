@@ -10,5 +10,5 @@
     <a href="{{ $dashUrl }}" class="af-button af-button--primary">{{ __('public.'.$dashKey) }}</a>
 @else
     <a href="/login?lang={{ $locale }}" class="af-button af-button--ghost">{{ __('public.login') }}</a>
-    <a href="{{ PublicSite::url('programs') }}" class="af-button af-button--primary">{{ __('public.start_action') }}</a>
+    <a href="{{ PublicSite::url('mini-briefs') }}" class="af-button af-button--primary">{{ __('academy.cta') }}</a>
 @endif

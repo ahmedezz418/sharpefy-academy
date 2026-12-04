@@ -121,7 +121,7 @@ class ProgramController extends Controller
     {
         abort_if($program->builder_managed, 409, __('redesign.builder_required'));
         $data = $request->validate([
-            'titles.ar' => ['required', 'string', 'max:255'],
+            'titles.ar' => [$program->programme_type?'nullable':'required', 'string', 'max:255'],
             'titles.en' => ['nullable', 'string', 'max:255'],
             'titles.fr' => ['nullable', 'string', 'max:255'],
             'descriptions.ar' => ['nullable', 'string', 'max:20000'],
