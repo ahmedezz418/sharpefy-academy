@@ -16,7 +16,7 @@
             'stat_2_lbl' => 'Published Programs',
             'stat_3_val' => '48h',
             'stat_3_lbl' => 'Human-Reviewed Feedback',
-            'verified' => '✦ Get sharper.',
+            'verified' => '✦ '.__('academy.brand_tagline'),
             'tracks' => [
                 [
                     'tab' => 'DAI · Data & IA',
@@ -47,7 +47,7 @@
                 [
                     'tab' => 'WEB · Web',
                     'code' => 'WEB-FE-S-F0001',
-                    'title' => 'Modern Web & Cloud Engineering',
+                    'title' => 'Web & Digital Ecosystems',
                     'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
                     'badge' => 'PREVIEW',
                     'snippet' => 'sharpview.verify({ code: "WEB-FE-S-F0001", agent: "Atlas" });',
@@ -83,29 +83,29 @@
             'stat_2_val' => (string) $liveProgramsCount,
             'stat_2_lbl' => 'Programmes publiés',
             'stat_3_val' => '48h',
-            'stat_3_lbl' => 'Validation humaine max.',
-            'verified' => '✦ Get sharper.',
+            'stat_3_lbl' => 'Validation humaine',
+            'verified' => '✦ '.__('academy.brand_tagline'),
             'tracks' => [
                 [
-                    'tab' => 'DAI · Data & IA',
+                    'tab' => 'DAI · Données & IA',
                     'code' => 'DAI-GEN-I-F0001',
-                    'title' => 'Data & IA Appliquée',
-                    'sub' => 'Insight · Skill · Career · Orion · Agent IA',
+                    'title' => 'Données & IA Appliquée',
+                    'sub' => 'Découverte · Compétence · Carrière · Orion · Agent IA',
                     'badge' => 'APERÇU',
-                    'snippet' => 'sharpstone.submit({ code: "DAI-GEN-I-F0001", agent: "Orion" });',
+                    'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
-                        ['Sprint 1 · Fondamentaux & Outils', true],
+                        ['Sprint 1 · Fondamentaux & outils', true],
                         ['Sprint 2 · Réalisation Sharpstone', true],
                         ['Sprint 3 · Sharpview & Sharpfolio', false],
                     ],
                 ],
                 [
-                    'tab' => 'DSN · Design',
+                    'tab' => 'DSN · Conception',
                     'code' => 'DSN-BRD-S-F0001',
-                    'title' => 'Design Produit & UX',
-                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
+                    'title' => 'Conception produit & expérience utilisateur',
+                    'sub' => 'Découverte · Compétence · Carrière · Lyra · Agent IA',
                     'badge' => 'APERÇU',
-                    'snippet' => 'sharpfolio.publish({ code: "DSN-BRD-S-F0001", agent: "Lyra" });',
+                    'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
                         ['Sprint 1 · Architecture UX & Systèmes', true],
                         ['Sprint 2 · Prototype Sharpstone', true],
@@ -115,12 +115,12 @@
                 [
                     'tab' => 'WEB · Web',
                     'code' => 'WEB-FE-S-F0001',
-                    'title' => 'Développement Web & Cloud',
-                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
+                    'title' => 'Web & écosystèmes digitaux',
+                    'sub' => 'Découverte · Compétence · Carrière · Atlas · Agent IA',
                     'badge' => 'APERÇU',
-                    'snippet' => 'sharpview.verify({ code: "WEB-FE-S-F0001", agent: "Atlas" });',
+                    'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
-                        ['Sprint 1 · Architecture Full-Stack', true],
+                        ['Sprint 1 · Architecture web complète', true],
                         ['Sprint 2 · Application Sharpstone', true],
                         ['Sprint 3 · Déploiement Sharpfolio', false],
                     ],
@@ -128,10 +128,10 @@
                 [
                     'tab' => 'MKT · Marketing',
                     'code' => 'MKT-STR-I-F0001',
-                    'title' => 'Marketing Digital & Croissance',
-                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
+                    'title' => 'Marketing numérique & croissance',
+                    'sub' => 'Découverte · Compétence · Carrière · Mira · Agent IA',
                     'badge' => 'APERÇU',
-                    'snippet' => 'sharpstone.launch({ code: "MKT-STR-I-F0001", agent: "Mira" });',
+                    'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
                         ['Sprint 1 · Positionnement & Acquisition', true],
                         ['Sprint 2 · Campagne Sharpstone', true],
@@ -159,10 +159,10 @@
             {{-- Untranslated English Promise (small text at top of homepage) --}}
             <div class="sp-hero__badge sp-anim-in" style="--delay: 0ms" dir="ltr">
                 <span class="sp-hero__pulse" aria-hidden="true"></span>
-                <span>We don't tell you how. We get you doing it.</span>
+                <span>{{ __('academy.brand_promise') }}</span>
             </div>
             {{-- Untranslated English Slogan --}}
-            <h1 id="door-title" class="sp-hero__title sp-anim-in" style="--delay: 80ms" dir="ltr">Talent isn't born. It's sharpened.</h1>
+            <h1 id="door-title" class="sp-hero__title sp-anim-in" style="--delay: 80ms" dir="ltr">{{ __('academy.brand_slogan') }}</h1>
             <p class="sp-hero__body sp-anim-in" style="--delay: 160ms">{{ __('academy.home_title') }} {{ __('academy.home_intro') }}</p>
             <div class="af-actions sp-hero__actions sp-anim-in" style="--delay: 240ms">
                 <a class="af-button af-button--primary af-button--large sp-pill-btn sp-cta-shine" href="{{ \App\Support\PublicSite::url('mini-briefs') }}">
@@ -249,7 +249,7 @@
                 </div>
 
                 <div class="sp-studio-card__foot">
-                    <span style="font-size:.74rem;color:#B0ADD8;" dir="ltr">Insight · Skill · Career</span>
+                    <span style="font-size:.74rem;color:#B0ADD8;" dir="ltr">{{ __('academy.programme_types') }}</span>
                     <span class="sp-studio-card__verified" dir="ltr">{{ $heroCopy['verified'] }}</span>
                 </div>
             </div>

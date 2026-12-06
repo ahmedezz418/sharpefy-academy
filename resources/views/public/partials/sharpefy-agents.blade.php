@@ -4,45 +4,45 @@
         'en' => [
             'eyebrow' => 'Sharp Core · AI Ecosystem',
             'title' => 'Meet our AI Agents — always reviewed by humans',
-            'subtitle' => '11 specialized Pôle Agents and 4 Academy Agents inspired by Sharp Core. Every learner review is drafted by an Agent IA and approved by our human team within 48 hours.',
+            'subtitle' => '11 specialized Pôle Agents and 4 Academy Agents inspired by Sharp Core — Every learner review is drafted by an Agent IA and approved by our human team within 48 hours',
             'launch_label' => 'Active Launch Agents',
             'upcoming_label' => 'Opening Next Across the 11 Pôles:',
             'proof_title' => '3 Program Types · 3 Proof Methods',
             'agents' => [
-                ['name' => 'Orion', 'pole' => 'DAI · Data & AI', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Guides applied AI, LLM workflows, and data engineering sprints.'],
-                ['name' => 'Mira', 'pole' => 'MKT · Marketing & Growth', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Mentors acquisition strategy, positioning, and growth sprints.'],
-                ['name' => 'Lyra', 'pole' => 'DSN · Design & Product', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Coaches product UX, design systems, and Sharpfolio reviews.'],
-                ['name' => 'Atlas', 'pole' => 'WEB · Web & Cloud', 'code' => 'WEB-FE-S-F0001', 'color' => '#00F5D4', 'desc' => 'Supports full-stack architecture, code quality, and deployment labs.'],
+                ['name' => 'Orion', 'pole' => 'DAI · Data & AI', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Guides applied AI, LLM workflows, and data engineering sprints'],
+                ['name' => 'Mira', 'pole' => 'MKT · Marketing & Growth', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Mentors acquisition strategy, positioning, and growth sprints'],
+                ['name' => 'Lyra', 'pole' => 'DSN · Design & Product', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Coaches product UX, design systems, and Sharpfolio reviews'],
+                ['name' => 'Atlas', 'pole' => 'WEB · Web & Digital Ecosystems', 'code' => 'WEB-FE-S-F0001', 'color' => '#00F5D4', 'desc' => 'Supports web architecture, code quality, and digital ecosystems.'],
             ],
             'academy_agents' => ['Quality · Agent IA', 'Assessment · Agent IA', 'Coaching · Agent IA', 'Partnerships · Agent IA'],
         ],
         'fr' => [
             'eyebrow' => 'Sharp Core · Écosystème IA',
             'title' => 'Nos Agents IA — toujours validés par l’équipe humaine',
-            'subtitle' => '11 Agents de Pôles et 4 Agents transversaux inspirés de Sharp Core. Chaque retour d’un Agent IA passe par notre file de validation humaine sous 48h.',
+            'subtitle' => '11 Agents de Pôles et 4 Agents transversaux inspirés de Sharp Core — Chaque retour d’un Agent IA passe par notre file de validation humaine sous 48h',
             'launch_label' => 'Agents de lancement actifs',
             'upcoming_label' => 'Prochainement sur les 11 Pôles :',
             'proof_title' => '3 Types de programmes · 3 Preuves de maîtrise',
             'agents' => [
-                ['name' => 'Orion', 'pole' => 'DAI · Data & IA', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Accompagne les sprints IA appliquée, LLM et ingénierie data.'],
-                ['name' => 'Mira', 'pole' => 'MKT · Marketing & Growth', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Structure la stratégie d’acquisition, le positionnement et la croissance.'],
-                ['name' => 'Lyra', 'pole' => 'DSN · Design & Produit', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Guide l’UX produit, les design systems et votre Sharpfolio.'],
-                ['name' => 'Atlas', 'pole' => 'WEB · Web & Cloud', 'code' => 'WEB-FE-S-F0001', 'color' => '#00F5D4', 'desc' => 'Supervise l’architecture full-stack, la qualité du code et le cloud.'],
+                ['name' => 'Orion', 'pole' => 'DAI · Données & IA', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Accompagne les sprints IA appliquée, LLM et ingénierie data'],
+                ['name' => 'Mira', 'pole' => 'MKT · Marketing & Croissance', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Structure la stratégie d’acquisition, le positionnement et la croissance'],
+                ['name' => 'Lyra', 'pole' => 'DSN · Conception & Produit', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Guide l’UX produit, les design systems et votre Sharpfolio'],
+                ['name' => 'Atlas', 'pole' => 'WEB · Web & écosystèmes digitaux', 'code' => 'WEB-FE-S-F0001', 'color' => '#00F5D4', 'desc' => 'Supervise l’architecture web complète, la qualité du code et les écosystèmes digitaux.'],
             ],
             'academy_agents' => ['Qualité · Agent IA', 'Évaluation · Agent IA', 'Accompagnement · Agent IA', 'Partenariats · Agent IA'],
         ],
         'ar' => [
             'eyebrow' => 'Sharp Core · منظومة الوكلاء الأذكياء',
             'title' => 'وكلاء الذكاء الاصطناعي — بمراجعة واعتماد بشري كامل',
-            'subtitle' => '11 وكيلاً للأقطاب و4 وكلاء للأكاديمية مستوحون من الشخصية الرسمية Sharp Core. كل رد يُحضّره الوكيل يمر عبر مراجعة بشرية خلال 48 ساعة كحد أقصى.',
+            'subtitle' => '11 وكيلاً للأقطاب و4 وكلاء للأكاديمية مستوحون من الشخصية الرسمية Sharp Core. كل رد يُحضّره الوكيل يمر عبر مراجعة بشرية خلال 48 ساعة كحد أقصى',
             'launch_label' => 'وكلاء الإطلاق الأربعة',
             'upcoming_label' => 'الوكلاء القادمون مع فتح بقية الأقطاب الـ 11:',
             'proof_title' => '3 أنواع برامج · 3 طرق إثبات للمهارة',
             'agents' => [
-                ['name' => 'Orion', 'pole' => 'البيانات والذكاء الاصطناعي', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'يوجّه مسارات الذكاء الاصطناعي التطبيقي وهندسة البيانات.'],
-                ['name' => 'Mira', 'pole' => 'التصميم وتجربة المستخدم', 'code' => 'UXD-SYS-S-F0002', 'color' => '#FF6584', 'desc' => 'يرافقك في تصميم المنتجات وبناء ملف Sharpfolio احترافي.'],
-                ['name' => 'Lyra', 'pole' => 'البرمجة والسحابة', 'code' => 'DEV-WEB-C-F0003', 'color' => '#00F5D4', 'desc' => 'يدعم هندسة البرمجيات ومراجعة الكود والنشر السحابي.'],
-                ['name' => 'Atlas', 'pole' => 'الأعمال والاستراتيجية', 'code' => 'BUS-GRW-S-F0004', 'color' => '#F59E0B', 'desc' => 'يرشدك في استراتيجيات السوق والقيادة ومؤشرات النمو.'],
+                ['name' => 'Orion', 'pole' => 'البيانات والذكاء الاصطناعي', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'يوجّه مسارات الذكاء الاصطناعي التطبيقي وهندسة البيانات'],
+                ['name' => 'Mira', 'pole' => 'التصميم وتجربة المستخدم', 'code' => 'UXD-SYS-S-F0002', 'color' => '#FF6584', 'desc' => 'يرافقك في تصميم المنتجات وبناء ملف Sharpfolio احترافي'],
+                ['name' => 'Lyra', 'pole' => 'البرمجة والسحابة', 'code' => 'DEV-WEB-C-F0003', 'color' => '#00F5D4', 'desc' => 'يدعم هندسة البرمجيات ومراجعة الكود والنشر السحابي'],
+                ['name' => 'Atlas', 'pole' => 'الأعمال والاستراتيجية', 'code' => 'BUS-GRW-S-F0004', 'color' => '#F59E0B', 'desc' => 'يرشدك في استراتيجيات السوق والقيادة ومؤشرات النمو'],
             ],
             'academy_agents' => ['الجودة · Agent IA', 'التقييم · Agent IA', 'المرافقة · Agent IA', 'الشراكات · Agent IA'],
         ],
@@ -104,7 +104,7 @@
 
         <div class="sp-agents-meta" style="margin-top: .85rem;">
             <strong style="font-size:.82rem;">{{ $ag['proof_title'] }}:</strong>
-            <span class="sp-meta-pill" dir="ltr">Insight · Skill · Career</span>
+            <span class="sp-meta-pill" dir="ltr">{{ __('academy.programme_types') }}</span>
             <span class="sp-meta-pill" dir="ltr">Sharpstone · Sharpview · Sharpfolio</span>
             @foreach($ag['academy_agents'] as $aa)
                 <span class="sp-meta-pill">{{ $aa }}</span>

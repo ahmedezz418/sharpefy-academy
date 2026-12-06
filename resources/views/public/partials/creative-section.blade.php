@@ -7,10 +7,10 @@
             'hint' => 'Scroll to explore each stage',
             'unit' => 'Stage',
             'stages' => [
-                ['Insight', 'Start with focused Sprints designed to build immediate clarity on real tools and methods.'],
-                ['Skill', 'Practice through guided exercises with structured Agent IA drafts reviewed by our human team within 48h.'],
-                ['Sharpstone', 'Deliver a concrete real-world project and validate your work through Sharpview evaluation.'],
-                ['Sharpfolio', 'Publish your verified proof of work in your Sharpfolio and receive your Certificate of completion issued by SHARPEFY LTD.'],
+                ['Insight', 'Start with focused Sprints designed to build immediate clarity on real tools and methods'],
+                ['Skill', 'Practice through guided exercises with structured Agent IA drafts reviewed by our human team within 48h'],
+                ['Sharpstone', 'Deliver a concrete real-world project and validate your work through Sharpview evaluation'],
+                ['Sharpfolio', 'Publish your verified proof of work in your Sharpfolio and receive your Certificate of completion issued by SHARPEFY LTD'],
             ],
         ],
         'fr' => [
@@ -19,10 +19,10 @@
             'hint' => 'Faites défiler pour découvrir',
             'unit' => 'Étape',
             'stages' => [
-                ['Insight', 'Démarrez par des Sprints ciblés pour maîtriser rapidement les outils et méthodes essentiels.'],
-                ['Skill', 'Pratiquez sur des cas concrets avec des retours Agent IA validés par l’équipe humaine sous 48h.'],
-                ['Sharpstone', 'Réalisez un projet concret et validez vos acquis grâce à l’évaluation Sharpview.'],
-                ['Sharpfolio', 'Publiez vos preuves dans votre Sharpfolio et recevez votre Certificat de réussite délivré par SHARPEFY LTD.'],
+                ['Découverte', 'Démarrez par des Sprints ciblés pour maîtriser rapidement les outils et méthodes essentiels'],
+                ['Compétence', 'Pratiquez sur des cas concrets avec des retours Agent IA validés par l’équipe humaine sous 48h'],
+                ['Sharpstone', 'Réalisez un projet concret et validez vos acquis grâce à l’évaluation Sharpview'],
+                ['Sharpfolio', 'Publiez vos preuves dans votre Sharpfolio et recevez votre Certificat de réussite délivré par SHARPEFY LTD'],
             ],
         ],
     ][$loc];

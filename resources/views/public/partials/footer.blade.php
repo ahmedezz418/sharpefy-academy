@@ -10,7 +10,7 @@
     <div class="public-footer__inner">
         <div class="public-footer__intro">
             <div>
-                <p class="public-footer__eyebrow" dir="ltr">Get sharper.</p>
+                <p class="public-footer__eyebrow" dir="ltr">{{ __('academy.brand_tagline') }}</p>
                 <p class="public-footer__headline">{{ $siteName }}</p>
             </div>
             <a class="public-footer__cta" href="{{ PublicSite::url('mini-briefs') }}">
@@ -55,7 +55,7 @@
             </nav>
         </div>
         <div class="public-footer__bottom">
-            <p>© {{ date('Y') }} SHARPEFY LTD · SHARPEFY Academy · <span dir="ltr">Get sharper.</span></p>
+            <p>© {{ date('Y') }} SHARPEFY LTD · SHARPEFY Academy · <span dir="ltr">{{ __('academy.brand_tagline') }}</span></p>
             <div class="public-footer__utilities">
                 <button id="install-app" hidden>{{ __('public.install') }}</button>
                 <a href="#content" class="public-footer__top">

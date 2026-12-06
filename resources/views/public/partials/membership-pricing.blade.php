@@ -8,8 +8,8 @@
     $copy = [
         'en' => [
             'eyebrow' => 'SHARPEFY Academy Passes',
-            'headline' => 'Five clear passes. One price, zero surprises.',
-            'subtitle' => 'Access Insight, Skill, and Career programs with Sharpstone, Sharpview, and Sharpfolio proof of mastery.',
+            'headline' => 'Five clear passes — One price, zero surprises',
+            'subtitle' => 'Access Insight, Skill, and Career programs with Sharpstone, Sharpview, and Sharpfolio proof of mastery',
             'monthly' => 'Monthly',
             'yearly' => 'Yearly',
             'per_month' => '/ month',
@@ -20,11 +20,11 @@
             'remaining' => ':n / 200 seats remaining',
             'cta' => 'Choose Pass',
             'descs' => [
-                'pass_insight' => 'Full access to all Insight programs across the academy.',
-                'pass_pole' => 'Complete access to 1 Pôle of your choice (Insight & Skill).',
-                'sharpefy_pass' => 'Unlimited access across all 11 Pôles, Skill tracks & Sharpfolio.',
-                'pass_pro' => 'All Career tracks, Sharpstone & Sharpview reviews + Sharpview included and 30% off live cohorts.',
-                'pass_a_vie' => 'Lifetime access to SHARPEFY Academy — strictly capped at 200 founding seats.',
+                'pass_insight' => 'Full access to all Insight programs across the academy',
+                'pass_pole' => 'Complete access to 1 Pôle of your choice (Insight & Skill)',
+                'sharpefy_pass' => 'Unlimited access across all 11 Pôles, Skill tracks & Sharpfolio',
+                'pass_pro' => 'All Career tracks, Sharpstone & Sharpview reviews + Sharpview included and 30% off live cohorts',
+                'pass_a_vie' => 'Lifetime access to SHARPEFY Academy — strictly capped at 200 founding seats',
             ],
             'features' => [
                 'pass_insight' => ['All Insight programs', 'Guided Sprints', 'Self-paced programmes'],
@@ -36,8 +36,8 @@
         ],
         'fr' => [
             'eyebrow' => 'Les Pass SHARPEFY Academy',
-            'headline' => 'Cinq pass clairs. Un seul prix, sans surprise.',
-            'subtitle' => 'Accédez aux programmes Insight, Skill et Career avec les preuves Sharpstone, Sharpview et Sharpfolio.',
+            'headline' => 'Cinq pass clairs — Un seul prix, sans surprise',
+            'subtitle' => 'Accédez aux programmes Découverte, Compétence et Carrière avec les preuves Sharpstone, Sharpview et Sharpfolio',
             'monthly' => 'Mensuel',
             'yearly' => 'Annuel',
             'per_month' => '/ mois',
@@ -48,24 +48,24 @@
             'remaining' => ':n / 200 places restantes',
             'cta' => 'Choisir ce Pass',
             'descs' => [
-                'pass_insight' => 'Accès complet à tous les programmes Insight de l’académie.',
-                'pass_pole' => 'Accès complet à 1 Pôle au choix (Insight & Skill).',
-                'sharpefy_pass' => 'Accès illimité aux 11 Pôles, parcours Skill & Sharpfolio.',
-                'pass_pro' => 'Tous les parcours Career, revues Sharpstone & Sharpview + suivi 48h.',
-                'pass_a_vie' => 'Accès à vie à SHARPEFY Academy — strictement limité à 200 places.',
+                'pass_insight' => 'Accès complet à tous les programmes Découverte de l’académie',
+                'pass_pole' => 'Accès complet à 1 Pôle au choix (Découverte & Compétence)',
+                'sharpefy_pass' => 'Accès illimité aux 11 Pôles, parcours Compétence & Sharpfolio',
+                'pass_pro' => 'Tous les parcours Carrière, revues Sharpstone & Sharpview + suivi 48h',
+                'pass_a_vie' => 'Accès à vie à SHARPEFY Academy — strictement limité à 200 places',
             ],
             'features' => [
-                'pass_insight' => ['Tous les programmes Insight', 'Sprints guidés', 'Programmes en autonomie'],
-                'pass_pole' => ['1 Pôle complet au choix', 'Programmes Insight + Skill', 'Projets Sharpstone'],
-                'sharpefy_pass' => ['Les 11 Pôles débloqués', 'Parcours Insight & Skill', 'Sharpfolio vérifié'],
-                'pass_pro' => ['Sharpview incluse · -30 % sur les cohortes live', 'Retours Agent IA validés par humain (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
+                'pass_insight' => ['Tous les programmes Découverte', 'Sprints guidés', 'Programmes en autonomie'],
+                'pass_pole' => ['1 Pôle complet au choix', 'Programmes Découverte + Compétence', 'Projets Sharpstone'],
+                'sharpefy_pass' => ['Les 11 Pôles débloqués', 'Parcours Découverte & Compétence', 'Sharpfolio vérifié'],
+                'pass_pro' => ['Sharpview incluse · -30 % sur les cohortes en direct', 'Retours Agent IA validés par humain (48h)', 'Sharpstone · Sharpview · Sharpfolio'],
                 'pass_a_vie' => ['Tout le Sharpefy Pass à vie', 'Limité à 200 places à vie', 'Tous les futurs Pôles inclus'],
             ],
         ],
         'ar' => [
             'eyebrow' => 'اشتراكات SHARPEFY Academy',
-            'headline' => 'خمسة اشتراكات واضحة بسعر واحد شفاف.',
-            'subtitle' => 'وصول كامل لبرامج Insight و Skill و Career مع أدلة الإثبات Sharpstone و Sharpview و Sharpfolio.',
+            'headline' => 'خمسة اشتراكات واضحة بسعر واحد شفاف',
+            'subtitle' => 'وصول كامل لبرامج Insight و Skill و Career مع أدلة الإثبات Sharpstone و Sharpview و Sharpfolio',
             'monthly' => 'شهري',
             'yearly' => 'سنوي',
             'per_month' => '/ شهرياً',
@@ -76,11 +76,11 @@
             'remaining' => 'المتبقي :n / 200 مكان',
             'cta' => 'اختر الاشتراك',
             'descs' => [
-                'pass_insight' => 'وصول كامل لجميع برامج Insight في الأكاديمية.',
-                'pass_pole' => 'وصول كامل لقطب واحد من اختيارك (Insight و Skill).',
-                'sharpefy_pass' => 'وصول غير محدود للأقطاب الـ 11 ومسارات Skill و Sharpfolio.',
-                'pass_pro' => 'جميع المسارات المهنية Career ومراجعات Sharpstone و Sharpview خلال 48 ساعة.',
-                'pass_a_vie' => 'وصول مدى الحياة إلى SHARPEFY Academy — محدود بـ 200 مكان فقط.',
+                'pass_insight' => 'وصول كامل لجميع برامج Insight في الأكاديمية',
+                'pass_pole' => 'وصول كامل لقطب واحد من اختيارك (Insight و Skill)',
+                'sharpefy_pass' => 'وصول غير محدود للأقطاب الـ 11 ومسارات Skill و Sharpfolio',
+                'pass_pro' => 'جميع المسارات المهنية Career ومراجعات Sharpstone و Sharpview خلال 48 ساعة',
+                'pass_a_vie' => 'وصول مدى الحياة إلى SHARPEFY Academy — محدود بـ 200 مكان فقط',
             ],
             'features' => [
                 'pass_insight' => ['جميع برامج Insight', 'Sprints عملية منظمة', 'تقييمات Sharpview'],
@@ -129,7 +129,7 @@
                 <h2 id="sp-passes-title">{{ $copy['headline'] }}</h2>
                 <p class="lead">{{ $copy['subtitle'] }}</p>
             </div>
-            <div class="sp-billing-toggle" role="group" aria-label="Billing cycle">
+            <div class="sp-billing-toggle" role="group" aria-label="{{ app()->getLocale() === 'fr' ? 'Période de facturation' : 'Billing cycle' }}">
                 <button type="button" class="is-active" data-sp-bill="monthly">{{ $copy['monthly'] }}</button>
                 <button type="button" data-sp-bill="yearly">{{ $copy['yearly'] }}</button>
             </div>

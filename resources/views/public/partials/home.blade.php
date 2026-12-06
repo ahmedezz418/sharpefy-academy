@@ -186,7 +186,7 @@
 
 <section id="cta" class="section">
     <div class="container polish-closing">
-        <h2 dir="ltr">Talent isn't born. It's sharpened.</h2>
+        <h2 dir="ltr">{{ __('academy.brand_slogan') }}</h2>
         <p>{{ __('academy.brief_intro') }}</p>
         <div class="af-actions">
             <a class="af-button af-button--primary af-button--large sp-pill-btn" href="{{ PublicSite::url('mini-briefs') }}">{{ __('academy.cta') }}</a>

@@ -51,7 +51,7 @@
                 'slug' => 'sheikh-ahmed-al-misri',
                 'names' => ['ar' => 'الشيخ أحمد المصري', 'en' => 'Sheikh Ahmed Al-Misri', 'fr' => 'Cheikh Ahmed Al-Misri'],
                 'headlines' => ['ar' => 'مقرئ مجاز بالقراءات العشر وتصحيح التلاوة', 'en' => 'Certified Qari in Ten Recitations & Tajweed', 'fr' => 'Récitant certifié des dix lectures et du Tajweed'],
-                'bios' => ['ar' => 'خبرة تزيد عن ١٢ عاماً في تحفيظ القرآن الكريم وتصحيح مخارج الحروف عبر الحلقات المباشرة.', 'en' => 'Over 12 years teaching Qur’an memorization and articulation points in live interactive circles.', 'fr' => 'Plus de 12 ans d’expérience dans l’enseignement du Coran et du Tajweed en direct.'],
+                'bios' => ['ar' => 'خبرة تزيد عن ١٢ عاماً في تحفيظ القرآن الكريم وتصحيح مخارج الحروف عبر الحلقات المباشرة', 'en' => 'Over 12 years teaching Qur’an memorization and articulation points in live interactive circles', 'fr' => 'Plus de 12 ans d’expérience dans l’enseignement du Coran et du Tajweed en direct'],
                 'city' => 'cairo',
                 'country' => 'EG',
                 'languages' => ['ar', 'en'],
@@ -62,7 +62,7 @@
                 'slug' => 'ustadha-fatima-al-madani',
                 'names' => ['ar' => 'الأستاذة فاطمة المدني', 'en' => 'Ustadha Fatima Al-Madani', 'fr' => 'Oustadha Fatima Al-Madani'],
                 'headlines' => ['ar' => 'متخصصة في تأسيس العربية والقرآن للأطفال', 'en' => 'Specialist in Children’s Arabic & Qur’an Foundations', 'fr' => 'Spécialiste de l’arabe et du Coran pour enfants'],
-                'bios' => ['ar' => 'منهج تربوي تفاعلي محبّب للأطفال والناشئة في المهجر مع متابعة دقيقة مع أولياء الأمور.', 'en' => 'Engaging, child-friendly pedagogy tailored for young learners and diaspora families.', 'fr' => 'Pédagogie interactive adaptée aux enfants et aux familles francophones.'],
+                'bios' => ['ar' => 'منهج تربوي تفاعلي محبّب للأطفال والناشئة في المهجر مع متابعة دقيقة مع أولياء الأمور', 'en' => 'Engaging, child-friendly pedagogy tailored for young learners and diaspora families', 'fr' => 'Pédagogie interactive adaptée aux enfants et aux familles francophones'],
                 'city' => 'madinah',
                 'country' => 'SA',
                 'languages' => ['ar', 'en', 'fr'],
@@ -71,9 +71,9 @@
             [
                 'id' => 103,
                 'slug' => 'dr-youssef-al-fassi',
-                'names' => ['ar' => 'د. يوسف الفاسي', 'en' => 'Dr. Youssef Al-Fassi', 'fr' => 'Dr Youssef Al-Fassi'],
+                'names' => ['ar' => 'د. يوسف الفاسي', 'en' => 'Dr — Youssef Al-Fassi', 'fr' => 'Dr Youssef Al-Fassi'],
                 'headlines' => ['ar' => 'أستاذ البلاغة العربية والحديث الشريف', 'en' => 'Arabic Rhetoric, Grammar & Hadith Studies Instructor', 'fr' => 'Enseignant de langue arabe, rhétorique et Hadith'],
-                'bios' => ['ar' => 'يركّز على بناء الملكة اللغوية وفهم نصوص الوحي بأسلوب ميسّر للناطقين بالعربية وغيرها.', 'en' => 'Focuses on classical Arabic fluency and foundational Hadith texts for adults and youth.', 'fr' => 'Spécialisé dans la maîtrise de l’arabe classique et l’étude des textes prophétiques.'],
+                'bios' => ['ar' => 'يركّز على بناء الملكة اللغوية وفهم نصوص الوحي بأسلوب ميسّر للناطقين بالعربية وغيرها', 'en' => 'Focuses on classical Arabic fluency and foundational Hadith texts for adults and youth', 'fr' => 'Spécialisé dans la maîtrise de l’arabe classique et l’étude des textes prophétiques'],
                 'city' => 'rabat',
                 'country' => 'MA',
                 'languages' => ['ar', 'fr', 'en'],
@@ -84,7 +84,7 @@
                 'slug' => 'ustadh-bilal-al-faransi',
                 'names' => ['ar' => 'الأستاذ بلال الفرنسي', 'en' => 'Ustadh Bilal Al-Faransi', 'fr' => 'Oustadh Bilal Al-Faransi'],
                 'headlines' => ['ar' => 'معلم الفقه الميسّر والآداب الإسلامية للشباب', 'en' => 'Foundational Fiqh & Islamic Ethics Instructor', 'fr' => 'Enseignant de Fiqh pratique et d’éthique islamique'],
-                'bios' => ['ar' => 'تقديم فقه العبادات اليومية والهوية الإسلامية للشباب في أوروبا بلغة واضحة قريبة.', 'en' => 'Clear, structured instruction in daily worship and Islamic character for European youth.', 'fr' => 'Enseignement clair et structuré du Fiqh quotidien pour les jeunes en Europe.'],
+                'bios' => ['ar' => 'تقديم فقه العبادات اليومية والهوية الإسلامية للشباب في أوروبا بلغة واضحة قريبة', 'en' => 'Clear, structured instruction in daily worship and Islamic character for European youth', 'fr' => 'Enseignement clair et structuré du Fiqh quotidien pour les jeunes en Europe'],
                 'city' => 'paris',
                 'country' => 'FR',
                 'languages' => ['fr', 'ar', 'en'],
@@ -120,7 +120,7 @@
     $availableCities = $cards->map(fn ($c) => ['id' => $c['city'], 'label' => $c['city_label']])->unique('id')->filter(fn ($c) => filled($c['id']))->values();
     $labels = [
         'ar' => [
-            'search' => 'ابحث باسم المعلّم أو التخصص...',
+            'search' => 'ابحث باسم المعلّم أو التخصص..',
             'all_categories' => 'جميع التخصصات',
             'all_languages' => 'جميع اللغات',
             'all_cities' => 'جميع المدن',
@@ -130,10 +130,10 @@
             'map_view' => 'عرض الخريطة',
             'focus_pin' => 'تحديد على الخريطة',
             'years_exp' => 'سنوات خبرة',
-            'osm_note' => 'تُحمَّل مربعات الخريطة من OpenStreetMap عند فتح هذه الصفحة فقط، وتُعرض مواقع المعلمين على مستوى مركز المدينة حصراً لحماية الخصوصية.',
+            'osm_note' => 'تُحمَّل مربعات الخريطة من OpenStreetMap عند فتح هذه الصفحة فقط، وتُعرض مواقع المعلمين على مستوى مركز المدينة حصراً لحماية الخصوصية',
         ],
         'en' => [
-            'search' => 'Search by instructor name or specialty...',
+            'search' => 'Search by instructor name or specialty..',
             'all_categories' => 'All Specialties',
             'all_languages' => 'All Languages',
             'all_cities' => 'All Cities',
@@ -143,10 +143,10 @@
             'map_view' => 'Map View',
             'focus_pin' => 'Show on Map',
             'years_exp' => 'yrs experience',
-            'osm_note' => 'Map tiles load from OpenStreetMap on this page only. Instructor pins are rounded to city centres only for privacy.',
+            'osm_note' => 'Map tiles load from OpenStreetMap on this page only — Instructor pins are rounded to city centres only for privacy',
         ],
         'fr' => [
-            'search' => 'Rechercher un enseignant ou une spécialité...',
+            'search' => 'Rechercher un enseignant ou une spécialité..',
             'all_categories' => 'Toutes les spécialités',
             'all_languages' => 'Toutes les langues',
             'all_cities' => 'Toutes les villes',
@@ -156,7 +156,7 @@
             'map_view' => 'Vue carte',
             'focus_pin' => 'Voir sur la carte',
             'years_exp' => 'ans d’expérience',
-            'osm_note' => 'Les tuiles de carte sont chargées depuis OpenStreetMap sur cette page uniquement ; les positions sont limitées au centre-ville.',
+            'osm_note' => 'Les tuiles de carte sont chargées depuis OpenStreetMap sur cette page uniquement ; les positions sont limitées au centre-ville',
         ],
     ][$locale] ?? [];
 @endphp

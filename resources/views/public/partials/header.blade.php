@@ -17,7 +17,7 @@
             @include('partials.logo', ['size' => 44])
             <span class="public-brand__text">
                 <span class="public-brand__name" dir="ltr" style="letter-spacing: 0.04em;"><span style="color:#6C63FF">S</span>HARPE<span style="color:#6C63FF">F</span>Y <span style="font-weight:600;opacity:.92">Academy</span></span>
-                <span data-public-tagline dir="ltr">Get sharper.</span>
+                <span data-public-tagline dir="ltr">{{ __('academy.brand_tagline') }}</span>
             </span>
         </a>
         <nav class="public-header__nav" aria-label="{{ __('public.navigation') }}">
