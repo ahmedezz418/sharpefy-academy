@@ -161,6 +161,7 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::post('/ai-queue/test-draft', [\App\Http\Controllers\Admin\AiAgentQueueController::class, 'testDraft'])->name('admin.ai-queue.test');
         Route::post('/ai-queue/{review}/approve', [\App\Http\Controllers\Admin\AiAgentQueueController::class, 'approve'])->name('admin.ai-queue.approve');
         Route::post('/ai-queue/{review}/escalate', [\App\Http\Controllers\Admin\AiAgentQueueController::class, 'escalate'])->name('admin.ai-queue.escalate');
+        Route::post('/ai-queue/agents/{agent}', [\App\Http\Controllers\Admin\AiAgentQueueController::class, 'updateAgent'])->name('admin.ai-queue.agent.update');
         Route::put('/programs/{program}', [ProgramController::class, 'update'])->name('admin.programs.update');
         Route::post('/programs/{program}/state', [ProgramController::class, 'transition'])->name('admin.programs.state');
         Route::post('/programs/{program}/cohorts', [CohortController::class, 'store'])->name('admin.cohorts.store');

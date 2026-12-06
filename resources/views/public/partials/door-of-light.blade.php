@@ -87,10 +87,10 @@
             'verified' => '✦ '.__('academy.brand_tagline'),
             'tracks' => [
                 [
-                    'tab' => 'DAI · Données & IA',
+                    'tab' => 'DAI · Data & IA',
                     'code' => 'DAI-GEN-I-F0001',
-                    'title' => 'Données & IA Appliquée',
-                    'sub' => 'Découverte · Compétence · Carrière · Orion · Agent IA',
+                    'title' => 'Data & IA Appliquée',
+                    'sub' => 'Insight · Skill · Career · Orion · Agent IA',
                     'badge' => 'APERÇU',
                     'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
@@ -100,10 +100,10 @@
                     ],
                 ],
                 [
-                    'tab' => 'DSN · Conception',
+                    'tab' => 'DSN · Design',
                     'code' => 'DSN-BRD-S-F0001',
-                    'title' => 'Conception produit & expérience utilisateur',
-                    'sub' => 'Découverte · Compétence · Carrière · Lyra · Agent IA',
+                    'title' => 'Design systems & branding',
+                    'sub' => 'Insight · Skill · Career · Lyra · Agent IA',
                     'badge' => 'APERÇU',
                     'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
@@ -116,7 +116,7 @@
                     'tab' => 'WEB · Web',
                     'code' => 'WEB-FE-S-F0001',
                     'title' => 'Web & écosystèmes digitaux',
-                    'sub' => 'Découverte · Compétence · Carrière · Atlas · Agent IA',
+                    'sub' => 'Insight · Skill · Career · Atlas · Agent IA',
                     'badge' => 'APERÇU',
                     'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [
@@ -128,8 +128,8 @@
                 [
                     'tab' => 'MKT · Marketing',
                     'code' => 'MKT-STR-I-F0001',
-                    'title' => 'Marketing numérique & croissance',
-                    'sub' => 'Découverte · Compétence · Carrière · Mira · Agent IA',
+                    'title' => 'Marketing digital & growth',
+                    'sub' => 'Insight · Skill · Career · Mira · Agent IA',
                     'badge' => 'APERÇU',
                     'snippet' => 'Mission → Réalisation → Retour humain',
                     'modules' => [

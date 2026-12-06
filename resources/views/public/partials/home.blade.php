@@ -12,18 +12,28 @@
 @endphp
 
 @if(isset($remaining))
+    @php($locRibbon = app()->getLocale() === 'fr' ? 'fr' : 'en')
     <div class="sp-launch-ribbon">
         <div class="container sp-launch-ribbon__inner">
             <span class="sp-launch-ribbon__dot" aria-hidden="true"></span>
             <a href="{{ PublicSite::url('founders') }}">
-                <strong>{{ __('academy.founders') }}</strong>
-                @if(isset($launch) && ! $launch->isOpen() && isset($days))
+                @if($remaining <= 0)
+                    <span>{{ $locRibbon === 'fr' ? 'La Cohorte fondatrice est complète. Merci aux 100 fondateurs.' : 'The founding cohort is full. Thank you to our 100 founders.' }}</span>
+                @elseif(isset($launch) && ! $launch->isOpen())
+                    <strong>{{ $locRibbon === 'fr' ? 'Cohorte fondatrice : ouverture le 26 décembre' : 'Founding cohort: opening 26 December' }}</strong>
+                    @if(isset($days))
+                        <span aria-hidden="true">·</span>
+                        <span>{{ __('academy.days', ['days' => $days]) }}</span>
+                    @endif
                     <span aria-hidden="true">·</span>
-                    <span>{{ __('academy.days', ['days' => $days]) }}</span>
+                    <span>{{ __('academy.remaining', ['seats' => $remaining]) }}</span>
+                    <span aria-hidden="true">→</span>
+                @else
+                    <strong>{{ $locRibbon === 'fr' ? 'Cohorte fondatrice :' : 'Founding cohort:' }}</strong>
+                    <span>{{ $locRibbon === 'fr' ? "il reste {$remaining} places sur 100" : "{$remaining} of 100 seats left" }}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{{ $locRibbon === 'fr' ? 'Devenir fondateur' : 'Become a founder' }} →</span>
                 @endif
-                <span aria-hidden="true">·</span>
-                <span>{{ __('academy.remaining', ['seats' => $remaining]) }}</span>
-                <span aria-hidden="true">→</span>
             </a>
         </div>
     </div>

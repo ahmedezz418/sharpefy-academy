@@ -191,7 +191,7 @@ return [
     'home_about_eyebrow' => 'L’avantage SHARPEFY',
     'home_about_title' => 'Pourquoi apprendre avec l’Académie Sharpefy ?',
     'home_about_body' => 'L’Académie Sharpefy (SHARPEFY Academy) réunit pratique structurée, Sprints concrets et retours Agent IA validés par l’équipe humaine pour construire votre Sharpfolio',
-    'home_reading_label' => 'Découverte · Compétence · Carrière',
+    'home_reading_label' => 'Insight · Skill · Career',
     'home_reading_title' => 'La pratique avant la théorie',
     'home_reading_body' => 'Chaque programme suit un modèle unifié en Sprints centré sur des livrables réels',
     'home_family_label' => 'Humain + Agent IA',

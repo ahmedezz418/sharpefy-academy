@@ -24,9 +24,9 @@
             'upcoming_label' => 'Prochainement sur les 11 Pôles :',
             'proof_title' => '3 Types de programmes · 3 Preuves de maîtrise',
             'agents' => [
-                ['name' => 'Orion', 'pole' => 'DAI · Données & IA', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Accompagne les sprints IA appliquée, LLM et ingénierie data'],
-                ['name' => 'Mira', 'pole' => 'MKT · Marketing & Croissance', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Structure la stratégie d’acquisition, le positionnement et la croissance'],
-                ['name' => 'Lyra', 'pole' => 'DSN · Conception & Produit', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Guide l’UX produit, les design systems et votre Sharpfolio'],
+                ['name' => 'Orion', 'pole' => 'DAI · Data & IA', 'code' => 'DAI-GEN-I-F0001', 'color' => '#6C63FF', 'desc' => 'Accompagne les sprints IA appliquée, LLM et ingénierie data.'],
+                ['name' => 'Mira', 'pole' => 'MKT · Marketing digital & growth', 'code' => 'MKT-STR-I-F0001', 'color' => '#F59E0B', 'desc' => 'Structure la stratégie d’acquisition, le positionnement et la croissance.'],
+                ['name' => 'Lyra', 'pole' => 'DSN · Design systems & branding', 'code' => 'DSN-BRD-S-F0001', 'color' => '#FF6584', 'desc' => 'Guide l’UX produit, les design systems et votre Sharpfolio.'],
                 ['name' => 'Atlas', 'pole' => 'WEB · Web & écosystèmes digitaux', 'code' => 'WEB-FE-S-F0001', 'color' => '#00F5D4', 'desc' => 'Supervise l’architecture web complète, la qualité du code et les écosystèmes digitaux.'],
             ],
             'academy_agents' => ['Qualité · Agent IA', 'Évaluation · Agent IA', 'Accompagnement · Agent IA', 'Partenariats · Agent IA'],

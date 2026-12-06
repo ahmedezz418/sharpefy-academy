@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AiAgentConfig;
 use App\Models\AiAgentReview;
 use App\Services\AiAgentReviewService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -15,6 +17,7 @@ class AiAgentQueueController extends Controller
     public function index(Request $request): Response
     {
         $status = $request->string('status')->toString();
+        $agentFilter = $request->string('agent')->toString();
         $query = AiAgentReview::query()
             ->with(['learner:id,name', 'reviewer:id,name'])
             ->orderByRaw("CASE WHEN status IN ('escalated_human', 'pending_review') THEN 0 ELSE 1 END")
@@ -22,6 +25,9 @@ class AiAgentQueueController extends Controller
 
         if (in_array($status, ['pending_review', 'escalated_human', 'approved_sent', 'rejected'], true)) {
             $query->where('status', $status);
+        }
+        if ($agentFilter !== '') {
+            $query->where('agent_name', $agentFilter);
         }
 
         $items = $query->limit(60)->get()->map(fn (AiAgentReview $r) => [
@@ -44,11 +50,17 @@ class AiAgentQueueController extends Controller
 
         $open = AiAgentReview::whereIn('status', ['pending_review', 'escalated_human'])->get();
 
+        $agentConfigs = Schema::hasTable('ai_agent_configs')
+            ? AiAgentConfig::orderBy('id')->get()
+            : collect();
+
         return Inertia::render('Admin/AiAgentQueue', [
             'items' => $items,
             'filter' => $status ?: 'all',
+            'agentFilter' => $agentFilter,
             'claudeConfigured' => ! empty(config('services.academy_claude.key')) && !empty(config('services.academy_claude.model')),
             'agents' => AiAgentReviewService::AGENTS,
+            'agentConfigs' => $agentConfigs,
             'summary' => [
                 'pending' => $open->where('status', 'pending_review')->count(),
                 'escalated' => $open->where('status', 'escalated_human')->count(),
@@ -56,6 +68,19 @@ class AiAgentQueueController extends Controller
                 'sent' => AiAgentReview::where('status', 'approved_sent')->count(),
             ],
         ]);
+    }
+
+    public function updateAgent(Request $request, AiAgentConfig $agent): RedirectResponse
+    {
+        $data = $request->validate([
+            'enabled' => ['required', 'boolean'],
+            'auto_send_simple' => ['required', 'boolean'],
+            'system_prompt' => ['required', 'string', 'min:20', 'max:12000'],
+        ]);
+
+        $agent->update($data);
+
+        return back()->with('status', "{$agent->name} · Agent IA configuration updated.");
     }
 
     public function approve(Request $request, AiAgentReview $review, AiAgentReviewService $service): RedirectResponse

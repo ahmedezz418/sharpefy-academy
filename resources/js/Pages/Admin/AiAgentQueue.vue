@@ -8,8 +8,10 @@ import AppButton from '../../Components/Design/AppButton.vue';
 const props = defineProps({
     items: { type: Array, default: () => [] },
     filter: { type: String, default: 'all' },
+    agentFilter: { type: String, default: '' },
     claudeConfigured: { type: Boolean, default: false },
     agents: { type: Object, default: () => ({}) },
+    agentConfigs: { type: Array, default: () => [] },
     summary: { type: Object, default: () => ({ pending: 0, escalated: 0, red_alerts: 0, sent: 0 }) },
 });
 
@@ -91,6 +93,37 @@ const testForm = useForm({
 
 const agentNames = computed(() => Object.keys(props.agents || { Orion: {}, Mira: {}, Lyra: {}, Atlas: {} }));
 const busyId = ref(null);
+const activeTab = ref('queue');
+const savingAgentId = ref(null);
+const configEdits = reactive({});
+for (const cfg of props.agentConfigs || []) {
+    configEdits[cfg.id] = {
+        enabled: !!cfg.enabled,
+        auto_send_simple: !!cfg.auto_send_simple,
+        system_prompt: cfg.system_prompt || '',
+    };
+}
+
+function saveAgentConfig(cfg) {
+    savingAgentId.value = cfg.id;
+    router.post(
+        `/admin/ai-queue/agents/${cfg.id}`,
+        configEdits[cfg.id],
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                savingAgentId.value = null;
+            },
+        }
+    );
+}
+
+function setAgentFilter(agent) {
+    const params = {};
+    if (props.filter && props.filter !== 'all') params.status = props.filter;
+    if (agent) params.agent = agent;
+    router.get('/admin/ai-queue', params, { preserveState: true });
+}
 
 function submitTest() {
     testForm.post('/admin/ai-queue/test-draft', {
@@ -163,6 +196,78 @@ function setFilter(status) {
                 </v-card>
             </v-col>
         </v-row>
+
+        <!-- Section Switcher: Queue vs 15 Agents Configuration -->
+        <div class="d-flex flex-wrap ga-2 mb-5">
+            <v-btn :color="activeTab === 'queue' ? 'primary' : undefined" :variant="activeTab === 'queue' ? 'flat' : 'tonal'" @click="activeTab = 'queue'">
+                {{ loc === 'fr' ? 'File de validation (48h)' : 'Review Queue (48h)' }}
+            </v-btn>
+            <v-btn :color="activeTab === 'agents' ? 'primary' : undefined" :variant="activeTab === 'agents' ? 'flat' : 'tonal'" @click="activeTab = 'agents'">
+                {{ loc === 'fr' ? `Configuration des Agents IA (${agentConfigs.length})` : `AI Agents Configuration (${agentConfigs.length})` }}
+            </v-btn>
+        </div>
+
+        <div v-if="activeTab === 'agents'" class="d-flex flex-column ga-4 mb-6">
+            <v-card v-for="cfg in agentConfigs" :key="cfg.id" class="pa-5">
+                <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
+                    <div class="d-flex align-center flex-wrap ga-2">
+                        <v-chip :color="cfg.enabled ? 'primary' : 'default'" variant="flat" size="small" dir="ltr">
+                            {{ cfg.name }} · Agent IA
+                        </v-chip>
+                        <span class="font-weight-bold">{{ cfg.pole_label }}</span>
+                        <v-chip v-if="cfg.role_type === 'upcoming_pole'" size="x-small" variant="tonal" color="warning">
+                            {{ loc === 'fr' ? 'Prochainement' : 'Coming soon' }}
+                        </v-chip>
+                    </div>
+                    <div class="d-flex align-center flex-wrap ga-4">
+                        <v-switch
+                            v-model="configEdits[cfg.id].enabled"
+                            :label="loc === 'fr' ? 'Actif' : 'Enabled'"
+                            color="success"
+                            density="compact"
+                            hide-details
+                        />
+                        <v-switch
+                            v-model="configEdits[cfg.id].auto_send_simple"
+                            :label="loc === 'fr' ? 'Envoi direct retours simples' : 'Auto-send simple replies'"
+                            color="primary"
+                            density="compact"
+                            hide-details
+                        />
+                    </div>
+                </div>
+                <v-textarea
+                    v-model="configEdits[cfg.id].system_prompt"
+                    :label="loc === 'fr' ? 'Instructions système (Section 8 — modifiable sans toucher au code)' : 'System prompt (Section 8 — editable without code)'"
+                    rows="5"
+                    variant="outlined"
+                    density="compact"
+                />
+                <div class="d-flex justify-end mt-2">
+                    <AppButton variant="gold" :loading="savingAgentId === cfg.id" @click="saveAgentConfig(cfg)">
+                        {{ loc === 'fr' ? 'Enregistrer' : 'Save Agent' }}
+                    </AppButton>
+                </div>
+            </v-card>
+        </div>
+
+        <template v-if="activeTab === 'queue'">
+        <!-- Filter by Agent -->
+        <div class="d-flex flex-wrap align-center ga-2 mb-4">
+            <v-chip size="small" :variant="!agentFilter ? 'flat' : 'tonal'" color="primary" @click="setAgentFilter('')">
+                {{ loc === 'fr' ? 'Tous les agents' : 'All agents' }}
+            </v-chip>
+            <v-chip
+                v-for="name in agentNames"
+                :key="name"
+                size="small"
+                :variant="agentFilter === name ? 'flat' : 'tonal'"
+                color="primary"
+                @click="setAgentFilter(name)"
+            >
+                {{ name }}
+            </v-chip>
+        </div>
 
         <!-- Test / Enqueue Sandbox -->
         <AppCard :title="copy.testTitle" :subtitle="copy.testHint" class="mb-6">
@@ -249,7 +354,11 @@ function setFilter(status) {
                         {{ copy.approveSend }}
                     </AppButton>
                 </div>
+                <div v-else-if="item.reviewer_name" class="text-caption text-medium-emphasis mt-2">
+                    {{ loc === 'fr' ? 'Validé par' : 'Approved by' }} : {{ item.reviewer_name }}
+                </div>
             </v-card>
         </div>
+        </template>
     </AppShell>
 </template>
