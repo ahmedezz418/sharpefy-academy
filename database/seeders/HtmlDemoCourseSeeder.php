@@ -12,7 +12,6 @@ use App\Models\Lesson;
 use App\Models\Plan;
 use App\Models\Program;
 use App\Models\User;
-use App\Support\PublicPageCache;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -21,7 +20,6 @@ class HtmlDemoCourseSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(fn () => $this->seedDemoCourse());
-        PublicPageCache::flush();
     }
 
     private function seedDemoCourse(): void
@@ -119,7 +117,7 @@ class HtmlDemoCourseSeeder extends Seeder
                 ['program_id' => $program->id, 'name' => 'Cohorte Découverte HTML5 · 2026'],
                 [
                     'teacher_id' => $teacher->id,
-                    'capacity' => 500,
+                    'capacity' => 200,
                     'timezone' => 'Europe/London',
                     'weekdays' => [1, 3],
                     'start_time' => '18:00',
